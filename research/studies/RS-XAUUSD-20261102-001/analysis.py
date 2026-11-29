@@ -4,28 +4,20 @@
 Design fixed in research/studies/the study record before the run.
 Descriptive research only: no trading rule, no live impact.
 
-    python3.12 scripts/research/build_xauusd_nfp_reaction.py
+    python analysis.py
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
-import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
-
-ROOT = Path(__file__).resolve().parents[3]
-try:  # the Public copy runs without the package helper; it writes reproduced/results.json itself
-    import study_package as pkg  # noqa: E402
-except ImportError:
-    pkg = None
 
 STUDY_ID = "RS-XAUUSD-20261102-001"
 OUT = Path("reproduced")
@@ -41,11 +33,6 @@ DAILY_START = pd.Timestamp("2008-03-26")
 ERAS = (("2008–2015", 2008, 2015), ("2016–2023", 2016, 2023), ("2024–2026", 2024, 2026))
 DRIFT_DAYS = 5
 BARS_1H, BARS_4H = 2, 8
-
-
-def sha(path: Path) -> dict:
-    data = path.read_bytes()
-    return {"sha256": hashlib.sha256(data).hexdigest(), "size_bytes": len(data)}
 
 
 def wilson(k: int, n: int) -> list[float] | None:
@@ -85,11 +72,17 @@ def load_dates() -> list[pd.Timestamp]:
 
 
 # ---------------------------------------------------------------- daily layer
-def load_daily() -> pd.DataFrame:
-    f = pd.read_csv(DAILY, parse_dates=["time"])
+def read_daily(path: Path) -> pd.DataFrame:
+    f = pd.read_csv(path, parse_dates=["time"])
     f.index = f["time"].dt.tz_localize(None).dt.normalize()
     f = f[~f.index.duplicated(keep="last")].sort_index()
     return f[["open", "high", "low", "close"]].astype(float)
+
+
+def load_daily() -> pd.DataFrame:
+    history = read_daily(EXPORTS / "historical" / DAILY.name)
+    recent = read_daily(DAILY)
+    return pd.concat([history, recent.loc[recent.index > history.index.max()]])
 
 
 def daily_layer(dates: list[pd.Timestamp]) -> dict:
@@ -175,7 +168,13 @@ def load_30m() -> pd.DataFrame:
         f["time"] = pd.to_datetime(f["time"], utc=True)
         allf.append(f)
     m = pd.concat(allf).drop_duplicates("time", keep="first").set_index("time").sort_index()
-    return m.astype(float)
+    # Historical exports retain precedence over an overlapping November update.
+    recent = pd.read_csv(EXPORTS / "extension" / M30_FILES[0],
+                         usecols=["time", "open", "high", "low", "close"])
+    recent.index = pd.to_datetime(recent.pop("time"), utc=True)
+    if not recent.index.is_unique:
+        raise ValueError("Duplicate timestamp in the extension")
+    return pd.concat([m, recent.loc[recent.index > m.index.max()]]).sort_index().astype(float)
 
 
 def bar_metrics(m: pd.DataFrame, start_utc: pd.Timestamp) -> dict | None:
@@ -269,7 +268,7 @@ def main() -> None:
     daily = daily_layer(dates)
     intra = intraday_layer(dates)
     payload = {
-        "study_id": STUDY_ID, "schema_version": 1,
+        "study_id": STUDY_ID, "schema_version": 1, "revision": 3,
         "generated_at": datetime.now(TAIPEI_TZ).isoformat(timespec="seconds"),
         "method": {
             "release_time": "08:30 America/New_York, converted with zoneinfo",
@@ -294,26 +293,6 @@ def main() -> None:
                          ensure_ascii=False, indent=1, default=str))
         return
     Path("reproduced").mkdir(exist_ok=True); (Path("reproduced") / "results.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8")
-    def loc(path: Path) -> str:
-        try:
-            return str(path.relative_to(ROOT))
-        except ValueError:
-            return path.name
-
-    inputs = [{"role": "price_1d", "source_system": "repository tracked CSV", "locator": loc(DAILY),
-               **sha(DAILY), "immutable": False, "privacy": "private_raw_source", "note": "2008-03-26 onward used"}]
-    inputs += [{"role": f"price_30m_{k}", "source_system": "TradingView FX_IDC:XAUUSD chart export",
-                "locator": loc(EXPORTS / n), **sha(EXPORTS / n), "immutable": True, "privacy": "private_raw_source"}
-               for k, n in enumerate(M30_FILES, 1)]
-    inputs += [{"role": "price_15m", "source_system": "TradingView FX_IDC:XAUUSD chart export",
-                "locator": loc(EXPORTS / M15_FILE), **sha(EXPORTS / M15_FILE), "immutable": True,
-                "privacy": "private_raw_source", "note": "resampled to 30m to extend past 2026-10-03"},
-               {"role": "nfp_release_dates", "source_system": "BLS Employment Situation archive (public)",
-                "locator": loc(DATES), **sha(DATES), "immutable": True, "privacy": "public", "observed": "2026-11-02",
-                "note": "https://www.bls.gov/bls/news-release/empsit.htm; dates from empsit_MMDDYYYY links"}]
-    manifest = {"schema_version": 1, "study_id": STUDY_ID, "inputs": inputs}
-    (OUT / "source_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
-    print("written", OUT)
 
 
 if __name__ == "__main__":

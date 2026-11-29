@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "RS-XAUUSD-20261102-001",
-  "revision": 2,
-  "title": "Gold on NFP days since 2008: more 2%+ days (12.2% vs 6.3%) and no detectable direction; the first 30m range is about 2.5x a normal Friday in points",
+  "revision": 3,
+  "title": "Gold on NFP days since 2008: more 2%+ days (12.2% vs 6.4%) and no detectable direction; the first 30m range is about 2.6x a normal Friday in points",
   "market": "XAUUSD",
   "strategy": "none — gold around US nonfarm payrolls releases",
   "status": "confirmed",
@@ -10,24 +10,24 @@
   "question": "What does gold do around a US nonfarm payrolls release, against ordinary days?",
   "hypothesis": "Common sayings: gold moves sharply on NFP, tends to dump then pump, and is quiet the day before.",
   "headline": {
-    "nfp_days_n": 221,
-    "abs_ret_nfp_pct": 0.897,
-    "abs_ret_other_pct": 0.767,
-    "abs_ret_bound_pts": 0.1128,
+    "nfp_days_n": 222,
+    "abs_ret_nfp_pct": 0.899,
+    "abs_ret_other_pct": 0.771,
+    "abs_ret_bound_pts": 0.1124,
     "ge2_nfp_pct": 12.2,
-    "ge2_other_pct": 6.3,
-    "up_nfp_pct": 55.7,
-    "up_other_pct": 52.4,
-    "drift5_nfp_pct": 0.403,
-    "drift5_other_pct": 0.171,
-    "intraday_n": 32,
-    "first30_points_median_nfp": 26.83,
+    "ge2_other_pct": 6.4,
+    "up_nfp_pct": 55.4,
+    "up_other_pct": 52.3,
+    "drift5_nfp_pct": 0.38,
+    "drift5_other_pct": 0.16,
+    "intraday_n": 33,
+    "first30_points_median_nfp": 28.32,
     "first30_points_median_friday": 10.74,
-    "reverse_after_first30_nfp_pct": 53.1,
-    "reverse_after_first30_friday_pct": 50.0,
+    "reverse_after_first30_nfp_pct": 54.5,
+    "reverse_after_first30_friday_pct": 49.6,
     "supported_direction": false,
-    "first30_points_multiple": 2.5,
-    "first30_range_pct_median_multiple": 2.89
+    "first30_points_multiple": 2.64,
+    "first30_range_pct_median_multiple": 2.8
   },
   "card_metrics": [
     "ge2_nfp_pct",
@@ -39,57 +39,57 @@
     {
       "title": "NFP days move more",
       "tone": "info",
-      "detail": "On 221 release days since 2008 gold moved 0.897% on average (absolute) against 0.767% on other days (diff 0.130, bound 0.1128, resolved); against non-release Fridays (0.774%) the gap is not resolved (diff 0.123, bound 0.1265). Moves of 2% or more: 12.2% (n=221) against 6.3% (diff 5.9 pts, bound 4.4).",
+      "detail": "On 222 release days since 2008 gold moved 0.899% on average (absolute) against 0.771% on other days (diff 0.127, bound 0.1124, resolved); against non-release Fridays (0.779%) the gap is not resolved (diff 0.119, bound 0.1264). Moves of 2% or more: 12.2% (n=222) against 6.4% (diff 5.7 pts, bound 4.4).",
       "title_zh": "非農日波動比較大",
-      "detail_zh": "2008 年以來 221 次非農，公布當天平均漲跌幅（取絕對值）0.897%，平常日 0.767%（差 0.130，界線 0.1128，分得出來）；但和非發布週五（0.774%）比分不出來（差 0.123，界線 0.1265）。單日漲跌 2% 以上：非農日 12.2%（n=221），平常日 6.3%，差 5.9 個百分點（界線 4.4）。"
+      "detail_zh": "2008 年以來 222 次非農，公布當天平均漲跌幅（取絕對值）0.899%，平常日 0.771%（差 0.127，界線 0.1124，分得出來）；但和非發布週五（0.779%）比分不出來（差 0.119，界線 0.1264）。單日漲跌 2% 以上：非農日 12.2%（n=222），平常日 6.4%，差 5.7 個百分點（界線 4.4）。"
     },
     {
       "title": "No detectable direction",
       "tone": "warn",
-      "detail": "Up on 55.7% of release days against 52.4% of other days (difference 3.3 pts, bound 6.7). The 5-day drift after release is not distinguishable either.",
+      "detail": "Up on 55.4% of release days against 52.3% of other days (difference 3.1 pts, bound 6.7). The 5-day drift after release is not distinguishable either. Average five-day returns were 0.380% and 0.160% (difference 0.220, bound 0.3188).",
       "title_zh": "方向分不出來",
-      "detail_zh": "非農日收漲 55.7%（n=221），平常日 52.4%，差 3.3 個百分點，要差 6.7 才分得出來。公布後 5 天平均 0.403%，平常 0.171%（差 0.232，界線 0.3169），也分不出來。"
+      "detail_zh": "非農日收漲 55.4%（n=222），平常日 52.3%，差 3.1 個百分點，要差 6.7 才分得出來。公布後 5 天平均 0.380%，平常 0.160%（差 0.220，界線 0.3188），也分不出來。"
     },
     {
-      "title": "First 30 minutes: range about 2.5x a normal Friday in points",
+      "title": "First 30 minutes: range about 2.6x a normal Friday in points",
       "tone": "info",
-      "detail": "On 32 releases since 2024 the first 30m bar spanned a median 26.83 points against 10.74 at the same New York time on other Fridays (2.5x in points; 2.89x for the median range in % of price). Mean first-30m range 0.971% vs 0.372% (bound 0.1505). The 1-hour absolute move was 0.492% against 0.235% (bound 0.1486).",
-      "title_zh": "公布後 30 分鐘，高低差約平常的 2.5 倍",
-      "detail_zh": "2024 年以來 32 次非農，公布後第一根 30 分鐘 K 棒的高低差中位數 26.83 點；其他週五同一時間 10.74 點（以點數算約 2.5 倍；以佔價格百分比的中位數算 2.89 倍）。公布後 1 小時平均漲跌（絕對值）0.492%，平常 0.235%（差 0.257，界線 0.1486）。"
+      "detail": "Across 33 releases, the first half-hour high-low range had a median of 28.32 USD/oz versus 10.74 on 121 other Fridays at the same time (2.64×). Median ranges as percentages of opening price were 0.891% and 0.318% (2.80×). Mean ranges were 0.968% and 0.377% (bound 0.1464). One-hour mean absolute returns were 0.497% and 0.235% (difference 0.262, bound 0.1445).",
+      "title_zh": "公布後 30 分鐘，高低差約平常的 2.6 倍",
+      "detail_zh": "33 次公布的首半小時高低差中位數為 28.32 美元／盎司，121 個其他週五同時段為 10.74 美元／盎司，約 2.6 倍。逐次先換成開盤價百分比，中位數為 0.891% 對 0.318%，約 2.80 倍。首半小時平均振幅 0.968% 對 0.377%（界線 0.1464）；一小時平均絕對漲跌 0.497% 對 0.235%（差 0.262，界線 0.1445）。"
     },
     {
       "title": "Pre-registered whipsaw: lower on NFP, but mechanical",
       "tone": "info",
-      "detail": "Pre-registered: first-bar sign differs from the 4-hour sign in 21.9% of releases (n=32) against 42.4% on other Fridays (diff -20.5, bound 16.9, resolved). The first bar is large and is part of the 4-hour move, so this lower share is largely mechanical; the post-hoc measure below removes that overlap.",
+      "detail": "Pre-registered: first-bar sign differs from the 4-hour sign in 24.2% of releases (n=33) against 42.1% on other Fridays (diff -17.9, bound 17.1, resolved). The first bar is large and is part of the 4-hour move, so this lower share is largely mechanical; the post-hoc measure below removes that overlap.",
       "title_zh": "預先登記的「先殺後拉」指標：非農較低，但有機械性",
-      "detail_zh": "預先登記：第一根 K 棒方向和 4 小時後方向相反的比例，非農 21.9%（n=32），其他週五 42.4%（差 -20.5，界線 16.9，分得出來）。第一根本身就是 4 小時漲跌的一部分而且很大，所以這個較低的比例大多是機械性的；下一條的事後指標去掉了這個重疊。"
+      "detail_zh": "預先登記：第一根 K 棒方向和 4 小時後方向相反的比例，非農 24.2%（n=33），其他週五 42.1%（差 -17.9，界線 17.1，分得出來）。第一根本身就是 4 小時漲跌的一部分而且很大，所以這個較低的比例大多是機械性的；下一條的事後指標去掉了這個重疊。"
     },
     {
       "title": "After the first 30 minutes, no detectable difference (post-hoc)",
       "tone": "warn",
-      "detail": "Post-hoc: from the first bar's close to 4 hours, price went against the first bar in 53.1% of releases (n=32, CI [36.4, 69.1]) against 50.0% on other Fridays (bound 19.5 pts). Not resolved; a difference smaller than about 20 pts cannot be excluded.",
+      "detail": "Post-hoc: from the first bar's close to 4 hours, price went against the first bar in 54.5% of releases (n=33, CI [38.0, 70.2]) against 49.6% on other Fridays (difference 5.0 pts, bound 19.2 pts). Not resolved; a difference smaller than about 20 pts cannot be excluded.",
       "title_zh": "第一根之後：反轉比例和平常分不出差別（事後檢查）",
-      "detail_zh": "（看完結果後加的檢查）從第一根 K 棒收盤到 4 小時後，走勢和第一根相反的比例 53.1%（n=32，區間 36.4–69.1），其他週五 50.0%；差 3.1 個百分點，要差 19.5 才分得出來。小於約 20 個百分點的差距無法排除。"
+      "detail_zh": "（看完結果後加的檢查）從第一根 K 棒收盤到 4 小時後，走勢和第一根相反的比例 54.5%（n=33，區間 38.0–70.2），其他週五 49.6%；差 5.0 個百分點，要差 19.2 才分得出來。小於約 20 個百分點的差距無法排除。"
     },
     {
       "title": "The day before: no detectable difference",
       "tone": "info",
-      "detail": "Mean absolute move the day before release 0.765% (n=221) against 0.767% on other days (same-day baseline; diff -0.002, bound 0.0989).",
+      "detail": "Mean absolute move the day before release 0.768% (n=222) against 0.771% on other days (same-day baseline; diff -0.003, bound 0.0986).",
       "title_zh": "非農前一天：和平常分不出差別",
-      "detail_zh": "公布前一天平均漲跌（絕對值）0.765%（n=221），平常日當天 0.767%；差 -0.002，界線 0.0989，分不出差別。"
+      "detail_zh": "公布前一天平均漲跌（絕對值）0.768%（n=222），平常日當天 0.771%；差 -0.003，界線 0.0986，分不出差別。"
     }
   ],
   "policy_impacts": [],
   "theme": "event",
-  "card_summary": "221 NFP days since 2008: 2%+ moves on 12.2% vs 6.3% (diff 5.9, bound 4.4); no detectable direction (55.7% vs 52.4% up, bound 6.7). First 30m high-low median 26.83 vs 10.74 points (n=32).",
-  "title_zh": "非農公布日：黃金單日大波動較多、方向分不出來；公布後 30 分鐘高低差約平常週五的 2.5 倍",
+  "card_summary": "222 NFP days since 2008: 2%+ moves on 12.2% vs 6.4% (diff 5.7, bound 4.4); no detectable direction (55.4% vs 52.3% up, bound 6.7). First 30m high-low median 28.32 vs 10.74 USD/oz (n=33).",
+  "title_zh": "非農公布日：黃金單日大波動較多、方向分不出來；公布後 30 分鐘高低差約平常週五的 2.6 倍",
   "question_zh": "美國非農就業報告公布前後，黃金和平常日比起來有什麼不同？",
   "hypothesis_zh": "常見說法：非農當天黃金大波動、常常先殺後拉、公布前一天比較安靜。",
-  "card_summary_zh": "2008 年以來 221 次非農：單日漲跌 2% 以上 12.2%，平常日 6.3%（差 5.9，界線 4.4）；方向分不出來（收漲 55.7% 對 52.4%，界線 6.7）。2024 年以來 32 次，公布後第一根 30 分鐘高低差中位數 26.83 點，平常週五 10.74 點。",
+  "card_summary_zh": "2008 年以來 222 次非農：單日漲跌 2% 以上 12.2%，平常日 6.4%（差 5.7，界線 4.4）；方向分不出來（收漲 55.4% 對 52.3%，界線 6.7）。2024 年以來 33 次，公布後第一根 30 分鐘高低差中位數 28.32 美元／盎司，平常週五 10.74 美元／盎司。",
   "limitations_zh": [
     "沒有預期值與實際值的資料，所以沒有測「數字好或壞」時的差別。",
     "日線用 repo 的 XAUUSD_1d，不是 TradingView，價位略有差異。",
-    "30 分鐘資料只有 2024 年以後 32 次，比例的誤差範圍很寬。",
+    "30 分鐘資料只有 2024 年以後 33 次，比例的誤差範圍很寬。",
     "「30 分鐘後反轉一半一半」是看完結果後加的檢查（研究紀錄中已註明）。",
     "只是描述，不構成交易規則。",
     "對照組「其他交易日」包含 CPI 等其他數據公布日，沒有排除（CPI 研究則排除了非農日）。",

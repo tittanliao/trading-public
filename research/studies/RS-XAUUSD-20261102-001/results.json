@@ -1,77 +1,77 @@
 {
   "daily": {
-    "n_event": 221,
-    "n_base": 4622,
-    "n_fri": 755,
+    "n_event": 222,
+    "n_base": 4641,
+    "n_fri": 758,
     "abs_ret_mean": {
-      "event": 0.897,
-      "base": 0.767,
-      "fri": 0.774,
+      "event": 0.899,
+      "base": 0.771,
+      "fri": 0.779,
       "vs_base": {
-        "diff": 0.1299,
-        "bound_95": 0.1128,
+        "diff": 0.1273,
+        "bound_95": 0.1124,
         "resolved": true
       },
       "vs_fri": {
-        "diff": 0.1234,
-        "bound_95": 0.1265,
+        "diff": 0.1192,
+        "bound_95": 0.1264,
         "resolved": false
       }
     },
     "abs_ret_median": {
-      "event": 0.681,
-      "base": 0.544
+      "event": 0.686,
+      "base": 0.546
     },
     "range_mean": {
-      "event": 1.796,
-      "base": 1.549,
+      "event": 1.798,
+      "base": 1.555,
       "vs_base": {
-        "diff": 0.2472,
-        "bound_95": 0.1179,
+        "diff": 0.2432,
+        "bound_95": 0.1175,
         "resolved": true
       }
     },
     "ge1": {
       "event": {
-        "k": 70,
-        "n": 221,
-        "pct": 31.7,
+        "k": 71,
+        "n": 222,
+        "pct": 32.0,
         "ci95_pct": [
-          25.9,
-          38.1
+          26.2,
+          38.4
         ]
       },
       "base": {
-        "k": 1206,
-        "n": 4622,
-        "pct": 26.1,
+        "k": 1219,
+        "n": 4641,
+        "pct": 26.3,
         "ci95_pct": [
-          24.8,
-          27.4
+          25.0,
+          27.6
         ]
       }
     },
     "ge2": {
       "event": {
         "k": 27,
-        "n": 221,
+        "n": 222,
         "pct": 12.2,
         "ci95_pct": [
           8.5,
-          17.2
+          17.1
         ]
       },
       "base": {
-        "k": 291,
-        "n": 4622,
-        "pct": 6.3,
+        "k": 299,
+        "n": 4641,
+        "pct": 6.4,
         "ci95_pct": [
-          5.6,
-          7.0
+          5.8,
+          7.2
         ]
       },
       "diff": {
-        "diff_pts": 5.9,
+        "diff_pts": 5.7,
         "bound_95_pts": 4.4,
         "resolved": true
       }
@@ -79,72 +79,72 @@
     "up": {
       "event": {
         "k": 123,
-        "n": 221,
-        "pct": 55.7,
+        "n": 222,
+        "pct": 55.4,
         "ci95_pct": [
-          49.1,
-          62.1
+          48.8,
+          61.8
         ]
       },
       "base": {
-        "k": 2420,
-        "n": 4622,
-        "pct": 52.4,
+        "k": 2427,
+        "n": 4641,
+        "pct": 52.3,
         "ci95_pct": [
           50.9,
-          53.8
+          53.7
         ]
       },
       "diff": {
-        "diff_pts": 3.3,
+        "diff_pts": 3.1,
         "bound_95_pts": 6.7,
         "resolved": false
       }
     },
     "ret_mean": {
-      "event": 0.084,
-      "base": 0.033,
+      "event": 0.078,
+      "base": 0.032,
       "vs_base": {
-        "diff": 0.0508,
-        "bound_95": 0.1648,
+        "diff": 0.0459,
+        "bound_95": 0.1645,
         "resolved": false
       }
     },
     "drift_5d": {
-      "event_mean": 0.403,
-      "base_mean": 0.171,
+      "event_mean": 0.38,
+      "base_mean": 0.16,
       "event_up": {
         "k": 134,
-        "n": 221,
-        "pct": 60.6,
+        "n": 222,
+        "pct": 60.4,
         "ci95_pct": [
-          54.1,
-          66.8
+          53.8,
+          66.6
         ]
       },
       "base_up": {
-        "k": 2503,
-        "n": 4617,
-        "pct": 54.2,
+        "k": 2508,
+        "n": 4636,
+        "pct": 54.1,
         "ci95_pct": [
-          52.8,
-          55.6
+          52.7,
+          55.5
         ]
       },
       "vs_base": {
-        "diff": 0.2318,
-        "bound_95": 0.3169,
+        "diff": 0.2201,
+        "bound_95": 0.3188,
         "resolved": false
       }
     },
     "day_before": {
-      "abs_ret_mean": 0.765,
-      "base_abs_ret_mean": 0.767,
-      "range_mean": 1.594,
-      "base_range_mean": 1.549,
+      "abs_ret_mean": 0.768,
+      "base_abs_ret_mean": 0.771,
+      "range_mean": 1.597,
+      "base_range_mean": 1.555,
       "vs_base_abs": {
-        "diff": -0.0019,
-        "bound_95": 0.0989,
+        "diff": -0.0033,
+        "bound_95": 0.0986,
         "resolved": false
       }
     },
@@ -374,113 +374,113 @@
         }
       },
       "2024–2026": {
-        "n_event": 33,
-        "n_base": 703,
-        "n_fri": 118,
+        "n_event": 34,
+        "n_base": 722,
+        "n_fri": 121,
         "abs_ret_mean": {
-          "event": 1.002,
-          "base": 0.963,
-          "fri": 1.022,
+          "event": 1.009,
+          "base": 0.985,
+          "fri": 1.052,
           "vs_base": {
-            "diff": 0.0389,
-            "bound_95": 0.3416,
+            "diff": 0.0244,
+            "bound_95": 0.3322,
             "resolved": false
           },
           "vs_fri": {
-            "diff": -0.0198,
-            "bound_95": 0.3916,
+            "diff": -0.0423,
+            "bound_95": 0.3846,
             "resolved": false
           }
         },
         "abs_ret_median": {
-          "event": 0.793,
-          "base": 0.723
+          "event": 0.822,
+          "base": 0.728
         },
         "range_mean": {
-          "event": 2.019,
-          "base": 1.857,
+          "event": 2.022,
+          "base": 1.884,
           "vs_base": {
-            "diff": 0.1614,
-            "bound_95": 0.3215,
+            "diff": 0.1373,
+            "bound_95": 0.3125,
             "resolved": false
           }
         },
         "ge1": {
           "event": {
-            "k": 12,
-            "n": 33,
-            "pct": 36.4,
+            "k": 13,
+            "n": 34,
+            "pct": 38.2,
             "ci95_pct": [
-              22.2,
-              53.4
+              23.9,
+              55.0
             ]
           },
           "base": {
-            "k": 247,
-            "n": 703,
-            "pct": 35.1,
+            "k": 260,
+            "n": 722,
+            "pct": 36.0,
             "ci95_pct": [
-              31.7,
-              38.7
+              32.6,
+              39.6
             ]
           }
         },
         "ge2": {
           "event": {
             "k": 6,
-            "n": 33,
-            "pct": 18.2,
+            "n": 34,
+            "pct": 17.6,
             "ci95_pct": [
-              8.6,
-              34.4
+              8.3,
+              33.5
             ]
           },
           "base": {
-            "k": 68,
-            "n": 703,
-            "pct": 9.7,
+            "k": 76,
+            "n": 722,
+            "pct": 10.5,
             "ci95_pct": [
-              7.7,
-              12.1
+              8.5,
+              13.0
             ]
           },
           "diff": {
-            "diff_pts": 8.5,
-            "bound_95_pts": 13.3,
+            "diff_pts": 7.1,
+            "bound_95_pts": 13.0,
             "resolved": false
           }
         },
         "up": {
           "event": {
             "k": 17,
-            "n": 33,
-            "pct": 51.5,
+            "n": 34,
+            "pct": 50.0,
             "ci95_pct": [
-              35.2,
-              67.5
+              34.1,
+              65.9
             ]
           },
           "base": {
-            "k": 392,
-            "n": 703,
-            "pct": 55.8,
+            "k": 399,
+            "n": 722,
+            "pct": 55.3,
             "ci95_pct": [
-              52.1,
-              59.4
+              51.6,
+              58.9
             ]
           },
           "diff": {
-            "diff_pts": -4.2,
-            "bound_95_pts": 17.4,
+            "diff_pts": -5.3,
+            "bound_95_pts": 17.2,
             "resolved": false
           }
         },
         "ret_mean": {
-          "event": 0.061,
-          "base": 0.097,
+          "event": 0.023,
+          "base": 0.088,
           "vs_base": {
-            "diff": -0.0353,
-            "bound_95": 0.4918,
+            "diff": -0.065,
+            "bound_95": 0.4837,
             "resolved": false
           }
         }
@@ -1862,132 +1862,138 @@
         "ret_pct": -0.859,
         "range_pct": 2.402,
         "drift5_pct": 1.243
+      },
+      {
+        "date": "2026-11-06",
+        "ret_pct": -1.241,
+        "range_pct": 2.12,
+        "drift5_pct": -4.618
       }
     ],
     "coverage": {
       "first": "2008-03-26",
-      "last": "2026-10-30",
+      "last": "2026-11-27",
       "release_dates_in_span_missing_from_series": [
         "2023-04-07"
       ]
     }
   },
   "intraday": {
-    "n_event": 32,
-    "n_base_fridays": 118,
+    "n_event": 33,
+    "n_base_fridays": 121,
     "skipped_release_dates": [
       "2026-04-03"
     ],
     "coverage": {
       "first": "2024-01-02 07:00:00+08:00",
-      "last": "2026-10-31 04:30:00+08:00"
+      "last": "2026-11-28 03:30:00+08:00"
     },
     "rng30": {
-      "event_mean": 0.971,
-      "event_median": 0.917,
-      "base_mean": 0.372,
-      "base_median": 0.317,
-      "multiple_of_base_median": 2.89,
+      "event_mean": 0.968,
+      "event_median": 0.891,
+      "base_mean": 0.377,
+      "base_median": 0.318,
+      "multiple_of_base_median": 2.8,
       "vs_base": {
-        "diff": 0.5993,
-        "bound_95": 0.1505,
+        "diff": 0.5916,
+        "bound_95": 0.1464,
         "resolved": true
       }
     },
     "points30_median": {
-      "event": 26.83,
+      "event": 28.32,
       "base": 10.74
     },
     "abs_r1h": {
-      "event_mean": 0.492,
+      "event_mean": 0.497,
       "base_mean": 0.235,
       "vs_base": {
-        "diff": 0.2568,
-        "bound_95": 0.1486,
+        "diff": 0.262,
+        "bound_95": 0.1445,
         "resolved": true
       }
     },
     "rng4h": {
-      "event_mean": 1.628,
-      "base_mean": 1.133,
+      "event_mean": 1.61,
+      "base_mean": 1.136,
       "vs_base": {
-        "diff": 0.4946,
-        "bound_95": 0.2369,
+        "diff": 0.4739,
+        "bound_95": 0.2329,
         "resolved": true
       }
     },
     "whipsaw": {
       "event": {
-        "k": 7,
-        "n": 32,
-        "pct": 21.9,
+        "k": 8,
+        "n": 33,
+        "pct": 24.2,
         "ci95_pct": [
-          11.0,
-          38.8
+          12.8,
+          41.0
         ]
       },
       "base": {
-        "k": 50,
-        "n": 118,
-        "pct": 42.4,
+        "k": 51,
+        "n": 121,
+        "pct": 42.1,
         "ci95_pct": [
-          33.8,
-          51.4
+          33.7,
+          51.1
         ]
       },
       "diff": {
-        "diff_pts": -20.5,
-        "bound_95_pts": 16.9,
+        "diff_pts": -17.9,
+        "bound_95_pts": 17.1,
         "resolved": true
       }
     },
     "posthoc_reverse_after_first_bar": {
       "note": "added after the pre-registered results were seen (disclosed in the study record, 2026-11-02): sign of close(bar 8) / close(bar 1) against the first-bar sign, so the first bar no longer counts toward its own continuation",
       "event": {
-        "k": 17,
-        "n": 32,
-        "pct": 53.1,
+        "k": 18,
+        "n": 33,
+        "pct": 54.5,
         "ci95_pct": [
-          36.4,
-          69.1
+          38.0,
+          70.2
         ]
       },
       "base": {
-        "k": 59,
-        "n": 118,
-        "pct": 50.0,
+        "k": 60,
+        "n": 121,
+        "pct": 49.6,
         "ci95_pct": [
-          41.1,
-          58.9
+          40.8,
+          58.4
         ]
       },
       "diff": {
-        "diff_pts": 3.1,
-        "bound_95_pts": 19.5,
+        "diff_pts": 5.0,
+        "bound_95_pts": 19.2,
         "resolved": false
       },
-      "event_after_mean_abs": 0.616,
-      "base_after_mean_abs": 0.521
+      "event_after_mean_abs": 0.609,
+      "base_after_mean_abs": 0.519
     },
     "first_bar_up": {
       "event": {
         "k": 19,
-        "n": 32,
-        "pct": 59.4,
+        "n": 33,
+        "pct": 57.6,
         "ci95_pct": [
-          42.3,
-          74.5
+          40.8,
+          72.8
         ]
       }
     },
     "r4h_up": {
       "event": {
-        "k": 16,
-        "n": 32,
-        "pct": 50.0,
+        "k": 17,
+        "n": 33,
+        "pct": 51.5,
         "ci95_pct": [
-          33.6,
-          66.4
+          35.2,
+          67.5
         ]
       }
     },
@@ -2407,12 +2413,25 @@
         "points30": 42.35,
         "date": "2026-10-02",
         "taipei": "20:30"
+      },
+      {
+        "r30": -0.362,
+        "rng30": 0.869,
+        "r1h": -0.68,
+        "r4h": 0.022,
+        "after": 0.385,
+        "reverse_after": true,
+        "rng4h": 1.044,
+        "whipsaw": true,
+        "points30": 35.273,
+        "date": "2026-11-06",
+        "taipei": "21:30"
       }
     ]
   },
   "schema_version": 1,
   "study_id": "RS-XAUUSD-20261102-001",
-  "generated_at": "2026-11-03T00:00:20+08:00",
+  "generated_at": "2026-11-29",
   "method": {
     "release_time": "08:30 America/New_York, converted with zoneinfo",
     "daily": "XAUUSD_1d close-to-close; release day D vs non-release days and non-release Fridays; drift close(D+5)/close(D); bound = 1.96 x pooled SE",
@@ -2426,7 +2445,7 @@
   "limitations": [
     "No payroll consensus or surprise data: 'good vs bad number' is not tested.",
     "Daily series is the repository XAUUSD_1d, not TradingView; levels differ slightly.",
-    "Intraday sample is 32 releases (2024-01 onward); shares carry wide intervals.",
+    "Intraday sample is 33 releases (2024-01 onward); shares carry wide intervals.",
     "Descriptive only; no trading rule is implied."
   ]
 }

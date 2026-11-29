@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-25T18:06:59+08:00",
+  "generated_at": "2026-11-29T13:49:41+08:00",
   "kinds": {
     "rule": {
       "label_zh": "已成規則",
@@ -2200,20 +2200,20 @@
       "topic": "market",
       "kind": "reference",
       "strength": "moderate",
-      "statement_zh": "非農公布日黃金單日大波動較多、方向分不出來；公布後 30 分鐘高低差約平常週五 2.5 倍",
-      "detail_zh": "2008 年以來 221 次非農，單日漲跌 2% 以上 12.2%（平常 6.3%，界線 4.4），收漲 55.7%（平常 52.4%，界線 6.7）。2024 年以來 32 次，第一根 30 分鐘高低差中位數 26.83 點（平常週五 10.74 點）；第一根之後和第一根反向 53.1%（平常 50.0%，界線 19.5，事後補算，分不出差別）。",
+      "statement_zh": "非農公布日黃金單日大波動較多、方向分不出來；公布後 30 分鐘高低差約平常週五 2.6 倍",
+      "detail_zh": "2008 年以來 222 次非農，單日漲跌 2% 以上 12.2%（平常 6.4%，界線 4.4），收漲 55.4%（平常 52.3%，界線 6.7）。2024 年以來 33 次，第一根 30 分鐘高低差中位數 28.32 點（平常週五 10.74 點）；第一根之後和第一根反向 54.5%（平常 49.6%，界線 19.2，事後補算，分不出差別）。",
       "how_to_use_zh": "非農前後預期波動放大，不要押方向；「先殺後拉」沒有證據。",
       "policy_ref": null,
       "prereg_ref": null,
       "backlog_ref": null,
       "supersedes": null,
       "since": "2026-11-02",
-      "reviewed_on": "2026-11-02",
+      "reviewed_on": "2026-11-29",
       "preliminary": null,
       "evidence": [
         {
           "study_id": "RS-XAUUSD-20261102-001",
-          "says_zh": "≥2% 日 12.2% 對 6.3%；30 分鐘高低差 26.83 對 10.74 點（約 2.5 倍）；之後反轉 53.1% 對 50.0%（事後）"
+          "says_zh": "≥2% 日 12.2% 對 6.4%；30 分鐘高低差 28.32 對 10.74 點（約 2.6 倍）；之後反轉 54.5% 對 49.6%（事後）"
         }
       ]
     },
@@ -2550,7 +2550,7 @@
         "反向單前瞻檢驗（PREREG-20261117-002）",
         "請分析的部位狀態"
       ],
-      "last_date": "2026-11-25"
+      "last_date": "2026-11-27"
     },
     {
       "id": "xau_30m_long",
@@ -2573,7 +2573,7 @@
         "CFTC 長期研究的價格",
         "週報"
       ],
-      "last_date": "2026-11-20"
+      "last_date": "2026-11-27"
     },
     {
       "id": "weekly_manual_set",
@@ -2583,7 +2583,7 @@
       "blocks_zh": [
         "週報"
       ],
-      "last_date": "2026-11-22"
+      "last_date": "2026-11-28"
     },
     {
       "id": "cftc_transcription",
@@ -4003,11 +4003,11 @@
       "id": "RS-XAUUSD-20261102-001",
       "market": "XAUUSD",
       "status": "confirmed",
-      "revision": 2,
+      "revision": 3,
       "theme": "event",
-      "title": "Gold on NFP days since 2008: more 2%+ days (12.2% vs 6.3%) and no detectable direction; the first 30m range is about 2.5x a normal Friday in points",
-      "title_zh": "非農公布日：黃金單日大波動較多、方向分不出來；公布後 30 分鐘高低差約平常週五的 2.5 倍",
-      "summary_zh": "2008 年以來 221 次非農：單日漲跌 2% 以上 12.2%，平常日 6.3%（差 5.9，界線 4.4）；方向分不出來（收漲 55.7% 對 52.4%，界線 6.7）。2024 年以來 32 次，公布後第一根 30 分鐘高低差中位數 26.83 點，平常週五 10.74 點。",
+      "title": "Gold on NFP days since 2008: more 2%+ days (12.2% vs 6.4%) and no detectable direction; the first 30m range is about 2.6x a normal Friday in points",
+      "title_zh": "非農公布日：黃金單日大波動較多、方向分不出來；公布後 30 分鐘高低差約平常週五的 2.6 倍",
+      "summary_zh": "2008 年以來 222 次非農：單日漲跌 2% 以上 12.2%，平常日 6.4%（差 5.7，界線 4.4）；方向分不出來（收漲 55.4% 對 52.3%，界線 6.7）。2024 年以來 33 次，公布後第一根 30 分鐘高低差中位數 28.32 美元／盎司，平常週五 10.74 美元／盎司。",
       "superseded_by": null,
       "visibility": "public",
       "url": "research/studies/RS-XAUUSD-20261102-001/",

@@ -1,0 +1,39 @@
+{
+  "inputs": {
+    "local-inputs/historical/XAUUSD_1d.csv": {
+      "original_filename": "XAUUSD_1d.csv",
+      "sha256": "e775688033a9a05f624dd134f622ebd6e28a6eda58765b570395f0aa8bf5e8da",
+      "size_bytes": 325206
+    },
+    "local-inputs/FX_IDC_XAUUSD, 30.csv": {
+      "original_filename": "FX_IDC_XAUUSD, 30.csv",
+      "sha256": "85136e93b4e2c6eb02f26b474225cfb22e57e708eec6e17ff449f8fc6bd7b687",
+      "size_bytes": 4433593
+    },
+    "local-inputs/FX_IDC_XAUUSD, 30_to_2026-10-03.csv": {
+      "original_filename": "FX_IDC_XAUUSD, 30_to_2026-10-03.csv",
+      "sha256": "f602bcd1a95a30feb15688821e01f1d487e2ff1246217bb1ac9bef0d53897d72",
+      "size_bytes": 203094
+    },
+    "local-inputs/FX_IDC_XAUUSD, 15_to_2026-10-31.csv": {
+      "original_filename": "FX_IDC_XAUUSD, 15_to_2026-10-31.csv",
+      "sha256": "b072bff335de8383a2da4daf6fc7cd1ce577d22c354d165b00a58f071ee355e9",
+      "size_bytes": 1183180
+    },
+    "local-inputs/XAUUSD_1d.csv": {
+      "original_filename": "XAUUSD_1d.csv",
+      "sha256": "cccb9ff715c32b077a89cbafd6f29a80e79de8c6eae0fdf3b53a3f5bf696ae04",
+      "size_bytes": 324926
+    },
+    "local-inputs/extension/FX_IDC_XAUUSD, 30.csv": {
+      "original_filename": "FX_IDC_XAUUSD, 30.csv",
+      "sha256": "2951e2c0af38ad3c5f6549666ff18274e95fc62c105111fce3b5e0a4202368cf",
+      "size_bytes": 460707
+    },
+    "local-inputs/nfp_release_dates.csv": {
+      "original_filename": "nfp_release_dates.csv",
+      "sha256": "2d8c8a0693b373e80bea36904c4d59af4f68f28db8d6496e0649a9358e10ffbb",
+      "size_bytes": 52919
+    }
+  }
+}
