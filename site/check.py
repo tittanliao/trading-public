@@ -327,14 +327,26 @@ def check_release_times(errors: list[str]) -> None:
                               f"{release['label']} is released at {release['time']} on a weekday")
 
 
-# The real account size. It reached the live site inside a published analysis.py even
-# though that study's whole public form is normalised per unit of capital precisely so the
-# account would not travel — the export rule only appended a comment beside the figure
-# instead of replacing it. A scan is cheaper than remembering.
-ACCOUNT_FIGURES = ("<account>", "<account>", "<account>")
+# Private figures that must never reach a published study. A figure once reached the live
+# site inside a published analysis.py; a scan is cheaper than remembering. The list itself
+# is private: it lives in the sibling private repository, never in this public one
+# (moved 2026-12-01). The check runs where that file exists — the publishing Mac,
+# through the private repository's autopublish — and is skipped where it does not (CI).
+PRIVATE_FIGURES_FILE = ROOT.parent / "trading-private/config/public_forbidden_figures.json"
+
+
+def private_figures() -> tuple[str, ...]:
+    try:
+        return tuple(json.loads(PRIVATE_FIGURES_FILE.read_text(encoding="utf-8"))["account_figures"])
+    except FileNotFoundError:
+        return ()
 
 
 def check_account_figures(errors: list[str]) -> None:
+    figures = private_figures()
+    if not figures:
+        print("note: private figures list not present here; account-figure scan skipped")
+        return
     for study_dir in (ROOT / "research/studies").iterdir():
         if not study_dir.is_dir():
             continue
@@ -342,10 +354,10 @@ def check_account_figures(errors: list[str]) -> None:
             if path.suffix not in {".py", ".json", ".md", ".html"}:
                 continue
             text = path.read_text(encoding="utf-8", errors="ignore")
-            for token in ACCOUNT_FIGURES:
+            for number, token in enumerate(figures, 1):
                 if token in text:
                     errors.append(
-                        f"account size '{token}' present in {path.relative_to(ROOT)}; "
+                        f"private figure #{number} of the private list present in {path.relative_to(ROOT)}; "
                         f"published research must state capital per unit, not the real account"
                     )
 
