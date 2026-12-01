@@ -1,0 +1,18 @@
+{
+  "study_id": "RS-XAUUSD-20260727-008",
+  "note": "Where each input this script reads comes from. Stage a file with the matching sha256 at the given path before running analysis.py.",
+  "inputs": {
+    "research/studies/RS-XAUUSD-20260727-006/results.json": {
+      "original_filename": "results.json",
+      "sha256": "0aa1296cbd86f3e3f2a292318332c6bf8ed0cb3b3f6f326bb4fdece53f9ef080",
+      "size_bytes": 37727,
+      "role": "solo_study_RS-XAUUSD-20260727-006"
+    },
+    "research/studies/RS-XAUUSD-20260727-007/results.json": {
+      "original_filename": "results.json",
+      "sha256": "8d151d92531f4edeec77b26c38b3c0d9f6673e817eddba69cbe72fb3395af6a7",
+      "size_bytes": 37344,
+      "role": "solo_study_RS-XAUUSD-20260727-007"
+    }
+  }
+}
