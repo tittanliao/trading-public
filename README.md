@@ -15,7 +15,7 @@ reports and account information are never published.
 The site is the YouTube channel's reference shelf, 「半導體大叔的黃金筆記」 (`CHANNEL_NAME` in
 `site/build.py`): viewers arrive from video descriptions, mostly on a phone. Five menu items
 (首頁／黃金週報／影片／研究筆記／名詞). The generator writes only this allow-list (`routes()`, plus
-the unlisted `/lab/`); optional routes appear only when their data files exist:
+the unlisted `/lab/` and `/private/`); optional routes appear only when their data files exist:
 
 ```text
 /                                          home: latest long film, this week's report in plain words, four series
@@ -29,6 +29,7 @@ the unlisted `/lab/`); optional routes appear only when their data files exist:
 /overview/  /strategies/performance/  /xauusd/dashboard/  /tools/github/
 /research/null-results/  /research/backlog/   kept at their addresses, out of the menu, listed on /lab/
 /lab/                                      unlisted index (noindex, not in the sitemap)
+/private/                                  unlisted hub of every password page (noindex, not in the sitemap)
 ```
 
 Studies are discovered from `research/studies/*/study.json`; `site/audience.json` says whether
@@ -36,7 +37,8 @@ each is for viewers (with its series) or the lab. A public weekly page shows mar
 the event calendar, CFTC, news and the video; the recommendation, close-out deadlines and the
 strategy section are only in the full edition. Password pages (`research/locked/`,
 `research/locked/weekly/<week>/`, `research/locked/overview/`, `channel/log/`) are encrypted in the
-private workspace and never generated here. `site/address_contract.json` records every address,
+private workspace and never generated here. `/private/` links every one of them; the password is entered once
+per browser tab (kept in `sessionStorage`, never `localStorage` or the URL). `site/address_contract.json` records every address,
 file and summary/study-package hash as of 2026-12-02; `site/check.py` fails if one disappears or
 changes.
 

@@ -1670,10 +1670,30 @@ def glossary_page() -> str:
 
 
 LOCKED_PAGES = [
-    ("research/locked/", "研究密碼頁", "以帳戶紀錄做的研究。"),
-    ("research/locked/overview/", "研究總覽完整版", "帳戶與部位、執行與主觀判斷兩類結論與證據。"),
     ("channel/log/", "頻道工作紀錄", "頻道的製作紀錄。"),
+    ("research/locked/", "帳戶研究", "以帳戶自己的交易紀錄做的研究。"),
+    ("research/locked/overview/", "研究總覽完整版", "包含帳戶與部位、執行與主觀判斷兩類結論與證據。"),
 ]
+
+
+def private_page() -> str:
+    """/private/: one address to remember for every password page (decision 2026-12-02).
+    Unlisted like /lab/; the pages themselves keep their addresses. The password is asked
+    once per browser tab: the shell keeps it in sessionStorage (publish_locked_page.py)."""
+    fixed = "".join(f'<li><a href="../{attr(href)}">{esc(label)}</a><br><span class="muted">{esc(note)}</span></li>'
+                    for href, label, note in LOCKED_PAGES)
+    weeks = "".join(f'<li><a href="../{attr(locked_weekly_path(w)[:-len("index.html")])}">{esc(w)} 週報完整版</a>'
+                    f' <span class="muted">{esc(week_dates_label(w))}</span></li>'
+                    for w in sorted(weekly_weeks(), reverse=True))
+    body = f"""
+<h1>密碼頁</h1>
+<p class="lede">所有需要密碼的頁面都在這裡。輸入一次密碼後，同一個分頁裡打開其他密碼頁不用再輸入；關掉分頁就要重新輸入。</p>
+<section class="block-section"><h2>工作紀錄與研究</h2><ul class="lab-list">{fixed}</ul></section>
+<section class="block-section"><h2>週報完整版</h2>
+<p class="muted">含本週建議、平倉期限與策略段落；最新的在最上面。</p><ul class="lab-list">{weeks}</ul></section>
+<p class="more muted"><a href="../lab/">研究清單 →</a></p>
+"""
+    return document("密碼頁", "需要密碼的頁面。", 1, body, noindex=True)
 
 
 def lab_page() -> str:
@@ -1691,10 +1711,6 @@ def lab_page() -> str:
     ]
     tool_items = "".join(f'<li><a href="../{attr(href)}">{esc(label)}</a>　<span class="muted">{esc(note)}</span></li>'
                          for href, label, note in tools)
-    locked_items = "".join(f'<li><a href="../{attr(href)}">🔒 {esc(label)}</a>　<span class="muted">{esc(note)}</span></li>'
-                           for href, label, note in LOCKED_PAGES)
-    weeks_full = "、".join(f'<a href="../research/locked/weekly/{attr(w)}/">{esc(w)}</a>' for w in sorted(weekly_weeks(), reverse=True))
-    locked_items += f'<li>🔒 週報完整版（含本週建議、平倉期限與策略段落）：{weeks_full}</li>'
 
     def group(name: str) -> str:
         return "".join(study_card(sid, summaries, "../research/") for sid in PUBLISHED_STUDIES
@@ -1706,7 +1722,7 @@ def lab_page() -> str:
 <p class="lede">策略研究、工具頁與密碼頁的入口。這一頁不在選單裡，也不給搜尋引擎收錄；給觀眾看的研究在
 <a href="../research/">研究筆記</a>。</p>
 <section class="block-section"><h2>工具與總覽</h2><ul class="lab-list">{tool_items}</ul></section>
-<section class="block-section"><h2>密碼頁</h2><ul class="lab-list">{locked_items}</ul></section>
+<section class="block-section"><h2>密碼頁</h2><p><a href="../private/">🔒 所有需要密碼的頁面 →</a></p></section>
 <section class="block-section"><h2>策略研究 <span class="muted">{n_strategy} 份</span></h2>
 <p class="muted">策略、帳戶風險與訊號的研究。</p><div class="study-list">{group("strategy")}</div></section>
 <section class="block-section"><h2>其他研究 <span class="muted">{n_other} 份</span></h2>
@@ -2461,7 +2477,7 @@ OVERVIEW_JS = r"""
 
 # Generated like every route but left out of routes(): not in the sitemap, not linked from the
 # navigation, noindex. site/check.py still checks their links and tables.
-UNLISTED_ROUTES = ["lab"]
+UNLISTED_ROUTES = ["lab", "private"]
 
 
 def locked_weekly_document(week: str) -> str:
@@ -2500,6 +2516,7 @@ def generated_pages() -> dict[str, str]:
         "overview/index.html": overview_page(),
         "glossary/index.html": glossary_page(),
         "lab/index.html": lab_page(),
+        "private/index.html": private_page(),
         "research/index.html": research_index_page(),
         "research/null-results/index.html": null_results_page(),
         "research/backlog/index.html": backlog_page(),

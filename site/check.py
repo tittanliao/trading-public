@@ -371,14 +371,29 @@ def check_new_pages(errors: list[str]) -> None:
         for term in group["terms"]:
             if not any(m in corpus for m in term["match"]):
                 errors.append(f"glossary term {term['term']!r} appears on no weekly or viewer study page")
+    hub = (ROOT / "private/index.html").read_text(encoding="utf-8") if (ROOT / "private/index.html").is_file() else ""
+    if not hub:
+        errors.append("private/ (the password-page hub) is missing")
+    elif '<meta name="robots" content="noindex, nofollow">' not in hub:
+        errors.append("private/ must be noindex")
+    if "/private/" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"):
+        errors.append("private/ must not be in the sitemap")
+    linked = {link.lstrip("./") for link in re.findall(r'href="([^"]+)"', hub)}
+    existing = sorted({str(p.relative_to(ROOT).parent) + "/" for d in LOCKED_DIRS
+                       for p in (ROOT / d).rglob("index.html")})
+    for rel in existing:
+        if rel not in linked:
+            errors.append(f"private/ does not link the password page {rel}")
     lab = (ROOT / "lab/index.html").read_text(encoding="utf-8")
     if '<meta name="robots" content="noindex, nofollow">' not in lab:
         errors.append("lab/ must be noindex")
     if "/lab/" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"):
         errors.append("lab/ must not be in the sitemap")
     for page in GENERATED_PAGES:
-        if 'href="lab/"' in page.read_text(encoding="utf-8").split("</nav>")[0]:
-            errors.append(f"{page.relative_to(ROOT)}: lab/ is in the navigation")
+        menu = page.read_text(encoding="utf-8").split("</nav>")[0]
+        for unlisted in ("lab/", "private/"):
+            if f'{unlisted}"' in menu:
+                errors.append(f"{page.relative_to(ROOT)}: {unlisted} is in the navigation")
     for sid in PUBLISHED_STUDIES:
         if audience[sid].get("audience") not in {"viewer", "lab"}:
             errors.append(f"{sid}: audience must be viewer or lab")
