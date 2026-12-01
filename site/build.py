@@ -22,6 +22,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import copy
 import html
 import json
 import re
@@ -1051,7 +1052,8 @@ def weekly_index_page() -> str:
 # close-out deadlines, the S1/S2 stance and the internal words around them -- is rendered
 # only in the full edition on the password page (research/locked/weekly/<week>/). The
 # published summary.json files are never edited, so the public template filters instead.
-PLAN_WORDS = re.compile(r"S1|S2|POLICY|規則\s*\d|（規則|規則）|密碼頁|平倉|全平|進場|本週建議|部位|Entry|SL\b|帳戶|擁有者")
+# 未平倉 (open interest) and CFTC 部位 are market facts, not the plan, so neither word alone is here.
+PLAN_WORDS = re.compile(r"S1|S2|POLICY|規則\s*\d|（規則|規則）|密碼頁|(?<!未)平倉|全平|進場|本週建議|部位大小|加碼|Entry|SL\b|擁有者")
 INTERNAL_ASIDE = re.compile(r"（[^（）]*(?:未經核准|未核准|執行者|POLICY|規則|S1|S2)[^（）]*）")
 _CLAUSE_PART = r"(?:[^，,；;。.]|\.(?=\S))*"   # a period inside a number or a version is not a clause end
 STRATEGY_CLAUSE = re.compile(r"[，,；;]?\s*" + _CLAUSE_PART + r"(?:S1|S2|不進場)" + _CLAUSE_PART)
@@ -1077,6 +1079,70 @@ def public_text(text: object, full: bool = False) -> str:
     text = STRATEGY_CLAUSE.sub("", strip_internal(text))
     text = re.sub(r"([。.])\s*[，,；;]\s*", r"\1 " if text.isascii() else r"\1", text)
     return text.lstrip("，,；; ").strip()
+
+
+# From 2026-W50 the exporter (trading-private publish_public_summary.py) publishes this shape:
+# the summary below minus the trading plan, marked `public_shape`. The complete summary stays in
+# trading-private (research/locked/weekly/<week>/summary.json) and only the sealed full edition
+# carries it. The 16 editions W34-W49 have no marker and keep their bytes (address contract).
+PUBLIC_SHAPE = "market_only"
+TRADING_KEYS = ("recommendation", "strategy_plan", "strategy_performance")
+
+
+def market_only_summary(full: dict) -> dict:
+    """The public summary of a new edition: what the public page shows, nothing else.
+    Leaves out the recommendation (its market-turn condition is kept as `invalidation`), the
+    strategy plan and performance, the reader's action line, close-out rows and the stay-out
+    column, the per-event handling, the levels' `use_zh`, and every clause or bullet about the
+    trading plan."""
+    s = copy.deepcopy(full)
+    recommendation = s.pop("recommendation", None) or {}
+    for key in TRADING_KEYS:
+        s.pop(key, None)
+    if recommendation.get("invalidation"):
+        s["invalidation"] = public_text(recommendation["invalidation"])
+    s["public_shape"] = PUBLIC_SHAPE
+    s["disclaimer"] = DISCLAIMER
+    s["market_summary"] = public_text(s.get("market_summary", ""))
+    for key in ("agreements", "disagreements", "evidence_limits"):
+        if key in s:
+            s[key] = market_only(s[key] or [])
+    s["key_levels"] = [{**{k: v for k, v in level.items() if k != "use_zh"},
+                        "label": public_text(level.get("label", "")),
+                        **({"basis": public_text(level["basis"])} if "basis" in level else {})}
+                       for level in s.get("key_levels") or []]
+    s["adopted_scenarios"] = [{**sc, **{f: public_text(sc[f]) for f in ("conditions", "invalidation", "targets", "summary_zh")
+                                        if isinstance(sc.get(f), str)}}
+                              for sc in s.get("adopted_scenarios") or []]
+    s["event_risk"] = [{k: v for k, v in e.items() if k != "handling"}
+                       for e in s.get("event_risk") or [] if not PLAN_WORDS.search(str(e.get("name", "")))]
+    reader = s.get("reader")
+    if isinstance(reader, dict):
+        reader.pop("action_zh", None)
+        for key in ("watch_zh", "last_week_zh"):
+            if key in reader:
+                reader[key] = market_only(reader[key] or [])
+        if "next_week" in reader:
+            reader["next_week"] = [{k: v for k, v in item.items() if k != "stay_out_zh"}
+                                   for item in reader["next_week"] or [] if not PLAN_WORDS.search(str(item.get("event_zh", "")))]
+    return s
+
+
+def market_only_problems(s: dict) -> list[str]:
+    """What a `market_only` public summary must not carry (site/check.py and the exporter)."""
+    found = [f"carries {key}" for key in TRADING_KEYS if key in s]
+    reader = s.get("reader") or {}
+    if "action_zh" in reader:
+        found.append("carries reader.action_zh")
+    if any("stay_out_zh" in item for item in reader.get("next_week") or []):
+        found.append("carries reader.next_week[].stay_out_zh")
+    if any("handling" in e for e in s.get("event_risk") or []):
+        found.append("carries event_risk[].handling")
+    if any("use_zh" in level for level in s.get("key_levels") or []):
+        found.append("carries key_levels[].use_zh")
+    text = json.dumps({k: v for k, v in s.items() if k not in ("news_digest", "cftc_evidence")}, ensure_ascii=False)
+    found += [f"says {m.group(0)!r}" for m in PLAN_WORDS.finditer(text)]
+    return found
 
 
 def locked_weekly_path(week: str) -> str:
@@ -1120,7 +1186,7 @@ def weekly_reader_page(week: str, s: dict, full: bool = False) -> str:
         ("th", esc(p["strategy"]), p["strategy"].lower(), False),
         ("td", esc(p["stance"]), p["stance"], False),
         ("td", esc(p.get("summary_zh") or p["entry"]), "", False),
-    ] for p in s["strategy_plan"]]
+    ] for p in s.get("strategy_plan") or []]
     ev_rows = [[
         ("th", esc(str(e["scheduled_at"])[:16].replace("T", " ")), str(e["scheduled_at"]), False),
         ("td", esc(e["name"]), e["name"].lower(), False),
@@ -1279,7 +1345,7 @@ def weekly_reader_page(week: str, s: dict, full: bool = False) -> str:
     detail_strategies = render_table(
         [("策略", False), ("Entry", False), ("SL", False), ("Risk", False)],
         [[("th", esc(p["strategy"]), p["strategy"].lower(), False), ("td", esc(p["entry"]), "", False),
-          ("td", esc(p["stop"]), "", False), ("td", esc(p["risk"]), "", False)] for p in s["strategy_plan"]])
+          ("td", esc(p["stop"]), "", False), ("td", esc(p["risk"]), "", False)] for p in s.get("strategy_plan") or []])
     detail_cftc = (f'<h3>CFTC 完整數字</h3><p class="prose">{esc(s["cftc_evidence"]["note"])}</p>'
                    if s.get("cftc_evidence") and r.get("cftc_zh") else "")
     comparison = ""
@@ -1298,6 +1364,7 @@ def weekly_reader_page(week: str, s: dict, full: bool = False) -> str:
         )
 
     action = f'<p class="weekly-action"><strong>本週建議</strong>　{esc(r["action_zh"])}</p>\n' if full else ""
+    turn = (s.get("recommendation") or {}).get("invalidation") or s.get("invalidation") or ""
     plan = (f'<section class="block-section"><h2>S1／S2</h2>{render_table([("策略", False), ("立場", False), ("條件", False)], sp_rows)}</section>\n'
             if full else "")
     body = f"""
@@ -1312,20 +1379,20 @@ def weekly_reader_page(week: str, s: dict, full: bool = False) -> str:
 <figcaption>綠＝支撐　紅＝阻力　灰＝樞紐　黃虛線＝劇本觸發價 <a class="chart-full" href="{attr(s['levels_chart']['file'])}">開啟原圖 ↗</a></figcaption></figure>
 {levels}</section>
 <section class="block-section"><h2>劇本</h2>{scenarios}</section>
-<section class="block-section reading-rail"><h2>本週看什麼</h2><ul class="watch-list">{bullets(r['watch_zh'])}</ul></section>
+{f'<section class="block-section reading-rail"><h2>本週看什麼</h2><ul class="watch-list">{bullets(r["watch_zh"])}</ul></section>' if (r.get("watch_zh") if full else market_only(r.get("watch_zh") or [])) else ""}
 {plan}<section class="block-section"><h2>事件</h2>{render_table(ev_headers, ev_rows)}</section>
-<section class="block-section reading-rail"><h2>上週回顧</h2><ul class="watch-list">{bullets(r['last_week_zh'])}</ul></section>
+{f'<section class="block-section reading-rail"><h2>上週回顧</h2><ul class="watch-list">{bullets(r["last_week_zh"])}</ul></section>' if (r.get("last_week_zh") if full else market_only(r.get("last_week_zh") or [])) else ""}
 <section class="block-section">{four_week}</section>
 {news}{cftc}{perf}
 <details class="weekly-details"><summary>展開看細節：價位依據、劇本完整條件、市場摘要、證據限制</summary>
 <h3>市場摘要</h3><p class="prose">{esc(s['market_summary'])}</p>
 <h3>價位依據</h3>{detail_levels}
 <h3>劇本完整條件</h3>{detail_scenarios}
-<h3>轉折條件</h3><p class="prose">{esc(s['recommendation'].get('invalidation', ''))}</p>
+{f'<h3>轉折條件</h3><p class="prose">{esc(turn)}</p>' if turn else ""}
 {f"<h3>S1／S2 完整條件</h3>{detail_strategies}" if full else ""}
 {detail_cftc}
 {comparison}
-<h3>證據限制</h3><ul class="limitations-list">{bullets(s['evidence_limits'])}</ul>
+{f'<h3>證據限制</h3><ul class="limitations-list">{bullets(s["evidence_limits"])}</ul>' if (s.get("evidence_limits") if full else market_only(s.get("evidence_limits") or [])) else ""}
 </details>
 <section class="block-section reading-rail"><p class="disclaimer">{esc(s['disclaimer'] if full else DISCLAIMER)}</p></section>
 """
@@ -1345,8 +1412,9 @@ def weekly_document(week: str, s: dict, description: str, body: str, full: bool)
                     noindex=True, base=f"../../../../xauusd/weekly/{week}/")
 
 
-def weekly_report_page(week: str, full: bool = False) -> str:
-    s = load_json(ROOT / "xauusd/weekly" / week / "summary.json")
+def weekly_report_page(week: str, full: bool = False, summary: dict | None = None) -> str:
+    """`summary` is the complete private summary of a `market_only` edition, for its full edition."""
+    s = summary or load_json(ROOT / "xauusd/weekly" / week / "summary.json")
     if s.get("reader"):
         return weekly_reader_page(week, s, full)
 
@@ -1430,7 +1498,7 @@ def weekly_report_page(week: str, full: bool = False) -> str:
         ("td", esc(p["entry"]), p["entry"].lower(), False),
         ("td", esc(p["stop"]), p["stop"].lower(), False),
         ("td", esc(p["risk"]), p["risk"].lower(), False),
-    ] for p in s["strategy_plan"]]
+    ] for p in s.get("strategy_plan") or []]
 
     ev_headers = [("事件", False), ("時間", False)] + ([("處置", False)] if full else [])
     ev_rows = [[
@@ -2480,11 +2548,16 @@ OVERVIEW_JS = r"""
 UNLISTED_ROUTES = ["lab", "private"]
 
 
-def locked_weekly_document(week: str) -> str:
+def locked_weekly_document(week: str, full_summary: dict | None = None) -> str:
     """The full edition of one week, as plaintext for its password page
     (research/locked/weekly/<week>/). trading-private scripts/research/publish_locked_site_pages.py
-    encrypts it; this site never writes that page itself."""
-    return video_at_bottom(weekly_report_page(week, full=True), video_block("week", week, "reading-rail"))
+    encrypts it; this site never writes that page itself. A `market_only` edition needs its
+    complete summary from trading-private (`full_summary`); the 16 older ones render from the
+    public file."""
+    public = load_json(ROOT / "xauusd/weekly" / week / "summary.json")
+    if public.get("public_shape") == PUBLIC_SHAPE and full_summary is None:
+        raise ValueError(f"{week}: a {PUBLIC_SHAPE} edition's full edition needs its private full summary")
+    return video_at_bottom(weekly_report_page(week, full=True, summary=full_summary), video_block("week", week, "reading-rail"))
 
 
 def locked_overview_document(full_overview: dict) -> str:

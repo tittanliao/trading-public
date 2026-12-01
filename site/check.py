@@ -237,7 +237,15 @@ def check_public_weekly_words(where: str, text: str, errors: list[str]) -> None:
 def check_reader_edition(week: str, page: Path, text: str, summary: dict, errors: list[str]) -> None:
     """Reader-format editions (decided 2026-10-10): the sections, the chart, and a body
     short enough to read — everything outside the folded details counts toward the limit."""
-    headings = READER_HEADINGS + (["市場消息"] if summary.get("news_digest") else [])
+    import build as gen
+    reader = summary.get("reader") or {}
+    # A list left empty once the plan bullets are out has no section (and no empty heading).
+    empty = {"本週看什麼": not gen.market_only(reader.get("watch_zh") or []),
+             "上週回顧": not gen.market_only(reader.get("last_week_zh") or [])}
+    headings = [h for h in READER_HEADINGS if not empty.get(h)] + (["市場消息"] if summary.get("news_digest") else [])
+    for heading, is_empty in empty.items():
+        if is_empty and f"<h2>{heading}</h2>" in text:
+            errors.append(f"{week} reader edition shows an empty section: {heading}")
     for heading in headings:
         if f"<h2>{heading}</h2>" not in text:
             errors.append(f"{week} reader edition is missing section: {heading}")
@@ -341,9 +349,25 @@ def check_locked_pages(errors: list[str]) -> None:
     for rel in LOCKED_DIRS:
         if f"/{rel}" in sitemap:
             errors.append(f"sitemap lists a password page: {rel}")
-    # What each full edition must carry, checked on the plaintext before it is sealed.
+    # What each full edition must carry, checked on the plaintext before it is sealed. A
+    # `market_only` edition (from 2026-W50) has no trading fields here; its plaintext exists only in
+    # trading-private, where publish_locked_site_pages.py makes the same assertion before sealing.
+    contract = json.loads((ROOT / "site/address_contract.json").read_text(encoding="utf-8"))["sha256"]
     for week in weekly_weeks():
-        summary = json.loads((ROOT / "xauusd/weekly" / week / "summary.json").read_text(encoding="utf-8"))
+        rel = f"xauusd/weekly/{week}/summary.json"
+        summary = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+        shape = summary.get("public_shape")
+        if shape == gen.PUBLIC_SHAPE:
+            for problem in gen.market_only_problems(summary):
+                errors.append(f"{week} {gen.PUBLIC_SHAPE} public summary {problem}")
+            continue
+        if shape is not None:
+            errors.append(f"{week}: unknown public_shape {shape!r}")
+            continue
+        if rel not in contract:
+            errors.append(f"{week}: a summary without public_shape must be one of the editions recorded in "
+                          f"site/address_contract.json; a new edition is published as {gen.PUBLIC_SHAPE}")
+            continue
         full = gen.locked_weekly_document(week)
         needed = f"<h2>{PLAN_HEADING}</h2>" if summary.get("reader") else "S1／S2 計畫"
         if needed not in full:

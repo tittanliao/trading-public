@@ -35,7 +35,11 @@ the unlisted `/lab/` and `/private/`); optional routes appear only when their da
 Studies are discovered from `research/studies/*/study.json`; `site/audience.json` says whether
 each is for viewers (with its series) or the lab. A public weekly page shows market facts, levels,
 the event calendar, CFTC, news and the video; the recommendation, close-out deadlines and the
-strategy section are only in the full edition. Password pages (`research/locked/`,
+strategy section are only in the full edition. From 2026-W50 the published `summary.json` itself carries
+none of them: it is marked `"public_shape": "market_only"` (`market_only_summary` in
+`site/build.py`, applied by the private exporter), and the complete summary stays private. The 16
+editions W34–W49 have no marker and keep their bytes; `site/check.py` accepts an unmarked summary
+only if it is one of those 16. Password pages (`research/locked/`,
 `research/locked/weekly/<week>/`, `research/locked/overview/`, `channel/log/`) are encrypted in the
 private workspace and never generated here. `/private/` links every one of them; the password is entered once
 per browser tab (kept in `sessionStorage`, never `localStorage` or the URL). `site/address_contract.json` records every address,
