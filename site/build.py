@@ -707,14 +707,19 @@ def block_limitations(value: list[str]) -> str:
     return f'<ul class="limitations-list">{items}</ul>'
 
 
-def block_evidence_links() -> str:
+def block_evidence_links(study_id: str = "") -> str:
     links = [
         ("analysis.py — Method", "analysis.py"),
         ("results.json — Results", "results.json"),
         ("study.json — Study manifest", "study.json"),
     ]
+    has_inputs = bool(study_id) and (study_dir(study_id) / "reproduction_inputs.json").is_file()
+    if has_inputs:
+        links.append(("reproduction_inputs.json — Reproduction inputs", "reproduction_inputs.json"))
     items = "".join(f'<li><a href="{href}">{esc(label)}</a></li>' for label, href in links)
-    return f'<ul class="evidence-links">{items}</ul>'
+    note = ('<p class="muted">reproduction_inputs.json 列出重跑 analysis.py 所需的輸入檔，'
+            '含檔名、大小與雜湊；原始資料不公開。</p>') if has_inputs else ""
+    return f'<ul class="evidence-links">{items}</ul>{note}'
 
 
 BLOCK_TITLES = {
@@ -734,7 +739,7 @@ def render_block(block: dict, study: dict, results: dict) -> str:
     if kind == "evidence_pair":
         return block_evidence_pair(block, study, results)
     if kind == "evidence_links":
-        body = block_evidence_links()
+        body = block_evidence_links(study.get("id", ""))
     else:
         value = resolve_source(study, results, block.get("source", ""))
         if value is None:
