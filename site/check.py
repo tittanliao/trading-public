@@ -681,12 +681,19 @@ def check_overview(errors: list[str]) -> None:
             errors.append(f"overview source {src.get('id')}: stale_after_days must be an integer")
 
 
+def check_address_contract(errors: list[str]) -> None:
+    """Every address in site/address_contract.json still resolves, and every weekly
+    summary.json and study package file recorded there is byte-identical."""
+    import address_contract
+    errors.extend(address_contract.check())
+
+
 def main() -> int:
     errors: list[str] = []
     for fn in (check_routes, check_retired, check_links_and_images, check_weekly_sections, check_release_times,
                check_backlog, check_charts, check_privacy, check_account_figures, check_null_results, check_tables, check_presentation_blocks,
                check_table_columns, check_analysis_reproducibility, check_results_fingerprints, check_study_order,
-               check_overview):
+               check_overview, check_address_contract):
         fn(errors)
     print(json.dumps({
         "routes checked": len(GENERATED_PAGES),
