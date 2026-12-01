@@ -1175,8 +1175,11 @@ def weekly_reader_page(week: str, s: dict) -> str:
             ("td", fmt_cell(r.get("low")), sort_key(r.get("low")), True),
             ("td", fmt_cell(r.get("close")), sort_key(r.get("close")), True),
             ("td", esc(r.get("change", "")), str(r.get("change", "")), False),
-        ] for r in s["four_week_overview"]]
-        four_week = render_table([("週", False), ("開", True), ("高", True), ("低", True), ("收", True), ("漲跌", False)], rows)
+        ] + ([("td", esc(r.get("note", "")), str(r.get("note", "")), False)]
+             if any(x.get("note") for x in s["four_week_overview"]) else [])
+            for r in s["four_week_overview"]]
+        four_week = render_table([("週", False), ("開", True), ("高", True), ("低", True), ("收", True), ("漲跌", False)]
+                                 + ([("備註", False)] if any(x.get("note") for x in s["four_week_overview"]) else []), rows)
 
     cftc = ""
     if s.get("cftc_evidence"):
