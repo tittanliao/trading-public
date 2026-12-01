@@ -12,25 +12,33 @@ reports and account information are never published.
 
 ## Website
 
-Weekly is the primary product; Research is the evidence library behind it. The generator
-(`site/build.py`) writes only this route allow-list (`routes()`); optional routes appear
-only when their data files exist:
+The site is the YouTube channel's reference shelf, 「半導體大叔的黃金筆記」 (`CHANNEL_NAME` in
+`site/build.py`): viewers arrive from video descriptions, mostly on a phone. Five menu items
+(首頁／黃金週報／影片／研究筆記／名詞). The generator writes only this allow-list (`routes()`, plus
+the unlisted `/lab/`); optional routes appear only when their data files exist:
 
 ```text
-/                                          home
-/xauusd/weekly/                            latest weekly edition
-/xauusd/weekly/<forecast-week>/            one dated page per published edition (16 at present, 2026-W34 to 2026-W49)
+/                                          home: latest long film, this week's report in plain words, four series
+/xauusd/weekly/                            黃金週報: every edition, newest first
+/xauusd/weekly/<forecast-week>/            one public page per edition (16, 2026-W34 to 2026-W49)
 /xauusd/weekly/<forecast-week>/perspectives/<producer>/   producer views, when present
-/xauusd/dashboard/                         optional
-/tools/github/                             optional
-/youtube/                                  optional
-/strategies/performance/                   optional
-/overview/
-/research/
-/research/null-results/
-/research/backlog/
-/research/studies/<study-id>/              one per published study (75 pages at present)
+/youtube/                                  影片: every public video, by series and year
+/research/                                 研究筆記: studies made for viewers (site/audience.json)
+/research/studies/<study-id>/              one per published study (75), headed by title_zh when present
+/glossary/                                 名詞: site/glossary.json
+/overview/  /strategies/performance/  /xauusd/dashboard/  /tools/github/
+/research/null-results/  /research/backlog/   kept at their addresses, out of the menu, listed on /lab/
+/lab/                                      unlisted index (noindex, not in the sitemap)
 ```
+
+Studies are discovered from `research/studies/*/study.json`; `site/audience.json` says whether
+each is for viewers (with its series) or the lab. A public weekly page shows market facts, levels,
+the event calendar, CFTC, news and the video; the recommendation, close-out deadlines and the
+strategy section are only in the full edition. Password pages (`research/locked/`,
+`research/locked/weekly/<week>/`, `research/locked/overview/`, `channel/log/`) are encrypted in the
+private workspace and never generated here. `site/address_contract.json` records every address,
+file and summary/study-package hash as of 2026-12-02; `site/check.py` fails if one disappears or
+changes.
 
 Every published Weekly edition keeps a dated archive page. That is a contract, not a
 preference: `/xauusd/weekly/<week>/` is a stable address and the private release receipts
@@ -39,7 +47,7 @@ record those exact URLs as publication proof, so deleting one breaks a signed re
 ```sh
 python3 -B site/build.py            # write mode
 python3 -B site/build.py --check    # fails on any generated drift
-python3 -B site/check.py            # route allow-list, dead links, images, privacy
+python3 -B site/check.py            # route allow-list, dead links, images, privacy, address contract
 ```
 
 Study narratives, presentation blueprints and weekly summaries are authored in the
