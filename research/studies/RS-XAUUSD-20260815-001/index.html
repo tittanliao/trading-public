@@ -5,20 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="S1 V3.9 或 S2 V3.2 出訊號之後，先不要立刻進場，改成等下一根、或下兩根 30 分鐘 K 棒收完；只要這段等待期間跌破訊號 K 棒的最低點就放棄這筆。這樣的「等確認」規則，能不能把賠錢的單子先篩掉？">
 <meta name="google-site-verification" content="R0rIHVMBqObQBnuGRKDUHgtiQzJN85kWQ6PT1xoaDZo">
-<title>S1 V3.9 / S2 V3.2 — post-signal 1–2 bar confirmation · Trading Research</title>
+<title>S1 V3.9 / S2 V3.2 — post-signal 1–2 bar confirmation · 半導體大叔的黃金筆記</title>
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../../favicon.svg">
 <link rel="stylesheet" href="../../../site/style.css">
 </head>
 <body>
 <header class="shell wide">
-<nav class="nav"><a class="brand" href="../../../index.html">Trading Research</a><div class="nav-links"><a href="../../../index.html">Home</a><a href="../../../xauusd/weekly/">Weekly</a><a href="../../../xauusd/dashboard/">Dashboard 儀表板</a><a href="../../../overview/">Overview 總覽</a><a href="../../../research/">Research</a><a href="../../../strategies/performance/">策略績效</a><a href="../../../tools/github/">GitHub 月報</a><a href="../../../youtube/">YouTube</a></div></nav>
+<nav class="nav"><a class="brand" href="../../../index.html">半導體大叔的黃金筆記</a><div class="nav-links"><a href="../../../index.html">首頁</a><a href="../../../xauusd/weekly/">黃金週報</a><a href="../../../youtube/">影片</a><a href="../../../research/">研究筆記</a><a href="../../../glossary/">名詞</a></div></nav>
 </header>
 <main class="shell wide">
 
 <article class="study-report">
 <p class="eyebrow">RS-XAUUSD-20260815-001 · XAUUSD · 2026-08-15</p>
 <h1>S1 V3.9 / S2 V3.2 — post-signal 1–2 bar confirmation</h1>
+
 <p class="lede research-question">S1 V3.9 或 S2 V3.2 出訊號之後，先不要立刻進場，改成等下一根、或下兩根 30 分鐘 K 棒收完；只要這段等待期間跌破訊號 K 棒的最低點就放棄這筆。這樣的「等確認」規則，能不能把賠錢的單子先篩掉？</p>
 
 <section class="block-section"><h2>Headline Metrics 關鍵數字</h2><div class="metrics-strip metrics-featured"><div class="metric"><div class="metric-value">165</div><div class="metric-label">s1 matched n</div></div><div class="metric"><div class="metric-value">55.15</div><div class="metric-label">s1 baseline win rate %</div></div><div class="metric"><div class="metric-value">60.83</div><div class="metric-label">s1 t1 hold win rate %</div></div><div class="metric"><div class="metric-value">66.67</div><div class="metric-label">s1 t1 t2 hold win rate %</div></div></div></section><section class="block-section"><h2>Key Findings 重點發現</h2><div class="findings-grid"><article class="finding-card"><h3>S1 的一根 K 棒確認，是這份研究唯一撐過驗證的訊號</h3><p>在能對應到 30 分鐘歷史的 165 筆 S1 交易中，等 T+1 收完且守住訊號 K 低點，原始勝率從 55.15% 升到 60.83%（n=120）。更重要的是它在最新 30% 的資料上仍然成立：勝率從 48.0% 升到 57.14%（n=35），過程中濾掉 11 筆虧損、只誤殺 4 筆獲利。</p></article><article class="finding-card"><h3>等第二根 K 棒在近期資料上反而變差</h3><p>全樣本看 T+1/T+2 都守住低點可以到 66.67%（n=99），是最漂亮的數字；但在最新 30% 的驗證區只剩 54.84%（n=31），低於只等一根的 57.14%。多等一根換來的是更少的樣本和更差的近期表現，這份篩選證據不足以支持把它當成實盤規則。</p></article><article class="finding-card"><h3>S2 在近期驗證區完全沒有通過</h3><p>全樣本 S2 從 43.08% 一路升到 46.0%（等一根）與 55.0%（等兩根），看起來和 S1 同向。但最新一段只有 20 筆：基準勝率本身就掉到 20.0%，等一根之後仍是 20.0%（毫無改善），等兩根反而降到 15.38%。S2 的結果必須視為不穩定。</p></article><article class="finding-card"><h3>這是「篩選關聯」，不是延後進場的實際損益</h3><p>被留下的交易仍然沿用 TradingView 原本的進出場與損益，因此這裡量到的是「哪些單子事後看比較好」，而不是真的延後進場會賺多少。真正的 T+2/T+3 進場勝率、獲利因子與停損停利行為需要重跑 Pine；而且只有 36.67% 的 S1 與 41.4% 的 S2 交易落在這段 30 分鐘資料內。</p></article></div></section><section class="evidence-unit">
@@ -31,10 +32,11 @@
 S2 的失敗要特別小心解讀。它的驗證區基準勝率只有 20.0%（n=20），而同一策略在前段是 53.33%。也就是說，這 20 筆本身就處在對 S2 極不友善的環境；在這種樣本上，「規則沒有用」和「這段期間整個策略都不行」無法分辨。結論只能是「未通過驗證」，不能升級成「已證實無效」。
 
 還有一個勝率表看不到的成本：等待會改變進場價。S1 等一根 K 棒，進場價中位數比原本高 0.0478%，第 90 百分位高到 0.2196%；等兩根的第 90 百分位更達 0.3446%。對做多來說這是實實在在的變貴。篩選表把這筆成本完全記為零，所以即使勝率提升是真的，淨效果仍要等 Pine 重跑才能定案。</p></section><section class="block-section"><h2>限制與注意事項</h2><ul class="limitations-list"><li>30 分鐘歷史從 2025-09-17 才開始，只有落在區間內的交易能被比對；S1 覆蓋率 36.67%、S2 覆蓋率 41.4%，多數交易不在樣本內。</li><li>交易匯出檔只有真正成交的單，被策略過濾掉或因持倉中而未觸發的訊號並不存在，因此無法評估「等待期間錯過的訊號」。</li><li>被選中的組別保留原始 TradingView 進出場與損益。延後進場的真實勝率／獲利因子必須重跑 Pine 才能得到。</li><li>同時比較五條規則會放大挑到假訊號的機率；本研究為描述性觀察，不構成調參授權。</li><li>S2 驗證區僅 20 筆，等於方法設定的最小可解讀樣本門檻，其基準勝率（20.0%）本身即為極端值。</li></ul></section><section class="block-section"><h2>Evidence 原始證據</h2><ul class="evidence-links"><li><a href="analysis.py">analysis.py — Method</a></li><li><a href="results.json">results.json — Results</a></li><li><a href="study.json">study.json — Study manifest</a></li><li><a href="reproduction_inputs.json">reproduction_inputs.json — Reproduction inputs</a></li></ul><p class="muted">reproduction_inputs.json 列出重跑 analysis.py 所需的輸入檔，含檔名、大小與雜湊；原始資料不公開。</p></section>
+<p class="more"><a href="../../../lab/">← 回研究清單</a></p>
 </article>
 
 </main>
-<footer class="shell wide"><p>研究證據，不是交易建議；執行前必須以即時 TradingView 確認。Research evidence, not trading advice.</p></footer>
+<footer class="shell wide"><p>半導體大叔的黃金筆記　研究分享，不是投資建議。</p></footer>
 <script src="../../../site/table.js" defer></script>
 </body>
 </html>

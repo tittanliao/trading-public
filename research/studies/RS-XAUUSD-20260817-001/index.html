@@ -5,20 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Macro 綜合分數因為缺乏鑑別力已經從分析評分中撤除。那麼：單一的 Macro 因子有沒有任何一個能分開 S1 或 S2 的結果？這個綜合分數裡有多少比重其實是同一個輸入被算了兩次？以及 GVZ 到底有沒有任何一個轉折點——而不是沿用先前假定的 13／20？">
 <meta name="google-site-verification" content="R0rIHVMBqObQBnuGRKDUHgtiQzJN85kWQ6PT1xoaDZo">
-<title>S1 V3.9 / S2 V3.2 — Macro factor attribution, composite redundancy, and GVZ as a continuum · Trading Research</title>
+<title>S1 V3.9 / S2 V3.2 — Macro factor attribution, composite redundancy, and GVZ as a continuum · 半導體大叔的黃金筆記</title>
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../../favicon.svg">
 <link rel="stylesheet" href="../../../site/style.css">
 </head>
 <body>
 <header class="shell wide">
-<nav class="nav"><a class="brand" href="../../../index.html">Trading Research</a><div class="nav-links"><a href="../../../index.html">Home</a><a href="../../../xauusd/weekly/">Weekly</a><a href="../../../xauusd/dashboard/">Dashboard 儀表板</a><a href="../../../overview/">Overview 總覽</a><a href="../../../research/">Research</a><a href="../../../strategies/performance/">策略績效</a><a href="../../../tools/github/">GitHub 月報</a><a href="../../../youtube/">YouTube</a></div></nav>
+<nav class="nav"><a class="brand" href="../../../index.html">半導體大叔的黃金筆記</a><div class="nav-links"><a href="../../../index.html">首頁</a><a href="../../../xauusd/weekly/">黃金週報</a><a href="../../../youtube/">影片</a><a href="../../../research/">研究筆記</a><a href="../../../glossary/">名詞</a></div></nav>
 </header>
 <main class="shell wide">
 
 <article class="study-report">
 <p class="eyebrow">RS-XAUUSD-20260817-001 · XAUUSD · 2026-08-17</p>
 <h1>S1 V3.9 / S2 V3.2 — Macro factor attribution, composite redundancy, and GVZ as a continuum</h1>
+
 <p class="lede research-question">Macro 綜合分數因為缺乏鑑別力已經從分析評分中撤除。那麼：單一的 Macro 因子有沒有任何一個能分開 S1 或 S2 的結果？這個綜合分數裡有多少比重其實是同一個輸入被算了兩次？以及 GVZ 到底有沒有任何一個轉折點——而不是沿用先前假定的 13／20？</p>
 
 <section class="block-section"><h2>Headline Metrics 關鍵數字</h2><div class="metrics-strip metrics-featured"><div class="metric"><div class="metric-value">0</div><div class="metric-label">factors separating outcomes</div></div><div class="metric"><div class="metric-value">5.85</div><div class="metric-label">s1 largest factor gap pp</div></div><div class="metric"><div class="metric-value">13.3</div><div class="metric-label">s1 smallest resolvable pp</div></div><div class="metric"><div class="metric-value">0.107</div><div class="metric-label">s2 gvz permutation p</div></div></div></section><section class="block-section"><h2>Key Findings 重點發現</h2><div class="findings-grid"><article class="finding-card"><h3>沒有任何單一 Macro 因子能分開結果</h3><p>兩個策略都一樣。所有觀察到的差距（S1 1.08～5.85 個百分點，S2 0.54～6.43 個百分點）都遠低於各自樣本能夠分辨的最小差距（S1 約 13.3～15.2、S2 約 23.2～26.4 個百分點），而且沒有任何一個雜訊檢定接近顯著（最低的 p 值是 0.234）。</p></article><article class="finding-card"><h3>綜合分數有一半是同一個輸入</h3><p>US10Y 與實質利率在 S1 的期間有 89.2% 的時間給出相同判讀，而實質利率本來就是 US10Y 減去 T10YIE，兩者在定義上共用輸入。六分之三的分數會一起移動，所以它實際上比較像是「四因子、其中一個半權重」的分數。</p></article><article class="finding-card"><h3>綜合分數的鑑別力比原先報告的還低</h3><p>重跑後的綜合分數差距只有 1.49 個百分點，而可分辨門檻是 14.9 個百分點（雜訊檢定 p=0.973）；先前報告的數字是 3.98 個百分點。差異來自本研究採用更嚴格的「前一日」指派方式。</p></article><article class="finding-card"><h3>S2 對 GVZ 是唯一一個差一點的結果</h3><p>這是唯一值得往下追的線索。GVZ 低於 22 時 S2 勝率 59.72%（n=72、獲利因子 3.421），高於 22 時只有 34.33%（n=67、獲利因子 1.2），差距 25.39 個百分點，確實超過 23.2 的可分辨門檻。但它通不過「搜尋了 15 個門檻」的多重比較校正：把結果隨機打散，仍有 10.7% 的機率出現同樣大的最佳差距。</p></article><article class="finding-card"><h3>規則使用的門檻 20 並不是 S1 訊號所在的位置</h3><p>在門檻 20 的位置，S1 的差距只有 1.94 個百分點。S1 少數的梯度出現在低端——15 到 17 以下——而且方向與被移除的那條規則相反。</p></article><article class="finding-card"><h3>DXY 的方向與面板的預期相反，而且兩個策略一致</h3><p>面板認為對黃金偏多的狀態（美元低於均線），在兩個策略上的勝率反而比較低（S1 55.88% 對 61.73%，S2 44.29% 對 50.72%）。這個結果並不顯著；記錄下來是因為「方向一致地相反」比「隨機」更值得注意。</p></article></div></section><section class="evidence-unit">
@@ -58,10 +59,11 @@
 GVZ 對 S2 是唯一值得保留的線索，而它值得保留的理由比單一門檻更強：整段掃描是一致的。從門檻 16 到 30，十五個切點全部指向同一個方向（低 GVZ 較好），差距介於 12.64 到 25.39 個百分點之間。這不是在一堆雜訊裡挑出一個幸運的切點。即使如此，把結果隨機打散後仍有 10.7% 的機率產生同樣大的最佳差距，所以它只能是「下一步要用未來資料前瞻驗證的候選」，不能直接變成規則。另外要提醒：同樣是 S2，用十分位來看是很跳動的（d1 78.57%、d3 28.57%、d4 71.43%、d8 21.43%），每格只有 14 筆，那個視角本身就是雜訊，不要拿它來佐證梯度。
 
 最後一點關於第六項發現。方向一致的因子其實有兩個：DXY 與 VIX。VIX 與面板一致——面板認為偏多的那一側在兩個策略上勝率都較高（S1 59.34% 對 58.26%，S2 50.0% 對 45.45%）。只有 DXY 是方向一致、卻與面板預期相反的那一個。該項發現原本寫成「DXY 是唯一方向一致的因子」，已於 revision 2 更正為這個更精確的說法。兩者的差距都遠在可分辨門檻之下，因此不影響「沒有因子能分開結果」的結論。</p></section><section class="block-section"><h2>限制與注意事項</h2><ul class="limitations-list"><li>Macro 狀態一律使用前一日的數值，只回看、絕不使用當日資料；代價是 S1 有 84.75%、S2 有 83.23% 的交易能對應到 Macro 狀態，其餘交易不在樣本內。</li><li>每一項比較都以「兩個最大分組在 alpha 0.05、檢定力 0.80 之下能分辨的最小勝率差距」為對照；本研究的樣本規模使這個門檻相當高。</li><li>GVZ 掃描完整報告所有門檻。挑出差距最大的門檻等於對這個樣本過度配適，其差距必須先超過可分辨門檻才有意義。</li><li>S2 的 GVZ 十分位每格僅約 14 筆，波動極大，不足以佐證任何梯度。</li><li>綜合分數的六分之三由同一條利率序列驅動，因此其有效因子數少於表面上的五個。</li><li>本研究不改變任何正式策略邏輯或參數；GVZ 對 S2 僅列為需要前瞻驗證的候選。</li></ul></section><section class="block-section"><h2>Evidence 原始證據</h2><ul class="evidence-links"><li><a href="analysis.py">analysis.py — Method</a></li><li><a href="results.json">results.json — Results</a></li><li><a href="study.json">study.json — Study manifest</a></li><li><a href="reproduction_inputs.json">reproduction_inputs.json — Reproduction inputs</a></li></ul><p class="muted">reproduction_inputs.json 列出重跑 analysis.py 所需的輸入檔，含檔名、大小與雜湊；原始資料不公開。</p></section>
+<p class="more"><a href="../../../lab/">← 回研究清單</a></p>
 </article>
 
 </main>
-<footer class="shell wide"><p>研究證據，不是交易建議；執行前必須以即時 TradingView 確認。Research evidence, not trading advice.</p></footer>
+<footer class="shell wide"><p>半導體大叔的黃金筆記　研究分享，不是投資建議。</p></footer>
 <script src="../../../site/table.js" defer></script>
 </body>
 </html>

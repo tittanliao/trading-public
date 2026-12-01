@@ -32,88 +32,20 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Every study with a reader page, newest last. A study joins this list only after its
-# Private study.json carries a reviewed Chinese narrative and a presentation blueprint
-# and has been exported. The migration that created it is finished; this is now simply
-# the published set.
-PUBLISHED_STUDIES = [
-    "RS-TX-20261125-001",
-    "RS-TX-20261124-001",
-    "RS-TX-20261121-001",
-    "RS-XAUUSD-20261116-001",
-    "RS-XAUUSD-20261115-001",
-    "RS-TX-20261113-001",
-    "RS-TX-20261108-001",
-    "RS-TX-20261106-001",
-    "RS-TX-20261105-001",
-    "RS-XAUUSD-20261104-002",
-    "RS-XAUUSD-20261104-001",
-    "RS-XAUUSD-20261103-001",
-    "RS-XAUUSD-20260727-001",
-    "RS-XAUUSD-20260727-005",
-    "RS-XAUUSD-20260727-007",
-    "RS-XAUUSD-20260818-001",
-    "RS-XAUUSD-20260823-001",
-    "RS-XAUUSD-20260823-002",
-    "RS-XAUUSD-20260825-001",
-    "RS-XAUUSD-20260827-001",
-    "RS-TX-20260728-001",
-    "RS-TX-20260728-002",
-    "RS-XAUUSD-20260727-004",
-    "RS-XAUUSD-20260727-003",
-    "RS-XAUUSD-20260727-006",
-    "RS-XAUUSD-20260727-008",
-    "RS-XAUUSD-20260815-001",
-    "RS-XAUUSD-20260815-002",
-    "RS-XAUUSD-20260815-003",
-    "RS-XAUUSD-20260817-001",
-    "RS-XAUUSD-20260815-004",
-    "RS-XAUUSD-20260818-002",
-    "RS-XAUUSD-20260818-003",
-    "RS-XAUUSD-20260818-004",
-    "RS-XAUUSD-20260818-005",
-    "RS-XAUUSD-20260819-001",
-    "RS-XAUUSD-20260824-001",
-    "RS-XAUUSD-20260824-002",
-    "RS-XAUUSD-20260824-003",
-    "RS-XAUUSD-20260824-004",
-    "RS-XAUUSD-20260824-005",
-    "RS-XAUUSD-20260824-006",
-    "RS-XAUUSD-20260831-001",
-    "RS-XAUUSD-20260831-002",
-    "RS-XAUUSD-20260831-003",
-    "RS-XAUUSD-20260831-004",
-    "RS-XAUUSD-20260831-005",
-    "RS-XAUUSD-20260901-001",
-    "RS-XAUUSD-20260901-002",
-    "RS-XAUUSD-20260901-003",
-    "RS-XAUUSD-20260901-004",
-    "RS-XAUUSD-20260901-005",
-    "RS-XAUUSD-20260901-006",
-    "RS-XAUUSD-20260901-007",
-    "RS-MULTI-20260901-001",
-    "RS-XAUUSD-20261009-001",
-    "RS-XAUUSD-20261009-005",
-    "RS-XAUUSD-20261014-001",
-    "RS-XAUUSD-20261014-002",
-    "RS-MULTI-20261018-001",
-    "RS-TX-20261018-001",
-    "RS-TX-20261018-002",
-    "RS-TX-20261018-003",
-    "RS-TX-20261018-004",
-    "RS-TX-20261018-005",
-    "RS-XAUUSD-20261019-001",
-    "RS-XAUUSD-20261020-001",
-    "RS-XAUUSD-20261020-002",
-    "RS-XAUUSD-20261027-001",
-    "RS-XAUUSD-20261027-002",
-    "RS-XAUUSD-20261027-003",
-    "RS-XAUUSD-20261028-001",
-    "RS-XAUUSD-20261102-001",
-    "RS-XAUUSD-20261102-002",
-    # TX three-wave Fibonacci pullback and its capital stress (2026-08-15), published 2026-10-24.
-    "RS-TX-20260815-001",
-]
+# Every study with a reader page is discovered from the data: a folder under research/studies/
+# with a study.json is published unless it is named in SUPERSEDED_STUDIES or QUEUED_STUDIES
+# below. Until 2026-12-02 this was a hand-kept list, and a study exported without a matching
+# edit here silently had no page. Newest first, by the date and sequence the id encodes.
+def _id_order(study_id: str) -> tuple[str, str]:
+    match = re.search(r"-(\d{8})-(\d+)$", study_id)
+    return (match.group(1), match.group(2)) if match else ("", "")
+
+
+def discover_studies() -> list[str]:
+    found = [p.parent.name for p in (ROOT / "research/studies").glob("*/study.json")]
+    held = set(SUPERSEDED_STUDIES) | set(QUEUED_STUDIES)
+    return sorted((sid for sid in found if sid not in held), key=lambda sid: (_id_order(sid), sid), reverse=True)
+
 
 # Every published Weekly edition keeps its dated archive page. This is not optional
 # decoration: docs/BASE_WEEKLY_REPORT_WORKFLOW.md declares /xauusd/weekly/<week>/ a stable
@@ -320,6 +252,7 @@ def routes() -> list[str]:
         *(f"xauusd/weekly/{w}/perspectives/{p['producer']}"
           for w in weekly_weeks() for p in weekly_perspectives(w)),
         "overview",
+        "glossary",
         "research",
         "research/null-results",
         "research/backlog",
@@ -340,6 +273,8 @@ QUEUED_STUDIES: list[str] = []
 # for a reader page and names this one, superseded by the -003/-004/-005 trio, all three of
 # which are published.
 SUPERSEDED_STUDIES = ["RS-XAUUSD-20260727-002"]
+
+PUBLISHED_STUDIES = discover_studies()
 
 
 # ---------------------------------------------------------------------------
@@ -771,10 +706,18 @@ def render_block(block: dict, study: dict, results: dict) -> str:
 # Chrome
 # ---------------------------------------------------------------------------
 
-SITE_NAME = "Trading Research"
+# The site is the YouTube channel's reference shelf (channel decision 2026-12-01, question 5):
+# viewers arrive from video descriptions, so every page carries the channel's name. The
+# channel may be renamed to 「半導體大叔｜黃金筆記・台股筆記」; change this one constant.
+CHANNEL_NAME = "半導體大叔的黃金筆記"
+SITE_NAME = CHANNEL_NAME
 SITE_URL = "https://tittanliao.github.io/trading-public/"
+# The channel's own disclaimer, in every footer.
+DISCLAIMER = "研究分享，不是投資建議。"
 # Google Search Console site-verification token (public by design; 2026-11-02).
 GOOGLE_SITE_VERIFICATION = "R0rIHVMBqObQBnuGRKDUHgtiQzJN85kWQ6PT1xoaDZo"
+AUDIENCE_JSON = ROOT / "site/audience.json"
+GLOSSARY_JSON = ROOT / "site/glossary.json"
 
 
 def youtube_data() -> dict:
@@ -783,51 +726,21 @@ def youtube_data() -> dict:
     return load_json(path) if path.is_file() else {"videos": []}
 
 
-def video_block(key: str, value: str, extra_class: str = "") -> str:
-    """Embed the channel's long videos made from this page (study id or weekly edition); list its Shorts."""
-    y = youtube_data()
-    vids = [v for v in y["videos"] if v.get(key) == value]
-    if not vids:
-        return ""
-    longs = [v for v in vids if v["kind"] == "long"]
-    shorts = [v for v in vids if v["kind"] == "short"]
-    classes = " ".join(c for c in ("block-section", "video-section", extra_class) if c)
-    parts = [f'<section class="{classes}"><h2>影片 Video</h2>']
-    for v in longs:
-        parts.append(
-            '<div class="video-embed"><iframe loading="lazy" '
-            f'src="https://www.youtube-nocookie.com/embed/{attr(v["id"])}" title="{attr(v["title"])}" '
-            'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
-            f'<p><a href="https://youtu.be/{attr(v["id"])}">在 YouTube 觀看：{esc(v["title"])} ↗</a></p>')
-        if v.get("next_research"):
-            parts.append(f'<p class="video-next"><strong>下一個研究方向：</strong>{esc(v["next_research"])}</p>')
-    if shorts:
-        items = "".join(f'<li><a href="https://youtube.com/shorts/{attr(v["id"])}">{esc(v["title"])} ↗</a></li>' for v in shorts)
-        parts.append(f"<p>一分鐘重點（Shorts）：</p><ul>{items}</ul>")
-    parts.append(f'<p><a href="{attr(y.get("channel", ""))}">訂閱頻道：{esc(y.get("channel_name", "YouTube"))} ↗</a></p></section>')
-    return "".join(parts)
-
-
-def home_youtube_card() -> str:
-    y = youtube_data()
-    longs = sorted((v for v in y["videos"] if v["kind"] == "long"), key=_video_sort_key, reverse=True)
-    if not longs:
-        return ""
-    items = "".join(f'<li><a href="https://youtu.be/{attr(v["id"])}">{esc(v["title"])} ↗</a>'
-                    f' <span class="muted">{esc(_video_date_label(v))}</span>'
-                    + (f'<br><strong>下一個研究方向：</strong>{esc(v["next_research"])}' if v.get("next_research") else "")
-                    + "</li>" for v in longs[:3])
-    return ('<section class="block-section"><h2>YouTube 頻道</h2>'
-            f'<p>用影片講週報與研究：<a href="{attr(y["channel"])}">{esc(y["channel_name"])} ↗</a></p>'
-            f'<ul>{items}</ul><p class="more"><a href="youtube/">看全部影片（{len(longs)} 支）→</a></p></section>')
-
-
-# /youtube/: every public video, grouped by the series code at the start of its title.
+# Channel series, in the order the site shows them. The video export carries each video's
+# `series`; for an older export without it, the series code is found anywhere in the title
+# (titles put it at the end since 2026-11-08, at the start before).
+SERIES = [
+    ("weekly", "黃金週報", "每個週末：上週金價怎麼走、這週看哪幾個價位與事件"),
+    ("event", "黃金事件", "非農、CPI、利率決議這類大事前後，黃金過去怎麼動"),
+    ("research", "黃金研究", "用幾十年的歷史數據，檢查常聽到的黃金說法"),
+    ("tx", "台股", "台股大漲大跌之後，過去幾次後來怎麼走"),
+]
+SERIES_LABEL = {key: label for key, label, _ in SERIES}
 VIDEO_SERIES = [
-    ("weekly", "週報", re.compile(r"^\d{4}W\d{2}｜")),
-    ("ep", "研究 EP", re.compile(r"^EP\d+｜")),
-    ("sp", "事件 SP", re.compile(r"^SP\d+｜")),
-    ("tx", "台股 TX", re.compile(r"^TX\d+｜")),
+    ("weekly", re.compile(r"(?:^|｜)\s*(?:\d{4}\s*W\d{2}|\d{4}\s*黃金週報)")),
+    ("event", re.compile(r"(?:^|｜)\s*SP\d+")),
+    ("research", re.compile(r"(?:^|｜)\s*EP\d+")),
+    ("tx", re.compile(r"(?:^|｜)\s*TX\d+")),
 ]
 VIDEO_PAGE_LIMIT = 6
 _WEEKDAYS_ZH = "一二三四五六日"
@@ -843,120 +756,126 @@ def _video_date_label(v: dict) -> str:
     if not key:
         return ""
     d = date.fromisoformat(key[:10])
-    return f"{d.month}/{d.day}（{_WEEKDAYS_ZH[d.weekday()]}）"
+    return f"{d.year}/{d.month}/{d.day}（{_WEEKDAYS_ZH[d.weekday()]}）"
+
+
+def video_series(v: dict) -> str:
+    if v.get("series") in SERIES_LABEL:
+        return v["series"]
+    if v.get("week"):
+        return "weekly"
+    return next((key for key, rx in VIDEO_SERIES if rx.search(v.get("title", ""))), "research")
+
+
+def video_url(v: dict) -> str:
+    return f'https://youtu.be/{v["id"]}' if v["kind"] == "long" else f'https://youtube.com/shorts/{v["id"]}'
+
+
+def public_videos() -> list[dict]:
+    return [v for v in youtube_data()["videos"] if v.get("status", "public") == "public"]
+
+
+def latest_long_video() -> dict | None:
+    longs = sorted((v for v in public_videos() if v["kind"] == "long"), key=_video_sort_key, reverse=True)
+    return longs[0] if longs else None
+
+
+def video_embed(v: dict) -> str:
+    return ('<div class="video-embed"><iframe loading="lazy" '
+            f'src="https://www.youtube-nocookie.com/embed/{attr(v["id"])}" title="{attr(v["title"])}" '
+            'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>')
+
+
+def video_block(key: str, value: str, extra_class: str = "") -> str:
+    """Embed the channel's long videos made from this page (study id or weekly edition); list its Shorts."""
+    y = youtube_data()
+    vids = [v for v in y["videos"] if v.get(key) == value]
+    if not vids:
+        return ""
+    longs = [v for v in vids if v["kind"] == "long"]
+    shorts = [v for v in vids if v["kind"] == "short"]
+    classes = " ".join(c for c in ("block-section", "video-section", extra_class) if c)
+    parts = [f'<section class="{classes}"><h2>影片</h2>']
+    for v in longs:
+        parts.append(video_embed(v) + f'<p><a href="https://youtu.be/{attr(v["id"])}">在 YouTube 觀看：{esc(v["title"])} ↗</a></p>')
+        if v.get("next_research"):
+            parts.append(f'<p class="video-next"><strong>下一個研究方向：</strong>{esc(v["next_research"])}</p>')
+    if shorts:
+        items = "".join(f'<li><a href="https://youtube.com/shorts/{attr(v["id"])}">{esc(v["title"])} ↗</a></li>' for v in shorts)
+        parts.append(f"<p>一分鐘短片：</p><ul>{items}</ul>")
+    parts.append(f'<p><a href="{attr(y.get("channel", ""))}">訂閱頻道：{esc(y.get("channel_name", CHANNEL_NAME))} ↗</a></p></section>')
+    return "".join(parts)
 
 
 def youtube_page() -> str:
+    """/youtube/: the episode index, by series and then by year, newest first. Every public
+    video in youtube/videos.json appears: a long film as a card, a Short under the long film
+    it was cut from (same weekly edition, same study, or same release time), or else in its
+    series' own Shorts list."""
     y = youtube_data()
-    videos = [v for v in y["videos"] if v.get("status", "public") == "public"]
+    videos = public_videos()
     longs = sorted((v for v in videos if v["kind"] == "long"), key=_video_sort_key, reverse=True)
     shorts = sorted((v for v in videos if v["kind"] != "long"), key=_video_sort_key, reverse=True)
-    # A Short belongs to the long video it was cut from: same weekly edition, same study,
-    # or the same release slot. Anything left over is listed in its own Shorts group.
     attached: dict[str, list[dict]] = {v["id"]: [] for v in longs}
-    loose = []
+    loose: dict[str, list[dict]] = {key: [] for key, _, _ in SERIES}
     for sv in shorts:
         parent = next((v for v in longs if sv.get("week") and v.get("week") == sv["week"]), None) \
             or next((v for v in longs if sv.get("study") and v.get("study") == sv["study"]), None) \
             or next((v for v in longs if _video_sort_key(v) and _video_sort_key(v) == _video_sort_key(sv)), None)
-        (attached[parent["id"]] if parent else loose).append(sv)
+        (attached[parent["id"]] if parent else loose[video_series(sv)]).append(sv)
     weeks = set(weekly_weeks())
-    groups: dict[str, list[dict]] = {key: [] for key, _, _ in VIDEO_SERIES}
-    groups["other"] = []
-    for v in longs:
-        key = next((k for k, _, rx in VIDEO_SERIES if rx.match(v["title"])), "other")
-        groups[key].append(v)
-    labels = {k: label for k, label, _ in VIDEO_SERIES} | {"other": "其他影片", "shorts": "Shorts 短影音"}
-    groups["shorts"] = loose
+    studies = set(PUBLISHED_STUDIES)
 
     def card(v: dict) -> str:
-        is_long = v["kind"] == "long"
-        url = f'https://youtu.be/{v["id"]}' if is_long else f'https://youtube.com/shorts/{v["id"]}'
         links = []
         if v.get("week") in weeks:
-            links.append(f'<a href="../xauusd/weekly/{attr(v["week"])}/">看週報全文 →</a>')
-        if v.get("study") in PUBLISHED_STUDIES:
-            links.append(f'<a href="../research/studies/{attr(v["study"])}/">看研究頁 →</a>')
-        parts = [f'<article class="yt-card"><p class="yt-date">{esc(_video_date_label(v))}</p>',
-                 f'<h3><a href="{attr(url)}">{esc(v["title"])} ↗</a></h3>']
+            links.append(f'<a href="../xauusd/weekly/{attr(v["week"])}/">看這週的週報 →</a>')
+        if v.get("study") in studies:
+            links.append(f'<a href="../research/studies/{attr(v["study"])}/">看影片用的研究 →</a>')
+        no = f'<span class="yt-no">{esc(v["public_no"])}</span>' if v.get("public_no") else ""
+        parts = [f'<article class="yt-card"><p class="yt-date">{esc(_video_date_label(v))}{no}</p>',
+                 f'<h3><a href="{attr(video_url(v))}">{esc(v["title"])} ↗</a></h3>']
         if v.get("next_research"):
             parts.append(f'<p class="yt-next"><strong>下一個研究方向：</strong>{esc(v["next_research"])}</p>')
         subs = attached.get(v["id"], [])
         if subs:
             items = "".join(f'<li><a href="https://youtube.com/shorts/{attr(s["id"])}">{esc(s["title"])} ↗</a></li>' for s in subs)
-            parts.append(f'<details class="yt-shorts"><summary>一分鐘重點 Shorts（{len(subs)}）</summary><ul>{items}</ul></details>')
+            parts.append(f'<details class="yt-shorts"><summary>一分鐘短片（{len(subs)} 支）</summary><ul>{items}</ul></details>')
         if links:
             parts.append(f'<p class="yt-links">{"　".join(links)}</p>')
         parts.append("</article>")
         return "".join(parts)
 
-    sections, buttons = [], []
-    for key in [k for k, _, _ in VIDEO_SERIES] + ["other", "shorts"]:
-        items = groups[key]
-        if not items:
+    sections, jumps = [], []
+    for key, label, blurb in SERIES:
+        mine = [v for v in longs if video_series(v) == key]
+        extra = loose[key]
+        if not mine and not extra:
             continue
-        buttons.append(f'<button type="button" data-filter="{key}">{esc(labels[key])}（{len(items)}）</button>')
-        more = (f'<button type="button" class="yt-more" hidden>顯示更多（再 {len(items) - VIDEO_PAGE_LIMIT} 支）</button>'
-                if len(items) > VIDEO_PAGE_LIMIT else "")
-        sections.append(f'<section class="yt-group" data-group="{key}"><h2>{esc(labels[key])}'
-                        f' <span class="muted">{len(items)} 支</span></h2>'
-                        f'<div class="yt-grid">{"".join(card(v) for v in items)}</div>{more}</section>')
-    total = sum(len(g) for g in groups.values())
+        count = len(mine) + len(extra) + sum(len(attached[v["id"]]) for v in mine)
+        jumps.append(f'<a class="series-jump" href="#series-{key}">{esc(label)}<span>{count} 支</span></a>')
+        years = sorted({_video_sort_key(v)[:4] for v in mine + extra if _video_sort_key(v)}, reverse=True)
+        inner = []
+        for year in years:
+            cards = "".join(card(v) for v in mine if _video_sort_key(v)[:4] == year)
+            singles = [v for v in extra if _video_sort_key(v)[:4] == year]
+            short_list = ('<details class="yt-shorts yt-loose"><summary>其他一分鐘短片（'
+                          f"{len(singles)} 支）</summary><ul>"
+                          + "".join(f'<li><a href="https://youtube.com/shorts/{attr(s["id"])}">{esc(s["title"])} ↗</a>'
+                                    f' <span class="muted">{esc(_video_date_label(s))}</span></li>' for s in singles)
+                          + "</ul></details>") if singles else ""
+            inner.append(f'<h3 class="yt-year">{esc(year)} 年</h3><div class="yt-grid">{cards}</div>{short_list}')
+        sections.append(f'<section class="yt-group" id="series-{key}"><h2>{esc(label)}</h2>'
+                        f'<p class="lede">{esc(blurb)}</p>{"".join(inner)}</section>')
     body = f"""
-<h1>YouTube 影片</h1>
-<p class="lede">頻道「{esc(y.get("channel_name", "YouTube"))}」所有公開影片，依系列分組、新的在前；有對應週報或研究的，卡片下方可直接點過去看完整內容。
-<a href="{attr(y.get("channel", ""))}">前往頻道首頁 ↗</a></p>
-<div class="filter-bar" id="yt-filter">
-  <button type="button" data-filter="all" class="active">全部（{total}）</button>
-  {"".join(buttons)}
-  <input type="search" id="yt-search" placeholder="搜尋標題、研究方向…" aria-label="搜尋影片">
-</div>
-<p class="empty-note" id="yt-empty" hidden>找不到符合的影片。</p>
+<h1>影片</h1>
+<p class="lede">頻道「{esc(y.get("channel_name", CHANNEL_NAME))}」的每一支公開影片，依系列與年份排列，新的在前。
+影片有對應的週報或研究，卡片下方可以點過去看完整內容。
+<a href="{attr(y.get("channel", ""))}">前往 YouTube 頻道 ↗</a></p>
+<nav class="series-jumps" aria-label="系列">{"".join(jumps)}</nav>
 {"".join(sections)}
-<script>
-(function () {{
-  var LIMIT = {VIDEO_PAGE_LIMIT};
-  var groups = Array.prototype.slice.call(document.querySelectorAll(".yt-group"));
-  var buttons = document.querySelectorAll("#yt-filter button");
-  var search = document.getElementById("yt-search");
-  var empty = document.getElementById("yt-empty");
-  var active = "all";
-  function apply() {{
-    var q = search.value.trim().toLowerCase(), shown = 0;
-    groups.forEach(function (g) {{
-      var cards = Array.prototype.slice.call(g.querySelectorAll(".yt-card"));
-      var more = g.querySelector(".yt-more");
-      var expanded = g.getAttribute("data-expanded") === "1" || q !== "";
-      var hits = 0;
-      cards.forEach(function (c) {{
-        var ok = q === "" || c.textContent.toLowerCase().indexOf(q) !== -1;
-        if (ok) hits++;
-        c.hidden = !ok || (!expanded && hits > LIMIT);
-      }});
-      g.hidden = !(active === "all" || active === g.getAttribute("data-group")) || hits === 0;
-      if (more) more.hidden = expanded || hits <= LIMIT;
-      if (!g.hidden) shown += hits;
-    }});
-    empty.hidden = shown !== 0;
-  }}
-  buttons.forEach(function (btn) {{
-    btn.addEventListener("click", function () {{
-      buttons.forEach(function (b) {{ b.classList.remove("active"); }});
-      btn.classList.add("active");
-      active = btn.getAttribute("data-filter");
-      apply();
-    }});
-  }});
-  groups.forEach(function (g) {{
-    var more = g.querySelector(".yt-more");
-    if (more) more.addEventListener("click", function () {{ g.setAttribute("data-expanded", "1"); apply(); }});
-  }});
-  search.addEventListener("input", apply);
-  apply();
-}})();
-</script>
 """
-    return document("YouTube 影片", f"{y.get('channel_name', 'YouTube')}：週報、研究與事件影片，依系列分組。", 1, body)
+    return document("影片", f"{y.get('channel_name', CHANNEL_NAME)}：黃金週報、黃金事件、黃金研究、台股，依系列與年份排列。", 1, body)
 
 
 def has_youtube() -> bool:
@@ -968,36 +887,43 @@ def sitemap_xml() -> str:
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
 
 
-SITE_NAME_ZH = "交易研究站"
+SITE_NAME_ZH = CHANNEL_NAME
 
 
 def nav(depth: int) -> str:
+    """Five items in Chinese. Pages that left the navigation on 2026-12-02 (overview, strategy
+    performance, dashboard, GitHub report, backlog, null results) are listed on /lab/."""
     prefix = "../" * depth
+    home = f"{prefix}index.html" if depth else "index.html"
     links = [
-        ("Home", f"{prefix}index.html" if depth else "index.html"),
-        ("Weekly", f"{prefix}xauusd/weekly/"),
-        *([("Dashboard 儀表板", f"{prefix}xauusd/dashboard/")] if has_dashboard() else []),
-        ("Overview 總覽", f"{prefix}overview/"),
-        ("Research", f"{prefix}research/"),
-        *([("策略績效", f"{prefix}strategies/performance/")] if has_performance() else []),
-        *([("GitHub 月報", f"{prefix}tools/github/")] if has_github_scan() else []),
-        *([("YouTube", f"{prefix}youtube/")] if has_youtube() else []),
+        ("首頁", home),
+        ("黃金週報", f"{prefix}xauusd/weekly/"),
+        *([("影片", f"{prefix}youtube/")] if has_youtube() else []),
+        ("研究筆記", f"{prefix}research/"),
+        ("名詞", f"{prefix}glossary/"),
     ]
     items = "".join(f'<a href="{attr(href)}">{label}</a>' for label, href in links)
-    return f'<nav class="nav"><a class="brand" href="{attr(f"{prefix}index.html" if depth else "index.html")}">{SITE_NAME}</a><div class="nav-links">{items}</div></nav>'
+    return f'<nav class="nav"><a class="brand" href="{attr(home)}">{esc(SITE_NAME)}</a><div class="nav-links">{items}</div></nav>'
 
 
-def document(title: str, description: str, depth: int, body: str, wide: bool = False) -> str:
+def document(title: str, description: str, depth: int, body: str, wide: bool = False,
+             noindex: bool = False, base: str = "") -> str:
+    """One page. `noindex` keeps a page out of search engines (the /lab/ index and the
+    password pages). `base` is set only for a page rendered for a password page: its
+    relative links then resolve as on the public address it was rendered for, and links
+    leave the decrypting frame."""
     prefix = "../" * depth
     shell = "shell wide" if wide else "shell"
+    robots = '<meta name="robots" content="noindex, nofollow">\n' if noindex else ""
+    base_tag = f'<base href="{attr(base)}" target="_top">\n' if base else ""
     return f"""<!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{attr(description)}">
+{base_tag}<meta name="viewport" content="width=device-width,initial-scale=1">
+{robots}<meta name="description" content="{attr(description)}">
 <meta name="google-site-verification" content="{GOOGLE_SITE_VERIFICATION}">
-<title>{esc(title)} · {SITE_NAME}</title>
+<title>{esc(title)} · {esc(SITE_NAME)}</title>
 <link rel="icon" href="{attr(prefix)}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{attr(prefix)}favicon.svg">
 <link rel="stylesheet" href="{attr(prefix)}site/style.css">
@@ -1009,7 +935,7 @@ def document(title: str, description: str, depth: int, body: str, wide: bool = F
 <main class="{shell}">
 {body}
 </main>
-<footer class="{shell}"><p>研究證據，不是交易建議；執行前必須以即時 TradingView 確認。Research evidence, not trading advice.</p></footer>
+<footer class="{shell}"><p>{esc(SITE_NAME)}　{esc(DISCLAIMER)}</p></footer>
 <script src="{attr(prefix)}site/table.js" defer></script>
 </body>
 </html>
@@ -1020,72 +946,78 @@ def document(title: str, description: str, depth: int, body: str, wide: bool = F
 # Home
 # ---------------------------------------------------------------------------
 
-def home_overview_card() -> str:
-    o = overview_data()
-    counts = "".join(
-        f'<li><strong>{sum(1 for e in o["entries"] if e["kind"] == k)}</strong>{esc(v["label_zh"])}</li>'
-        for k, v in _ordered(o["kinds"])
-    )
-    lasts = "".join(
-        f'<span class="k-state" hidden data-last="{attr(s.get("last_date") or "")}" data-limit="{attr(s["stale_after_days"])}"></span>'
-        for s in o["sources"]
-    )
-    return f"""<section class="feature-card">
-  <div class="type">Research Overview</div>
-  <h2><a href="overview/">研究總覽</a></h2>
-  <p>所有研究整理成規則、參考、觀察中、研究方向與已否定，並追蹤資料新鮮度。</p>
-  <ul class="k-counts">{counts}<li><strong id="home-stale">—</strong>資料過期</li></ul>{lasts}
-  <p class="more"><a href="overview/">看總覽 →</a></p>
-  <script>(function(){{var n=0,now=Date.now();document.querySelectorAll(".feature-card .k-state").forEach(function(e){{var l=e.getAttribute("data-last");if(!l||(now-Date.parse(l+"T00:00:00+08:00"))/86400000>+e.getAttribute("data-limit"))n++;}});document.getElementById("home-stale").textContent=n;}})();</script>
-</section>"""
+def week_dates_label(week: str) -> str:
+    """'2026-W49' -> '11/30–12/4': the Monday to Friday of the forecast week."""
+    m = re.fullmatch(r"(\d{4})-W(\d{2})", week)
+    if not m:
+        return ""
+    monday = date.fromisocalendar(int(m.group(1)), int(m.group(2)), 1)
+    friday = date.fromordinal(monday.toordinal() + 4)
+    return f"{monday.month}/{monday.day}–{friday.month}/{friday.day}"
+
+
+def weekly_plain_summary(s: dict) -> str:
+    """The week's market facts in one paragraph: the reader headline when the edition has
+    one, else the start of the market summary. Never the recommendation."""
+    reader = s.get("reader") or {}
+    text = reader.get("headline_zh") or s.get("market_summary", "")
+    return text if len(text) <= 160 else text[:158] + "…"
 
 
 def home_page() -> str:
+    """Channel first (channel decision 2026-12-01, question 5): the latest long film, this
+    week's report in plain words, and the four series."""
     week = latest_week()
     s = load_json(ROOT / "xauusd/weekly" / week / "summary.json")
-    zones = "".join(
-        f'<li><span class="dir dir-{esc(z["direction"])}">{esc(z["direction"])}</span>'
-        f'<strong>{z["probability"]}%</strong>{esc(z["conditions"][:56])}…</li>'
-        for z in s["adopted_scenarios"]
-    )
-    key_zone = s["key_levels"][0]
-    cards = []
-    for sid in PUBLISHED_STUDIES:
-        study, results = load_study(sid)
-        n = len(results.get("charts", []))
-        cards.append(
-            f'<a class="card" href="research/studies/{sid}/">'
-            f'<div class="type">{esc(study.get("market", ""))} · {n} chart{"" if n == 1 else "s"}</div>'
-            f'<h3>{esc(study.get("title", sid))}</h3></a>'
-        )
-    markets = sorted({load_study(s)[0].get("market", "") for s in PUBLISHED_STUDIES + QUEUED_STUDIES})
+    levels = sorted(s.get("key_levels", []), key=lambda k: -k.get("high", 0))
+    level_items = "".join(
+        f'<li><strong>{esc(_price_band(k["low"], k["high"]))}</strong>'
+        f'<span class="role role-{attr(k["role"])}">{ROLE_ZH.get(k["role"], "")}</span>{esc(k["label"])}</li>'
+        for k in levels if "low" in k and "high" in k)
+    levels_html = f'<ul class="home-levels">{level_items}</ul>' if level_items else ""
+    film = latest_long_video()
+    film_html = ""
+    if film:
+        film_html = f"""<section class="home-card">
+  <h2>最新影片</h2>
+  {video_embed(film)}
+  <p class="home-film-title"><a href="{attr(video_url(film))}">{esc(film["title"])} ↗</a></p>
+  <p class="muted">{esc(_video_date_label(film))}　<a href="youtube/">看全部影片 →</a></p>
+</section>"""
+    videos = public_videos()
+    audience = audience_map()
+    tiles = []
+    for key, label, blurb in SERIES:
+        n_video = sum(1 for v in videos if video_series(v) == key)
+        n_study = sum(1 for a in audience.values() if a.get("audience") == "viewer" and a.get("series") == key)
+        href = "xauusd/weekly/" if key == "weekly" else f"youtube/#series-{key}"
+        counts = f"{n_video} 支影片" + (f"・{n_study} 份研究" if n_study else f"・{len(weekly_weeks())} 期週報" if key == "weekly" else "")
+        tiles.append(f'<a class="series-tile series-{attr(key)}" href="{attr(href)}"><strong>{esc(label)}</strong>'
+                     f'<span>{esc(blurb)}</span><em>{esc(counts)}</em></a>')
     body = f"""
 <section class="hero">
-  <p class="eyebrow">{SITE_NAME}</p>
-  <h1>{SITE_NAME_ZH}</h1>
-  <p class="lede">{esc(" / ".join(m for m in markets if m))} 的週度展望與策略研究證據庫。
-  不發訊號，只記錄問了什麼問題、答案是什麼、以及那個答案能相信到什麼程度。</p>
+  <h1>{esc(CHANNEL_NAME)}</h1>
+  <p class="lede">用幾十年的歷史數據看黃金與台股。每支影片用到的數字，都可以在這裡查到出處。</p>
 </section>
-
-<section class="feature-card">
-  <div class="type">Latest Weekly Report</div>
-  <h2><a href="xauusd/weekly/{week}/">{esc(week)} 週報</a></h2>
-  <p>{esc(s["recommendation"]["summary"][:150])}…</p>
-  <ul class="scenario-preview">{zones}</ul>
-  <p class="key-zone">關鍵決策帶　<strong>{esc(key_zone["value"])}</strong>　<span class="muted">{esc(key_zone["label"])}</span></p>
-  <p class="more"><a href="xauusd/weekly/{week}/">閱讀完整週報 →</a></p>
+{film_html}
+<section class="home-card">
+  <h2>這週的黃金週報 <span class="muted">{esc(week_dates_label(week))}</span></h2>
+  <p class="home-plain">{esc(weekly_plain_summary(s))}</p>
+  {f'<p class="muted">這週要看的價位（<a href="glossary/">支撐、阻力是什麼？</a>）：</p>{levels_html}' if levels_html else ""}
+  <p class="more big-link"><a href="xauusd/weekly/{attr(week)}/">看這週的週報 →</a></p>
 </section>
-
-{home_overview_card()}
-{home_youtube_card()}
-
-<section class="block-section">
-  <h2>Featured Research</h2>
-  <div class="card-grid">{"".join(cards)}</div>
-  <p class="more"><a href="xauusd/weekly/">所有週報 →</a>　<a href="research/">研究索引 →</a></p>
+<section class="home-series">
+  <h2>四個系列</h2>
+  <div class="series-tiles">{"".join(tiles)}</div>
+</section>
+<section class="home-card">
+  <h2>想查影片裡的數字？</h2>
+  <p><a href="research/">研究筆記</a>：每份研究一句話結論，點進去看完整數字與圖表。</p>
+  <p><a href="glossary/">名詞</a>：週報與研究裡的專有名詞，各用一句白話解釋。</p>
 </section>
 """
-    return document(SITE_NAME_ZH, "XAUUSD and TX weekly outlook and research evidence library.", 0, body)
+    return document(CHANNEL_NAME, "半導體大叔的黃金筆記：用歷史數據看黃金與台股，每週黃金週報與每支影片的研究出處。", 0, body)
+
 
 
 # ---------------------------------------------------------------------------
@@ -1093,35 +1025,62 @@ def home_page() -> str:
 # ---------------------------------------------------------------------------
 
 def weekly_index_page() -> str:
-    weeks = sorted(weekly_weeks(), reverse=True)   # newest first
-    latest = weeks[0]
-    s = load_json(ROOT / "xauusd/weekly" / latest / "summary.json")
-    headers = [("Forecast Week", False), ("Market", False), ("Published", False),
-               ("Mode", False), ("Confidence", False)]
-    rows = []
+    """黃金週報: every edition, newest first, as a list that reads on a phone."""
+    weeks = sorted(weekly_weeks(), reverse=True)
+    long_by_week = {v["week"]: v for v in public_videos() if v["kind"] == "long" and v.get("week")}
+    items = []
     for w in weeks:
         d = load_json(ROOT / "xauusd/weekly" / w / "summary.json")
-        published = str(d.get("published_at", ""))[:10]
-        rows.append([
-            ("th", f'<a href="{attr(w)}/">{esc(w)}</a>', w.lower(), False),
-            ("td", esc(d.get("market", "")), str(d.get("market", "")).lower(), False),
-            ("td", esc(published), published, False),
-            ("td", esc(d.get("publication_mode", "")), str(d.get("publication_mode", "")).lower(), False),
-            ("td", esc(d.get("confidence", "")), str(d.get("confidence", "")).lower(), False),
-        ])
+        film = long_by_week.get(w)
+        film_link = (f'<a class="muted" href="{attr(video_url(film))}">看影片 ↗</a>' if film else "")
+        items.append(
+            f'<li class="week-item"><a class="week-title" href="{attr(w)}/">{esc(w)} 週報'
+            f' <span class="muted">{esc(week_dates_label(w))}</span></a>'
+            f'<p>{esc(weekly_plain_summary(d))}</p>{film_link}</li>')
     body = f"""
-<h1>Weekly</h1>
-<p class="lede">依時間排列的週報，最新的在最上面。每一期都是由當時所有合格的獨立報告逐項比對後，
-發布的單一審閱彙整版。點欄位標題可重新排序。</p>
-<section class="feature-card">
-  <div class="type">Latest</div>
-  <h2><a href="{latest}/">{esc(latest)}</a></h2>
-  <p>{esc(s["market_summary"][:170])}…</p>
-  <p class="more"><a href="{latest}/">閱讀完整週報 →</a></p>
-</section>
-{render_table(headers, rows)}
+<h1>黃金週報</h1>
+<p class="lede">每個週末一份：上週金價怎麼走、這週看哪幾個價位、有哪些重要數據公布。最新的在最上面。</p>
+<ol class="week-list">{"".join(items)}</ol>
 """
-    return document("Weekly", "XAUUSD weekly outlook archive.", 2, body)
+    return document("黃金週報", "黃金週報：每週的關鍵價位、劇本與重要事件，最新的在最上面。", 2, body)
+
+
+
+# Decision 2026-12-01, question 6: the public weekly page carries market facts, levels, the
+# event calendar, CFTC, news and the video. The trading plan -- the week's recommendation,
+# close-out deadlines, the S1/S2 stance and the internal words around them -- is rendered
+# only in the full edition on the password page (research/locked/weekly/<week>/). The
+# published summary.json files are never edited, so the public template filters instead.
+PLAN_WORDS = re.compile(r"S1|S2|POLICY|規則\s*\d|（規則|規則）|密碼頁|平倉|全平|進場|本週建議|部位|Entry|SL\b|帳戶|擁有者")
+INTERNAL_ASIDE = re.compile(r"（[^（）]*(?:未經核准|未核准|執行者|POLICY|規則|S1|S2)[^（）]*）")
+_CLAUSE_PART = r"(?:[^，,；;。.]|\.(?=\S))*"   # a period inside a number or a version is not a clause end
+STRATEGY_CLAUSE = re.compile(r"[，,；;]?\s*" + _CLAUSE_PART + r"(?:S1|S2|不進場)" + _CLAUSE_PART)
+
+
+def market_only(items: list[str]) -> list[str]:
+    """Bullets about the market; a bullet that speaks about the trading plan is left out."""
+    return [x for x in items if not PLAN_WORDS.search(x)]
+
+
+def strip_internal(text: str) -> str:
+    """Drop the bracketed asides that only matter inside the workshop (who chose a rule,
+    whether it was approved, which strategy a level belongs to)."""
+    return INTERNAL_ASIDE.sub("", text)
+
+
+def public_text(text: object, full: bool = False) -> str:
+    """Market prose for the public page: workshop asides removed, and any clause that names
+    a strategy left out (older editions wrote the strategy signal into scenario conditions)."""
+    text = str(text if text is not None else "")
+    if full:
+        return text
+    text = STRATEGY_CLAUSE.sub("", strip_internal(text))
+    text = re.sub(r"([。.])\s*[，,；;]\s*", r"\1 " if text.isascii() else r"\1", text)
+    return text.lstrip("，,；; ").strip()
+
+
+def locked_weekly_path(week: str) -> str:
+    return f"research/locked/weekly/{week}/index.html"
 
 
 ROLE_ZH = {"support": "支撐", "resistance": "阻力", "pivot": "樞紐"}
@@ -1132,7 +1091,7 @@ def _price_band(low: float, high: float) -> str:
     return f"{low:,.2f}" if abs(high - low) < 0.005 else f"{low:,.2f}–{high:,.2f}"
 
 
-def weekly_reader_page(week: str, s: dict) -> str:
+def weekly_reader_page(week: str, s: dict, full: bool = False) -> str:
     """Reader format (decided 2026-10-10: 「字太多」). One page to read — conclusion, the
     key-level chart, scenarios, what to watch, S1/S2, events, last week — and every derivation,
     comparison and limitation one click away under 展開看細節. Editions before the format keep
@@ -1144,15 +1103,15 @@ def weekly_reader_page(week: str, s: dict) -> str:
     lv_rows = [[
         ("th", esc(_price_band(k["low"], k["high"])), sort_key(k["low"]), False),
         ("td", f'<span class="role role-{attr(k["role"])}">{ROLE_ZH[k["role"]]}</span>', k["role"], False),
-        ("td", esc(k["label"]), k["label"], False),
-        ("td", esc(k["use_zh"]), "", False),
+        ("td", esc(public_text(k["label"], full)), k["label"], False),
+        *([("td", esc(k["use_zh"]), "", False)] if full else []),
     ] for k in sorted(s["key_levels"], key=lambda k: -k["high"])]
-    levels = render_table([("價位", False), ("角色", False), ("名稱", False), ("怎麼用", False)], lv_rows)
+    levels = render_table([("價位", False), ("角色", False), ("名稱", False)] + ([("怎麼用", False)] if full else []), lv_rows)
 
     sc_rows = [[
         ("th", f'<span class="dir dir-{attr(sc["direction"])}">{DIRECTION_ZH.get(sc["direction"], sc["direction"])}</span>', sc["direction"], False),
         ("td", f'{sc["probability"]}%', sort_key(sc["probability"]), True),
-        ("td", esc(sc["summary_zh"]), "", False),
+        ("td", esc(public_text(sc["summary_zh"], full)), "", False),
         ("td", "—" if sc.get("trigger_price") is None else f'{sc["trigger_price"]:,.2f}', sort_key(sc.get("trigger_price") or 0), True),
     ] for sc in s["adopted_scenarios"]]
     scenarios = render_table([("劇本", False), ("機率", True), ("一句話", False), ("觸發價", True)], sc_rows)
@@ -1165,11 +1124,12 @@ def weekly_reader_page(week: str, s: dict) -> str:
     ev_rows = [[
         ("th", esc(str(e["scheduled_at"])[:16].replace("T", " ")), str(e["scheduled_at"]), False),
         ("td", esc(e["name"]), e["name"].lower(), False),
-        ("td", esc(e["handling"]), "", False),
-    ] for e in s["event_risk"]]
+        *([("td", esc(e["handling"]), "", False)] if full else []),
+    ] for e in s["event_risk"] if full or not PLAN_WORDS.search(e["name"])]
+    ev_headers = [("時間", False), ("事件", False)] + ([("處置", False)] if full else [])
 
     def bullets(items: list[str]) -> str:
-        return "".join(f"<li>{esc(x)}</li>" for x in items)
+        return "".join(f"<li>{esc(x)}</li>" for x in (items if full else market_only(items)))
 
     four_week = ""
     if s.get("four_week_overview"):
@@ -1212,14 +1172,19 @@ def weekly_reader_page(week: str, s: dict) -> str:
             ("th", f'{esc(i["date"][5:].replace("-", "/"))}（{wd[date.fromisoformat(i["date"]).weekday()]}）', i["date"], False),
             ("td", esc(i["time_zh"]), "", False),
             ("td", esc(i["event_zh"]), "", False),
-            ("td", f'<strong>{esc(i["stay_out_zh"])}</strong>', "", False),
-        ] for i in r["next_week"]]
-        next_week = ('<section class="block-section next-week"><h2>重要事件日期（盡量不在場內）</h2>'
-                     + render_table([("日期", False), ("時間", False), ("事件", False), ("空手時段", False)], nw_rows)
-                     + '</section>\n')
+            *([("td", f'<strong>{esc(i["stay_out_zh"])}</strong>', "", False)] if full else []),
+        ] for i in r["next_week"] if full or not PLAN_WORDS.search(i["event_zh"])]
+        if full:
+            next_week = ('<section class="block-section next-week"><h2>重要事件日期（盡量不在場內）</h2>'
+                         + render_table([("日期", False), ("時間", False), ("事件", False), ("空手時段", False)], nw_rows)
+                         + '</section>\n')
+        elif nw_rows:
+            next_week = ('<section class="block-section next-week"><h2>本週重要事件（台北時間）</h2>'
+                         + render_table([("日期", False), ("時間", False), ("事件", False)], nw_rows)
+                         + '</section>\n')
 
     perf = ""
-    if s.get("strategy_performance"):
+    if full and s.get("strategy_performance"):
         sp = s["strategy_performance"]
         perf_rows = [[
             ("th", esc(x["name"]), x["name"], False),
@@ -1303,14 +1268,14 @@ def weekly_reader_page(week: str, s: dict) -> str:
 
     detail_levels = render_table(
         [("名稱", False), ("價位", False), ("依據", False)],
-        [[("th", esc(k["label"]), k["label"], False), ("td", esc(k.get("value", _price_band(k["low"], k["high"]))), "", False),
-          ("td", esc(k.get("basis", "")), "", False)] for k in s["key_levels"]])
+        [[("th", esc(public_text(k["label"], full)), k["label"], False), ("td", esc(k.get("value", _price_band(k["low"], k["high"]))), "", False),
+          ("td", esc(public_text(k.get("basis", ""), full)), "", False)] for k in s["key_levels"]])
     detail_scenarios = render_table(
         [("劇本", False), ("機率", True), ("條件", False), ("失準條件", False), ("目標", False)],
         [[("th", esc(DIRECTION_ZH.get(sc["direction"], sc["direction"])), sc["direction"], False),
           ("td", f'{sc["probability"]}%', sort_key(sc["probability"]), True),
-          ("td", esc(sc["conditions"]), "", False), ("td", esc(sc["invalidation"]), "", False),
-          ("td", esc(sc.get("targets", "")), "", False)] for sc in s["adopted_scenarios"]])
+          ("td", esc(public_text(sc["conditions"], full)), "", False), ("td", esc(public_text(sc["invalidation"], full)), "", False),
+          ("td", esc(public_text(sc.get("targets", ""), full)), "", False)] for sc in s["adopted_scenarios"]])
     detail_strategies = render_table(
         [("策略", False), ("Entry", False), ("SL", False), ("Risk", False)],
         [[("th", esc(p["strategy"]), p["strategy"].lower(), False), ("td", esc(p["entry"]), "", False),
@@ -1332,13 +1297,15 @@ def weekly_reader_page(week: str, s: dict) -> str:
             + f'<h3>分歧</h3><ul class="limitations-list">{bullets(s["disagreements"])}</ul>'
         )
 
+    action = f'<p class="weekly-action"><strong>本週建議</strong>　{esc(r["action_zh"])}</p>\n' if full else ""
+    plan = (f'<section class="block-section"><h2>S1／S2</h2>{render_table([("策略", False), ("立場", False), ("條件", False)], sp_rows)}</section>\n'
+            if full else "")
     body = f"""
 <div class="reading-rail weekly-intro">
-<p class="eyebrow">{esc(s['forecast_week'])} · {esc(s['edition'])} · 信心 {esc(s['confidence'])} {badge}</p>
-<h1>{esc(s['market'])} {esc(s['forecast_week'])} 週報</h1>
+{f"<p class='eyebrow'>{esc(s['forecast_week'])}（{esc(week_dates_label(s['forecast_week']))}）· 完整版 · {esc(s['edition'])} · 信心 {esc(s['confidence'])} {badge}</p>" if full else f"<p class='eyebrow'>{esc(week_dates_label(s['forecast_week']))} 這一週</p>"}
+<h1>{esc(s['market']) + " " + esc(s['forecast_week']) + " 週報" if full else "黃金週報 " + esc(s['forecast_week'])}</h1>
 <p class="lede recommendation">{esc(r['headline_zh'])}</p>
-<p class="weekly-action"><strong>本週建議</strong>　{esc(r['action_zh'])}</p>
-<p class="data-cutoff">資料截止：{esc(s['data_cutoff'])}</p>
+{action}<p class="data-cutoff">資料截止：{esc(s['data_cutoff'])}</p>
 </div>
 {next_week}<section class="block-section"><h2>關鍵價位</h2>
 <figure class="chart-figure levels-figure"><img src="{attr(s['levels_chart']['file'])}" alt="{attr(s['forecast_week'])} 關鍵價位圖" loading="lazy">
@@ -1346,8 +1313,7 @@ def weekly_reader_page(week: str, s: dict) -> str:
 {levels}</section>
 <section class="block-section"><h2>劇本</h2>{scenarios}</section>
 <section class="block-section reading-rail"><h2>本週看什麼</h2><ul class="watch-list">{bullets(r['watch_zh'])}</ul></section>
-<section class="block-section"><h2>S1／S2</h2>{render_table([("策略", False), ("立場", False), ("條件", False)], sp_rows)}</section>
-<section class="block-section"><h2>事件</h2>{render_table([("時間", False), ("事件", False), ("處置", False)], ev_rows)}</section>
+{plan}<section class="block-section"><h2>事件</h2>{render_table(ev_headers, ev_rows)}</section>
 <section class="block-section reading-rail"><h2>上週回顧</h2><ul class="watch-list">{bullets(r['last_week_zh'])}</ul></section>
 <section class="block-section">{four_week}</section>
 {news}{cftc}{perf}
@@ -1356,20 +1322,33 @@ def weekly_reader_page(week: str, s: dict) -> str:
 <h3>價位依據</h3>{detail_levels}
 <h3>劇本完整條件</h3>{detail_scenarios}
 <h3>轉折條件</h3><p class="prose">{esc(s['recommendation'].get('invalidation', ''))}</p>
-<h3>S1／S2 完整條件</h3>{detail_strategies}
+{f"<h3>S1／S2 完整條件</h3>{detail_strategies}" if full else ""}
 {detail_cftc}
 {comparison}
 <h3>證據限制</h3><ul class="limitations-list">{bullets(s['evidence_limits'])}</ul>
 </details>
-<section class="block-section reading-rail"><p class="disclaimer">{esc(s['disclaimer'])}</p></section>
+<section class="block-section reading-rail"><p class="disclaimer">{esc(s['disclaimer'] if full else DISCLAIMER)}</p></section>
 """
-    return document(f"{s['market']} {s['forecast_week']} 週報", r["headline_zh"], 3, body, wide=True)
+    return weekly_document(week, s, r["headline_zh"], body, full)
 
 
-def weekly_report_page(week: str) -> str:
+def weekly_document(week: str, s: dict, description: str, body: str, full: bool) -> str:
+    """The public edition at /xauusd/weekly/<week>/, or the full edition rendered for its
+    password page: same relative links (through <base>), kept out of search engines."""
+    if not full:
+        return document(f"{s['market']} {s['forecast_week']} 週報", description, 3, body, wide=True)
+    perspectives = "".join(
+        f'<section class="block-section"><h2>個別觀點：{esc(view.get("producer_name", view["producer"].capitalize()))}</h2>'
+        f'{_perspective_body(week, view, full=True)}</section>'
+        for view in weekly_perspectives(week))
+    return document(f"{s['market']} {s['forecast_week']} 週報完整版", description, 3, body + perspectives, wide=True,
+                    noindex=True, base=f"../../../../xauusd/weekly/{week}/")
+
+
+def weekly_report_page(week: str, full: bool = False) -> str:
     s = load_json(ROOT / "xauusd/weekly" / week / "summary.json")
     if s.get("reader"):
-        return weekly_reader_page(week, s)
+        return weekly_reader_page(week, s, full)
 
     # CFTC positioning evidence, when the edition published one. The image lets a reader
     # verify the figures quoted in the market summary rather than trust the transcription.
@@ -1421,27 +1400,27 @@ def weekly_report_page(week: str) -> str:
             '<section class="block-section"><h2>多週期市場狀態：波動 × 方向 × Hurst</h2>'
             f'<p class="evidence-takeaway">{esc(regime["summary"])}</p>'
             f'{render_table(regime_headers, regime_rows)}'
-            '<div class="reading-rail">'
+            + '<div class="reading-rail">'
             f'<p><strong>歷史 Hurst：</strong>{esc(regime["historical_hurst"])}</p>'
             f'<p><strong>本期 Hurst：</strong>{esc(regime["current_hurst"])}</p>'
-            '<p><strong>決策用途：</strong>descriptive_only；不得改變劇本機率、Entry、SL、TP、風險、口數或加碼權限。</p>'
-            '</div></section>'
+            + ('<p><strong>決策用途：</strong>descriptive_only；不得改變劇本機率、Entry、SL、TP、風險、口數或加碼權限。</p>' if full else '')
+            + '</div></section>'
         )
 
     sc_headers = [("劇本", False), ("機率", True), ("條件", False), ("失準條件", False), ("目標", False)]
     sc_rows = [[
         ("th", f'<span class="dir dir-{esc(sc["direction"])}">{esc(sc["direction"])}</span>', sc["direction"], False),
         ("td", f'{sc["probability"]}%', sort_key(sc["probability"]), True),
-        ("td", esc(sc["conditions"]), sc["conditions"].lower(), False),
-        ("td", esc(sc["invalidation"]), sc["invalidation"].lower(), False),
-        ("td", esc(sc["targets"]), sc["targets"].lower(), False),
+        ("td", esc(public_text(sc["conditions"], full)), sc["conditions"].lower(), False),
+        ("td", esc(public_text(sc["invalidation"], full)), sc["invalidation"].lower(), False),
+        ("td", esc(public_text(sc["targets"], full)), sc["targets"].lower(), False),
     ] for sc in s["adopted_scenarios"]]
 
     lv_headers = [("區位", False), ("價位", False), ("依據", False)]
     lv_rows = [[
-        ("th", esc(k["label"]), k["label"].lower(), False),
+        ("th", esc(public_text(k["label"], full)), k["label"].lower(), False),
         ("td", esc(k["value"]), k["value"], False),
-        ("td", esc(k["basis"]), k["basis"].lower(), False),
+        ("td", esc(public_text(k["basis"], full)), k["basis"].lower(), False),
     ] for k in s["key_levels"]]
 
     sp_headers = [("策略", False), ("立場", False), ("Entry", False), ("SL", False), ("Risk", False)]
@@ -1453,12 +1432,12 @@ def weekly_report_page(week: str) -> str:
         ("td", esc(p["risk"]), p["risk"].lower(), False),
     ] for p in s["strategy_plan"]]
 
-    ev_headers = [("事件", False), ("時間", False), ("處置", False)]
+    ev_headers = [("事件", False), ("時間", False)] + ([("處置", False)] if full else [])
     ev_rows = [[
         ("th", esc(e["name"]), e["name"].lower(), False),
         ("td", esc(e["scheduled_at"]), str(e["scheduled_at"]), False),
-        ("td", esc(e["handling"]), e["handling"].lower(), False),
-    ] for e in s["event_risk"]]
+        *([("td", esc(e["handling"]), e["handling"].lower(), False)] if full else []),
+    ] for e in s["event_risk"] if full or not PLAN_WORDS.search(e["name"])]
 
     cmp_rows = []
     for c in s["scenario_comparison"]:
@@ -1483,7 +1462,7 @@ def weekly_report_page(week: str) -> str:
         )
 
     def bullets(items: list[str]) -> str:
-        return "".join(f"<li>{esc(x)}</li>" for x in items)
+        return "".join(f"<li>{esc(x)}</li>" for x in (items if full else market_only(items)))
 
     agreements_heading = "共識" if s["publication_mode"] == "multi_source" else "可驗證事項"
     perspectives = weekly_perspectives(week)
@@ -1503,7 +1482,7 @@ def weekly_report_page(week: str) -> str:
         perspective_links = (
             '<section class="block-section"><h2>Claude／Codex 個別週報觀點</h2>'
             '<p class="evidence-takeaway">這些頁面是各 producer 原有判讀的公開安全版；不是私有 JSON／DOCX 的複本。'
-            '正式交易計畫仍以本頁審閱彙總為準。</p>'
+            + ('正式交易計畫仍以本頁審閱彙總為準。' if full else '') + '</p>'
             + render_table([("Producer", False), ("獨立性", False), ("定位", False), ("觀點", False)], rows)
             + '</section>'
         )
@@ -1512,7 +1491,8 @@ def weekly_report_page(week: str) -> str:
         hurst = (
             '<section class="block-section reading-rail"><h2>Hurst 市場結構判讀</h2>'
             '<p class="prose">歷史 Hurst R/S 研究得到 0.5502；同一批報酬打散後為 0.5491，差距僅 0.0011，'
-            '且落在對照組範圍內。這是歷史研究值，不是本週讀數；它不作為 Entry、濾網、部位大小或劇本機率依據。'
+            '且落在對照組範圍內。這是歷史研究值，不是本週讀數'
+            + ('；它不作為 Entry、濾網、部位大小或劇本機率依據。' if full else '。') +
             '<a href="../../../research/studies/RS-XAUUSD-20260901-003/">閱讀完整研究 →</a></p></section>'
         )
 
@@ -1520,7 +1500,7 @@ def weekly_report_page(week: str) -> str:
 <div class="reading-rail weekly-intro">
 <p class="eyebrow">{esc(s['forecast_week'])} · {esc(s['edition'])} · {esc(s['publication_mode'])} · confidence {esc(s['confidence'])}</p>
 <h1>{esc(s['market'])} {esc(s['forecast_week'])} 週報</h1>
-<p class="lede recommendation">{esc(s['recommendation']['summary'])}</p>
+{f"<p class='lede recommendation'>{esc(s['recommendation']['summary'])}</p>" if full else ""}
 <p class="invalidation-note"><strong>轉折條件：</strong>{esc(s['recommendation']['invalidation'])}</p>
 <section class="block-section"><h2>市場摘要</h2><p class="prose">{esc(s['market_summary'])}</p>
 <p class="data-cutoff">資料截止：{esc(s['data_cutoff'])}</p></section>
@@ -1532,33 +1512,31 @@ def weekly_report_page(week: str) -> str:
 {hurst}
 <section class="block-section"><h2>劇本與機率</h2>{render_table(sc_headers, sc_rows)}{resolution_status_block}</section>
 <section class="block-section"><h2>關鍵價位</h2>{render_table(lv_headers, lv_rows)}</section>
-<section class="block-section"><h2>S1／S2 計畫</h2>{render_table(sp_headers, sp_rows)}</section>
+{f'<section class="block-section"><h2>S1／S2 計畫</h2>{render_table(sp_headers, sp_rows)}</section>' if full else ""}
 <section class="block-section"><h2>事件風險</h2>{render_table(ev_headers, ev_rows)}</section>
 <section class="block-section"><h2>Producer 劇本機率對照</h2>{render_table(cmp_headers, cmp_rows)}</section>
 <section class="block-section reading-rail"><h2>{agreements_heading}</h2><ul class="limitations-list">{bullets(s['agreements'])}</ul></section>
 <section class="block-section reading-rail"><h2>分歧</h2><ul class="limitations-list">{bullets(s['disagreements'])}</ul></section>
 <section class="block-section reading-rail"><h2>未解決問題與證據限制</h2><ul class="limitations-list">{bullets(s['evidence_limits'])}</ul></section>
-<section class="block-section reading-rail"><p class="disclaimer">{esc(s['disclaimer'])}</p></section>
+<section class="block-section reading-rail"><p class="disclaimer">{esc(s['disclaimer'] if full else DISCLAIMER)}</p></section>
 """
-    return document(f"{s['market']} {s['forecast_week']} 週報", s["market_summary"][:150], 3, body, wide=True)
+    return weekly_document(week, s, s["market_summary"][:150], body, full)
 
 
-def weekly_perspective_page(week: str, producer: str) -> str:
-    view = next((item for item in weekly_perspectives(week) if item["producer"] == producer), None)
-    if view is None:
-        raise ValueError(f"missing weekly perspective: {week}/{producer}")
+def _perspective_body(week: str, view: dict, full: bool) -> str:
+    producer = view["producer"]
     scenarios = [[
         ("th", esc(item.get("name", item.get("direction", ""))), str(item.get("direction", "")), False),
         ("td", f'{esc(item.get("probability", ""))}%', sort_key(item.get("probability")), True),
-        ("td", esc(item.get("conditions", "")), str(item.get("conditions", "")).lower(), False),
-        ("td", esc(item.get("invalidation", "")), str(item.get("invalidation", "")).lower(), False),
-        ("td", esc(item.get("targets", "")), str(item.get("targets", "")).lower(), False),
+        ("td", esc(public_text(item.get("conditions", ""), full)), str(item.get("conditions", "")).lower(), False),
+        ("td", esc(public_text(item.get("invalidation", ""), full)), str(item.get("invalidation", "")).lower(), False),
+        ("td", esc(public_text(item.get("targets", ""), full)), str(item.get("targets", "")).lower(), False),
     ] for item in view.get("scenarios", [])]
     levels = [[
         ("th", esc(item.get("type", "")), str(item.get("type", "")).lower(), False),
         ("td", esc(item.get("level", "")), str(item.get("level", "")), False),
-        ("td", esc(item.get("derivation", "")), str(item.get("derivation", "")).lower(), False),
-        ("td", esc(item.get("why", "")), str(item.get("why", "")).lower(), False),
+        ("td", esc(public_text(item.get("derivation", ""), full)), str(item.get("derivation", "")).lower(), False),
+        ("td", esc(public_text(item.get("why", ""), full)), str(item.get("why", "")).lower(), False),
     ] for item in view.get("key_levels", [])]
     strategies = [[
         ("th", esc(name.upper()), name, False),
@@ -1570,9 +1548,26 @@ def weekly_perspective_page(week: str, producer: str) -> str:
     events = [[
         ("th", esc(item.get("name", "")), str(item.get("name", "")).lower(), False),
         ("td", esc(item.get("scheduled_at", "")), str(item.get("scheduled_at", "")), False),
-        ("td", esc(item.get("position_closure_evaluation", "")), str(item.get("position_closure_evaluation", "")).lower(), False),
-    ] for item in view.get("event_risk", [])]
-    summary = "<br>".join(esc(value) for value in view.get("market_summary", {}).values())
+        *([("td", esc(item.get("position_closure_evaluation", "")), str(item.get("position_closure_evaluation", "")).lower(), False)]
+          if full else []),
+    ] for item in view.get("event_risk", []) if full or not PLAN_WORDS.search(str(item.get("name", "")))]
+    summary = "<br>".join(esc(public_text(value, full)) for value in view.get("market_summary", {}).values())
+    plan = (f'<section class="block-section"><h2>條件式策略計畫</h2>{render_table([("策略", False), ("評級", False), ("Entry", False), ("SL", False), ("Risk", False)], strategies)}</section>'
+            if full else "")
+    return f"""
+<section class="block-section"><h2>市場摘要</h2><p class="prose">{summary}</p></section>
+<section class="block-section"><h2>Producer 劇本與機率</h2>{render_table([("劇本", False), ("機率", True), ("條件", False), ("失準條件", False), ("目標", False)], scenarios)}</section>
+<section class="block-section"><h2>關鍵價位的原始推導</h2>{render_table([("區位", False), ("價位", False), ("推導", False), ("為何視為同一區", False)], levels)}</section>
+{plan}
+<section class="block-section"><h2>事件風險</h2>{render_table([("事件", False), ("時間", False)] + ([("處置", False)] if full else []), events)}</section>
+<section class="block-section reading-rail"><p class="disclaimer">{esc(view.get('disclaimer', '') if full else DISCLAIMER)}</p></section>
+"""
+
+
+def weekly_perspective_page(week: str, producer: str) -> str:
+    view = next((item for item in weekly_perspectives(week) if item["producer"] == producer), None)
+    if view is None:
+        raise ValueError(f"missing weekly perspective: {week}/{producer}")
     status = view.get("independence_status", "unknown")
     body = f"""
 <div class="reading-rail weekly-intro">
@@ -1580,15 +1575,9 @@ def weekly_perspective_page(week: str, producer: str) -> str:
 <h1>{esc(view.get('producer_name', producer.capitalize()))} 個別週報觀點</h1>
 <p class="lede">{esc(view.get('view_scope', ''))}</p>
 <p class="invalidation-note"><strong>獨立性：</strong>{esc(status)}。{esc(view.get('independence_disclosure', ''))}</p>
-<p><a href="../../">← 返回本期審閱彙總</a></p>
+<p><a href="../../">← 返回本期週報</a></p>
 </div>
-<section class="block-section"><h2>市場摘要</h2><p class="prose">{summary}</p></section>
-<section class="block-section"><h2>Producer 劇本與機率</h2>{render_table([("劇本", False), ("機率", True), ("條件", False), ("失準條件", False), ("目標", False)], scenarios)}</section>
-<section class="block-section"><h2>關鍵價位的原始推導</h2>{render_table([("區位", False), ("價位", False), ("推導", False), ("為何視為同一區", False)], levels)}</section>
-<section class="block-section"><h2>條件式策略計畫</h2>{render_table([("策略", False), ("評級", False), ("Entry", False), ("SL", False), ("Risk", False)], strategies)}</section>
-<section class="block-section"><h2>事件風險</h2>{render_table([("事件", False), ("時間", False), ("處置", False)], events)}</section>
-<section class="block-section reading-rail"><p class="disclaimer">{esc(view.get('disclaimer', ''))}</p></section>
-"""
+{_perspective_body(week, view, full=False)}"""
     return document(f"{view.get('producer_name', producer.capitalize())} {week} perspective", view.get("title", "")[:150], 5, body, wide=True)
 
 
@@ -1596,123 +1585,134 @@ def weekly_perspective_page(week: str, producer: str) -> str:
 # Research index
 # ---------------------------------------------------------------------------
 
-def research_index_page() -> str:
-    # One-line Chinese conclusions come from the overview data, which carries one for every
-    # study (study.json only has card_summary_zh once a study is re-exported).
-    summaries = {s["id"]: s.get("summary_zh") or "" for s in overview_data()["studies"]}
-    records = []
+def audience_map() -> dict[str, dict]:
+    """Who each published study is for (site/audience.json). A study missing from the file is
+    placed by rule: for viewers when a public video cites it, in the lab otherwise."""
+    listed = load_json(AUDIENCE_JSON)["studies"] if AUDIENCE_JSON.is_file() else {}
+    videos = public_videos()
+    out = {}
     for sid in PUBLISHED_STUDIES:
-        study, results = load_study(sid)
-        n = len(results.get("charts", []))
-        records.append({
-            "id": sid,
-            "title": study.get("title", sid),
-            "market": study.get("market", ""),
-            "theme": study.get("theme", "—"),
-            "published": study.get("created_on", ""),
-            "charts": n,
-            "evidence": f"{n} chart{'' if n == 1 else 's'}" if n else "tables",
-            "summary": summaries.get(sid, ""),
-        })
-    # Sort by study id, newest first. Not a plain string sort: an id is
-    # RS-<MARKET>-<YYYYMMDD>-<NNN>, so sorting the raw string groups by market before date
-    # and would put every XAUUSD study above every TX one regardless of when it was run.
-    # Sorting on the date and sequence the id encodes is what actually puts newest on top.
-    def id_order(study_id: str) -> tuple[str, str]:
-        match = re.search(r"-(\d{8})-(\d+)$", study_id)
-        return (match.group(1), match.group(2)) if match else ("", "")
+        entry = listed.get(sid)
+        if entry is None:
+            cited = [v for v in videos if v.get("study") == sid]
+            entry = ({"audience": "viewer", "series": video_series(cited[0]), "auto": True} if cited
+                     else {"audience": "lab", "group": "unclassified", "auto": True})
+        out[sid] = entry
+    return out
 
-    records.sort(key=lambda r: id_order(r["id"]), reverse=True)
 
-    # Study ID rather than a publication date: the id is the stable identifier used
-    # everywhere else (handoffs, receipts, the null registry), and it already encodes the
-    # date. A separate Published column repeated that date without adding anything.
-    headers = [("Title", False), ("結論", False), ("Market", False), ("Study ID", False),
-               ("Theme", False), ("Evidence", True)]
-    rows = []
-    for r in records:
-        rows.append([
-            ("th", f'<a href="studies/{r["id"]}/">{esc(r["title"])}</a>', r["title"].lower(), False),
-            ("td", esc(r["summary"]), r["summary"], False),
-            ("td", f'<span class="tag">{esc(r["market"])}</span>', r["market"].lower(), False),
-            ("td", f'<code class="study-id">{esc(r["id"])}</code>',
-             "".join(id_order(r["id"])), False),
-            ("td", esc(r["theme"]), r["theme"].lower(), False),
-            ("td", esc(r["evidence"]), sort_key(r["charts"]), True),
-        ])
-    table = render_table(headers, rows, sorted_column=3)
-    # data-market on the row is what the filter reads; render_table does not know about
-    # filtering, so the attribute is injected here rather than complicating that renderer.
-    for r in records:
-        table = table.replace(
-            f'<tr><th data-sort="{attr(r["title"].lower())}"',
-            f'<tr data-market="{attr(r["market"])}"><th data-sort="{attr(r["title"].lower())}"',
-            1,
-        )
+def study_title(study: dict, sid: str) -> str:
+    """The Chinese title when the study has one; otherwise the title it was published with."""
+    return study.get("title_zh") or study.get("title") or sid
 
-    markets = sorted({r["market"] for r in records if r["market"]})
-    queued_markets: dict[str, int] = {}
-    for sid in QUEUED_STUDIES:
-        m = load_json(study_dir(sid) / "study.json").get("market", "")
-        queued_markets[m] = queued_markets.get(m, 0) + 1
-    all_markets = sorted(set(markets) | set(queued_markets))
-    buttons = "".join(
-        f'<button type="button" data-filter="{attr(m)}">{esc(m)}</button>' for m in all_markets
-    )
-    queued_line = "、".join(f"{esc(m)} {n} 篇" for m, n in sorted(queued_markets.items()))
-    queued_note = ""
-    if QUEUED_STUDIES:
-        queued_note = (
-            f'<p class="empty-note">另有 {len(QUEUED_STUDIES)} 篇研究（{queued_line}）'
-            "已完成並保留完整證據，但詳細頁面排在後續遷移階段，本版尚未上線，因此不提供連結。</p>"
-        )
-    superseded_line = ""
-    if SUPERSEDED_STUDIES:
-        superseded_line = (
-            f'<p class="empty-note">另有 {len(SUPERSEDED_STUDIES)} 篇研究已被後續研究取代，'
-            "依研究規範不再遷移，因此不會有詳細頁面；其證據套件仍完整保留在版本庫中。</p>"
-        )
+
+def study_summaries() -> dict[str, str]:
+    """One-line Chinese conclusions: the study's own card summary, else the overview's."""
+    summaries = {s["id"]: s.get("summary_zh") or "" for s in overview_data()["studies"]}
+    for sid in PUBLISHED_STUDIES:
+        own = load_study(sid)[0].get("card_summary_zh")
+        if own:
+            summaries[sid] = own
+    return summaries
+
+
+def study_card(sid: str, summaries: dict[str, str], prefix: str) -> str:
+    study = load_study(sid)[0]
+    films = [v for v in public_videos() if v.get("study") == sid and v["kind"] == "long"]
+    film = (f'<p class="study-film">影片：<a href="{attr(video_url(films[0]))}">{esc(films[0]["title"])} ↗</a></p>'
+            if films else "")
+    summary = summaries.get(sid, "")
+    return (f'<article class="study-card"><h3><a href="{attr(prefix)}studies/{attr(sid)}/">{esc(study_title(study, sid))}</a></h3>'
+            + (f'<p>{esc(summary)}</p>' if summary else "")
+            + film
+            + f'<p class="study-meta"><code class="study-id">{esc(sid)}</code></p></article>')
+
+
+def research_index_page() -> str:
+    """研究筆記: only the studies made for the channel's viewers, by series, newest first."""
+    audience = audience_map()
+    summaries = study_summaries()
+    sections = []
+    for key, label, _ in SERIES:
+        mine = [sid for sid in PUBLISHED_STUDIES
+                if audience[sid].get("audience") == "viewer" and audience[sid].get("series") == key]
+        if mine:
+            sections.append(f'<section class="block-section" id="series-{attr(key)}"><h2>{esc(label)}'
+                            f' <span class="muted">{len(mine)} 份</span></h2>'
+                            f'<div class="study-list">{"".join(study_card(sid, summaries, "") for sid in mine)}</div></section>')
     body = f"""
-<h1>Research</h1>
-<p class="lede">研究證據庫，涵蓋所有市場，最新的在最上面。點欄位標題可重新排序。</p>
-<div class="filter-bar">
-  <button type="button" data-filter="all" class="active">All</button>
-  {buttons}
-  <input type="search" id="research-search" placeholder="搜尋標題、主題…" aria-label="Search research">
-</div>
-<p class="more"><a href="../overview/">研究總覽：規則、參考、方向與已否定 →</a>　<a href="null-results/">Null Results / 沒有效果的研究 →</a>　<a href="backlog/">Backlog / 待研究題目 →</a></p>
-<div id="research-table">{table}</div>
-{queued_note}{superseded_line}
-<script>
-(function () {{
-  var scope = document.getElementById("research-table");
-  if (!scope) return;
-  var rows = Array.prototype.slice.call(scope.querySelectorAll("tbody tr"));
-  var buttons = document.querySelectorAll(".filter-bar button");
-  var search = document.getElementById("research-search");
-  var active = "all";
-  function apply() {{
-    var q = search.value.trim().toLowerCase();
-    rows.forEach(function (row) {{
-      var market = row.getAttribute("data-market") || "";
-      var text = row.textContent.toLowerCase();
-      var ok = (active === "all" || market === active) && text.indexOf(q) !== -1;
-      row.hidden = !ok;
-    }});
-  }}
-  buttons.forEach(function (btn) {{
-    btn.addEventListener("click", function () {{
-      buttons.forEach(function (b) {{ b.classList.remove("active"); }});
-      btn.classList.add("active");
-      active = btn.getAttribute("data-filter");
-      apply();
-    }});
-  }});
-  search.addEventListener("input", apply);
-}})();
-</script>
+<h1>研究筆記</h1>
+<p class="lede">影片裡的數字從哪裡來：每份研究一句話結論，點進去看完整的數字、圖表與限制。
+影片說明欄的研究編號（像 RS-XAUUSD-20261102-001）就在每張卡片最下面。</p>
+{"".join(sections)}
 """
-    return document("Research", "XAUUSD and TX research evidence index.", 1, body, wide=True)
+    return document("研究筆記", "半導體大叔的黃金筆記：每支影片用到的研究，一句話結論與完整數字。", 1, body)
+
+
+# ---------------------------------------------------------------------------
+# Glossary and lab
+# ---------------------------------------------------------------------------
+
+def glossary_page() -> str:
+    """名詞: one plain sentence per term used on the weekly and viewer study pages
+    (site/glossary.json). A new address: /jargon/ stays retired."""
+    data = load_json(GLOSSARY_JSON)
+    sections = []
+    for group in data["groups"]:
+        items = "".join(f'<div class="term"><dt>{esc(t["term"])}</dt><dd>{esc(t["zh"])}</dd></div>' for t in group["terms"])
+        sections.append(f'<section class="block-section"><h2>{esc(group["title"])}</h2><dl class="glossary">{items}</dl></section>')
+    body = f"""
+<h1>名詞</h1>
+<p class="lede">週報和研究筆記裡會出現的專有名詞，每個用一句話說明。看不懂的字，先來這裡找。</p>
+{"".join(sections)}
+"""
+    return document("名詞", "黃金週報與研究筆記裡的專有名詞，每個用一句白話解釋。", 1, body)
+
+
+LOCKED_PAGES = [
+    ("research/locked/", "研究密碼頁", "以帳戶紀錄做的研究。"),
+    ("research/locked/overview/", "研究總覽完整版", "帳戶與部位、執行與主觀判斷兩類結論與證據。"),
+    ("channel/log/", "頻道工作紀錄", "頻道的製作紀錄。"),
+]
+
+
+def lab_page() -> str:
+    """/lab/: an index nobody is sent to (no navigation, no sitemap, noindex). It lists what
+    left the navigation on 2026-12-02 and every study that is not made for viewers."""
+    audience = audience_map()
+    summaries = study_summaries()
+    tools = [
+        ("overview/", "研究總覽", "所有研究的結論：規則、可靠參考、觀察中、研究方向、已否定，以及資料新鮮度。"),
+        *([("strategies/performance/", "策略績效", "策略回測績效與同期黃金比較。")] if has_performance() else []),
+        *([("xauusd/dashboard/", "黃金風險儀表板", "每日更新的黃金風險指標。")] if has_dashboard() else []),
+        *([("tools/github/", "GitHub 熱門專案月報", "每月整理的量化交易開源專案。")] if has_github_scan() else []),
+        ("research/backlog/", "待研究題目", "還沒回答的問題，以及目前已知的證據。"),
+        ("research/null-results/", "沒有效果的研究", "檢驗過、沒有找到效果的假設。"),
+    ]
+    tool_items = "".join(f'<li><a href="../{attr(href)}">{esc(label)}</a>　<span class="muted">{esc(note)}</span></li>'
+                         for href, label, note in tools)
+    locked_items = "".join(f'<li><a href="../{attr(href)}">🔒 {esc(label)}</a>　<span class="muted">{esc(note)}</span></li>'
+                           for href, label, note in LOCKED_PAGES)
+    weeks_full = "、".join(f'<a href="../research/locked/weekly/{attr(w)}/">{esc(w)}</a>' for w in sorted(weekly_weeks(), reverse=True))
+    locked_items += f'<li>🔒 週報完整版（含本週建議、平倉期限與策略段落）：{weeks_full}</li>'
+
+    def group(name: str) -> str:
+        return "".join(study_card(sid, summaries, "../research/") for sid in PUBLISHED_STUDIES
+                       if audience[sid].get("audience") == "lab" and audience[sid].get("group", "unclassified") == name)
+    n_strategy = sum(1 for a in audience.values() if a.get("audience") == "lab" and a.get("group") == "strategy")
+    n_other = sum(1 for a in audience.values() if a.get("audience") == "lab" and a.get("group", "unclassified") != "strategy")
+    body = f"""
+<h1>研究清單</h1>
+<p class="lede">策略研究、工具頁與密碼頁的入口。這一頁不在選單裡，也不給搜尋引擎收錄；給觀眾看的研究在
+<a href="../research/">研究筆記</a>。</p>
+<section class="block-section"><h2>工具與總覽</h2><ul class="lab-list">{tool_items}</ul></section>
+<section class="block-section"><h2>密碼頁</h2><ul class="lab-list">{locked_items}</ul></section>
+<section class="block-section"><h2>策略研究 <span class="muted">{n_strategy} 份</span></h2>
+<p class="muted">策略、帳戶風險與訊號的研究。</p><div class="study-list">{group("strategy")}</div></section>
+<section class="block-section"><h2>其他研究 <span class="muted">{n_other} 份</span></h2>
+<p class="muted">還沒決定要不要放進研究筆記的研究。</p><div class="study-list">{group("unclassified")}</div></section>
+"""
+    return document("研究清單", "策略研究與工具頁的入口。", 1, body, noindex=True)
 
 
 # ---------------------------------------------------------------------------
@@ -1844,16 +1844,24 @@ def study_page(study_id: str) -> str:
     study, results = load_study(study_id)
     blocks = "".join(render_block(b, study, results) for b in study["presentation"])
     question = study.get("question_zh") or study.get("question", "")
+    title = study_title(study, study_id)
+    viewer = audience_map().get(study_id, {}).get("audience") == "viewer"
+    original = (f'<p class="muted study-original" lang="en">{esc(study["title"])}</p>'
+                if study.get("title_zh") and study.get("title") else "")
+    back = ('<p class="more"><a href="../../">← 回研究筆記</a></p>' if viewer
+            else '<p class="more"><a href="../../../lab/">← 回研究清單</a></p>')
     body = f"""
 <article class="study-report">
 <p class="eyebrow">{esc(study_id)} · {esc(study.get("market", ""))} · {esc(study.get("created_on", ""))}</p>
-<h1>{esc(study.get("title", study_id))}</h1>
+<h1>{esc(title)}</h1>
+{original}
 <p class="lede research-question">{esc(question)}</p>
 {video_block("study", study_id)}
 {blocks}
+{back}
 </article>
 """
-    return document(study.get("title", study_id), question[:150], 3, body, wide=True)
+    return document(title, question[:150], 3, body, wide=True)
 
 
 # ---------------------------------------------------------------------------
@@ -2096,6 +2104,66 @@ tbody tr[hidden]{display:none;}
   .filter-bar input{margin-left:0;width:100%;}
   table{font-size:.82rem;}
 }
+
+/* Channel front (2026-12-02). Most viewers are past 55 and on a phone: large type, high
+   contrast, one column, no wide table on a landing page. */
+:root{--muted:#b3bccb;}
+html{font-size:17px;}
+.nav{gap:8px 20px;}
+.nav .brand{font-size:1.08rem;}
+.nav-links{font-size:1rem;gap:8px 20px;}
+.nav-links a{color:var(--text);padding:4px 0;}
+footer.shell{font-size:.9rem;}
+.hero h1{font-size:1.9rem;}
+.home-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:20px 0;}
+.home-card h2{border-top:none;margin:0 0 .6em;padding-top:0;font-size:1.25rem;}
+.home-card h2 .muted{font-size:.9rem;font-weight:400;}
+.home-plain{font-size:1.08rem;line-height:1.8;}
+.home-film-title{font-size:1.05rem;font-weight:600;margin:.6em 0 .2em;}
+.home-levels{list-style:none;padding:0;margin:.4em 0;}
+.home-levels li{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line);}
+.home-levels strong{font-size:1.1rem;font-variant-numeric:tabular-nums;}
+.big-link a{display:inline-block;font-size:1.08rem;font-weight:600;padding:8px 0;}
+.series-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
+.series-tile{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text);}
+.series-tile strong{font-size:1.15rem;}
+.series-tile span{color:var(--muted);font-size:.95rem;}
+.series-tile em{font-style:normal;color:var(--cyan);font-size:.9rem;}
+.series-weekly{border-left-color:var(--warn);} .series-event{border-left-color:var(--bad);}
+.series-research{border-left-color:var(--good);} .series-tx{border-left-color:#b48ead;}
+.series-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+.series-jump{display:inline-flex;gap:8px;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:8px 16px;color:var(--text);text-decoration:none;}
+.series-jump span{color:var(--muted);font-size:.85rem;}
+.yt-year{color:var(--muted);font-size:1rem;margin:1.2em 0 .6em;}
+.yt-no{margin-left:8px;padding:0 8px;border:1px solid var(--line2);border-radius:20px;font-size:.78rem;}
+.yt-date{font-size:.88rem;}
+.yt-card h3{font-size:1.02rem;}
+.week-list{list-style:none;padding:0;margin:0;}
+.week-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;}
+.week-item p{margin:.4em 0;line-height:1.75;}
+.week-title{font-size:1.1rem;font-weight:650;text-decoration:none;}
+.study-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;}
+.study-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0;overflow-wrap:anywhere;}
+.study-card h3{margin:0 0 .4em;font-size:1.05rem;line-height:1.5;}
+.study-card h3 a{color:var(--text);}
+.study-card p{margin:.4em 0;line-height:1.75;}
+.study-film{font-size:.92rem;}
+.study-meta{margin:.4em 0 0;}
+.study-original{margin-top:-.2em;font-size:.9rem;}
+.glossary{margin:0;}
+.glossary .term{padding:12px 0;border-bottom:1px solid var(--line);}
+.glossary dt{font-weight:650;font-size:1.05rem;}
+.glossary dd{margin:.3em 0 0;line-height:1.8;}
+.lab-list{padding-left:1.1em;} .lab-list li{margin:.5em 0;line-height:1.7;}
+.k-anchor{display:block;position:relative;top:-80px;}
+@media (max-width:700px){
+  html{font-size:18px;}
+  .nav{flex-direction:column;align-items:flex-start;}
+  .nav-links{gap:6px 18px;}
+  .hero h1{font-size:1.55rem;}
+  .study-list,.series-tiles{grid-template-columns:1fr;}
+  .lede{font-size:1rem;}
+}
 """
 
 # Sorting is progressive enhancement: the table is already in a sensible order server-side
@@ -2210,8 +2278,25 @@ def _claim_card(e: dict, o: dict, studies: dict, prefix: str) -> str:
     )
 
 
-def overview_page() -> str:
-    o = overview_data()
+def _locked_pointer(o: dict) -> str:
+    """Claims kept on the password page (decision 2026-12-01, question 6: the account and
+    execution classes). Their ids stay addressable here, so a link to /overview/#K-ACCT-001
+    lands on this note instead of nowhere."""
+    held = o.get("locked_entries") or []
+    if not held:
+        return ""
+    labels = "、".join(o["topics"].get(t, {}).get("label_zh", t) for t in sorted({e["topic"] for e in held},
+                                                                              key=lambda t: o["topics"].get(t, {}).get("order", 99)))
+    anchors = "".join(f'<span class="k-anchor" id="{attr(e["id"])}"></span>' for e in held)
+    url = (o.get("locked_page") or {}).get("overview_url", "research/locked/overview/")
+    return (f'<section class="k-section" id="kind-locked">{anchors}<h2>{esc(labels)}</h2>'
+            f'<p class="lede">這 {len(held)} 條結論用的是帳戶自己的交易紀錄，放在<a href="../{attr(url)}">密碼頁</a>。</p></section>')
+
+
+def overview_page(o: dict | None = None, locked: bool = False) -> str:
+    """/overview/ from the public overview.json, or -- with `locked` -- the complete overview
+    (every claim class) rendered from the private build for its password page."""
+    o = o or overview_data()
     prefix = "../"
     studies = {s["id"]: s for s in o["studies"]}
     kinds = _ordered(o["kinds"])
@@ -2262,6 +2347,7 @@ def overview_page() -> str:
   <input type="search" id="k-search" placeholder="搜尋結論…" aria-label="搜尋結論">
 </div>
 {"".join(sections)}
+{"" if locked else _locked_pointer(o)}
 <section class="k-section" id="freshness"><h2>資料新鮮度</h2>
 <p class="lede">每個資料來源最後更新到哪一天。超過門檻的列標紅：它卡住的研究或檢驗不會前進，直到資料更新。天數以你開啟頁面的這一刻計算。</p>
 {_freshness_table(o)}
@@ -2273,6 +2359,8 @@ def overview_page() -> str:
 <p class="empty-note">資料產生於 {esc(o["generated_at"][:16].replace("T", " "))}（台北時間）。</p>
 <script>{OVERVIEW_JS}</script>
 """
+    if locked:
+        return document("研究總覽完整版", "研究總覽（含帳戶與執行）", 1, body, wide=True, noindex=True, base="../../../overview/")
     return document("研究總覽", "What the research concluded, what became a rule, and how fresh the data is.", 1, body, wide=True)
 
 
@@ -2371,6 +2459,23 @@ OVERVIEW_JS = r"""
 """
 
 
+# Generated like every route but left out of routes(): not in the sitemap, not linked from the
+# navigation, noindex. site/check.py still checks their links and tables.
+UNLISTED_ROUTES = ["lab"]
+
+
+def locked_weekly_document(week: str) -> str:
+    """The full edition of one week, as plaintext for its password page
+    (research/locked/weekly/<week>/). trading-private scripts/research/publish_locked_site_pages.py
+    encrypts it; this site never writes that page itself."""
+    return video_at_bottom(weekly_report_page(week, full=True), video_block("week", week, "reading-rail"))
+
+
+def locked_overview_document(full_overview: dict) -> str:
+    """The complete overview, as plaintext for research/locked/overview/."""
+    return overview_page(full_overview, locked=True)
+
+
 def build_catalog() -> dict:
     return {
         "schema_version": 2,
@@ -2393,6 +2498,8 @@ def generated_pages() -> dict[str, str]:
         "index.html": home_page(),
         "xauusd/weekly/index.html": weekly_index_page(),
         "overview/index.html": overview_page(),
+        "glossary/index.html": glossary_page(),
+        "lab/index.html": lab_page(),
         "research/index.html": research_index_page(),
         "research/null-results/index.html": null_results_page(),
         "research/backlog/index.html": backlog_page(),

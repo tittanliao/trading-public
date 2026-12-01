@@ -1,0 +1,331 @@
+{
+ "note": "Who each published study is for, read by site/build.py. viewer: listed on /research/ and grouped by its channel series; lab: listed only on the unadvertised /lab/ index (group strategy = strategy, account and signal research; unclassified = neither, waiting for a decision). A study missing here is placed automatically: viewer when a public video in youtube/videos.json cites it (series from that video), otherwise lab. Seeded 2026-12-02 from the channel's video register, episode descriptions and topic list.",
+ "series": {
+  "weekly": "黃金週報",
+  "event": "黃金事件",
+  "research": "黃金研究",
+  "tx": "台股"
+ },
+ "studies": {
+  "RS-MULTI-20260901-001": {
+   "audience": "viewer",
+   "series": "research",
+   "why": "cited in the description of episode EP06"
+  },
+  "RS-MULTI-20261018-001": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-TX-20260728-001": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-TX-20260728-002": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-TX-20260815-001": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-TX-20261018-001": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-TX-20261018-002": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-TX-20261018-003": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-TX-20261018-004": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-TX-20261018-005": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-TX-20261105-001": {
+   "audience": "viewer",
+   "series": "tx",
+   "why": "public video TX01; unlisted video TX01"
+  },
+  "RS-TX-20261106-001": {
+   "audience": "viewer",
+   "series": "tx",
+   "why": "cited in the description of episode EP09"
+  },
+  "RS-TX-20261108-001": {
+   "audience": "viewer",
+   "series": "tx",
+   "why": "public video TX02"
+  },
+  "RS-TX-20261113-001": {
+   "audience": "viewer",
+   "series": "tx",
+   "why": "public video TX03"
+  },
+  "RS-TX-20261121-001": {
+   "audience": "viewer",
+   "series": "tx",
+   "why": "public video TX04"
+  },
+  "RS-TX-20261124-001": {
+   "audience": "viewer",
+   "series": "tx",
+   "why": "planned in the channel topic list"
+  },
+  "RS-TX-20261125-001": {
+   "audience": "viewer",
+   "series": "tx",
+   "why": "public video TX05"
+  },
+  "RS-XAUUSD-20260727-001": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260727-003": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260727-004": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260727-005": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260727-006": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260727-007": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260727-008": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260815-001": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260815-002": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260815-003": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260815-004": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260817-001": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260818-001": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260818-002": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260818-003": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260818-004": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-XAUUSD-20260818-005": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260819-001": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-XAUUSD-20260823-001": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-XAUUSD-20260823-002": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260824-001": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260824-002": {
+   "audience": "viewer",
+   "series": "research",
+   "why": "cited in the description of episode EP05"
+  },
+  "RS-XAUUSD-20260824-003": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-XAUUSD-20260824-004": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-XAUUSD-20260824-005": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-XAUUSD-20260824-006": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260825-001": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260827-001": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260831-001": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260831-002": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260831-003": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260831-004": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260831-005": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260901-001": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260901-002": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-XAUUSD-20260901-003": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-XAUUSD-20260901-004": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260901-005": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260901-006": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20260901-007": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-XAUUSD-20261009-001": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20261009-005": {
+   "audience": "viewer",
+   "series": "research",
+   "why": "cited in the description of episode EP05"
+  },
+  "RS-XAUUSD-20261014-001": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20261014-002": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20261019-001": {
+   "audience": "viewer",
+   "series": "research",
+   "why": "public video EP02; superseded video EP02; unlisted video EP02"
+  },
+  "RS-XAUUSD-20261020-001": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20261020-002": {
+   "audience": "lab",
+   "group": "unclassified"
+  },
+  "RS-XAUUSD-20261027-001": {
+   "audience": "viewer",
+   "series": "research",
+   "why": "public video EP03; superseded video EP03"
+  },
+  "RS-XAUUSD-20261027-002": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20261027-003": {
+   "audience": "viewer",
+   "series": "research",
+   "why": "private video EP04; private video EP04R; public video EP04; superseded video EP04; unlisted video EP04"
+  },
+  "RS-XAUUSD-20261028-001": {
+   "audience": "lab",
+   "group": "strategy"
+  },
+  "RS-XAUUSD-20261102-001": {
+   "audience": "viewer",
+   "series": "event",
+   "why": "private video SP01; public video SP01; scheduled video SP03; superseded video SP01"
+  },
+  "RS-XAUUSD-20261102-002": {
+   "audience": "viewer",
+   "series": "event",
+   "why": "private video SP02; public video SP02"
+  },
+  "RS-XAUUSD-20261103-001": {
+   "audience": "viewer",
+   "series": "event",
+   "why": "private video SP02; public video SP02; superseded video SP02"
+  },
+  "RS-XAUUSD-20261104-001": {
+   "audience": "viewer",
+   "series": "event",
+   "why": "cited in the description of episode SP04"
+  },
+  "RS-XAUUSD-20261104-002": {
+   "audience": "viewer",
+   "series": "event",
+   "why": "cited in the description of episode SP03"
+  },
+  "RS-XAUUSD-20261115-001": {
+   "audience": "viewer",
+   "series": "research",
+   "why": "private video EP06"
+  },
+  "RS-XAUUSD-20261116-001": {
+   "audience": "viewer",
+   "series": "research",
+   "why": "public video EP05"
+  }
+ }
+}

@@ -5,20 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="依照標準的 30 分鐘 fail-pattern 報告規範，目前正式運作的 S2-Hammer V3.2，在 fail-pattern、30 分鐘時段、BB／DXY／多時框脈絡幾個角度分別看起來是什麼樣子？">
 <meta name="google-site-verification" content="R0rIHVMBqObQBnuGRKDUHgtiQzJN85kWQ6PT1xoaDZo">
-<title>S2-Hammer V3.2 — fail-pattern report (30-minute contract) · Trading Research</title>
+<title>S2-Hammer V3.2——fail-pattern 報告（30 分鐘合約） · 半導體大叔的黃金筆記</title>
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../../favicon.svg">
 <link rel="stylesheet" href="../../../site/style.css">
 </head>
 <body>
 <header class="shell wide">
-<nav class="nav"><a class="brand" href="../../../index.html">Trading Research</a><div class="nav-links"><a href="../../../index.html">Home</a><a href="../../../xauusd/weekly/">Weekly</a><a href="../../../xauusd/dashboard/">Dashboard 儀表板</a><a href="../../../overview/">Overview 總覽</a><a href="../../../research/">Research</a><a href="../../../strategies/performance/">策略績效</a><a href="../../../tools/github/">GitHub 月報</a><a href="../../../youtube/">YouTube</a></div></nav>
+<nav class="nav"><a class="brand" href="../../../index.html">半導體大叔的黃金筆記</a><div class="nav-links"><a href="../../../index.html">首頁</a><a href="../../../xauusd/weekly/">黃金週報</a><a href="../../../youtube/">影片</a><a href="../../../research/">研究筆記</a><a href="../../../glossary/">名詞</a></div></nav>
 </header>
 <main class="shell wide">
 
 <article class="study-report">
 <p class="eyebrow">RS-XAUUSD-20260727-007 · XAUUSD · 2026-07-27</p>
-<h1>S2-Hammer V3.2 — fail-pattern report (30-minute contract)</h1>
+<h1>S2-Hammer V3.2——fail-pattern 報告（30 分鐘合約）</h1>
+<p class="muted study-original" lang="en">S2-Hammer V3.2 — fail-pattern report (30-minute contract)</p>
 <p class="lede research-question">依照標準的 30 分鐘 fail-pattern 報告規範，目前正式運作的 S2-Hammer V3.2，在 fail-pattern、30 分鐘時段、BB／DXY／多時框脈絡幾個角度分別看起來是什麼樣子？</p>
 
 <section class="block-section"><h2>Headline Metrics 關鍵數字</h2><div class="metrics-strip metrics-featured"><div class="metric"><div class="metric-value">157</div><div class="metric-label">trades</div></div><div class="metric"><div class="metric-value">47.13</div><div class="metric-label">win rate %</div></div><div class="metric"><div class="metric-value">2.047</div><div class="metric-label">profit factor</div></div><div class="metric"><div class="metric-value">43.4</div><div class="metric-label">time bleed %</div></div></div></section><section class="block-section"><h2>Key Findings 重點發現</h2><div class="findings-grid"><article class="finding-card"><h3>樣本較小，但勝率與獲利因子都比 V1.9 高</h3><p>勝率 47.13%（比 V1.9 高 6.06 個百分點），獲利因子 2.047（比 V1.9 高 0.512），樣本 157 筆，少於 V1.9 的 224 筆——訊號變少了，但每個訊號的品質變好了。</p></article><article class="finding-card"><h3>time_bleed 仍是最主要的虧損型態</h3><p>83 筆虧損裡有 36 筆（43.4%）屬於 time_bleed（V1.9 是 40.2%）；假突破 30 筆（36.1%）、立即虧損 9 筆（10.8%）、正常停損 8 筆（9.6%）。第 3 版修正：之前的版本一筆假突破都分不出來（工具讀到匯出檔負號的 MAE），曾寫成 57.8%。</p></article><article class="finding-card"><h3>逆勢進場反而較好，但筆數少</h3><p>改用已收盤 K 棒後：4 小時偏空逆勢的勝率 55.36%（56 筆，獲利因子 3.046），順勢 42.57%（101 筆，1.623）——逆勢高 12.8 個百分點。先前的 1.47 個百分點懲罰，讀到的是尚未收盤的 4H K 棒。56 筆撐不起一條規則；它與「逆勢接回」的進場設計一致，值得持續觀察。</p></article><article class="finding-card"><h3>樣本數是主要限制</h3><p>總共 157 筆交易，代表大部分子分組（失敗型態、BB 區間、DXY 分桶、多時框狀態）樣本數都很少；V3.2 的樣本外信心本來就有限。這裡的每一張脈絡表都應該當成描述性資訊，不能拿來訂新的硬性規則。</p></article></div></section><section class="evidence-unit">
@@ -52,10 +53,11 @@
 <figure class="chart-figure evidence-figure"><img src="charts/htf_4h_state.png" alt="Win Rate by 4H RSI State" loading="lazy">
 <figcaption>Win Rate by 4H RSI State <a class="chart-full" href="charts/htf_4h_state.png">開啟原圖 ↗</a></figcaption></figure>
 <section class="data-block"><h3>4H Trend State</h3><div class="table-wrap"><table data-sortable><thead><tr><th scope="col" data-type="text"><button type="button" class="sort-btn"><span class="sort-ind"></span></button></th><th scope="col" data-type="number"><button type="button" class="sort-btn">n<span class="sort-ind"></span></button></th><th scope="col" data-type="number"><button type="button" class="sort-btn">win rate %<span class="sort-ind"></span></button></th><th scope="col" data-type="number"><button type="button" class="sort-btn">profit factor<span class="sort-ind"></span></button></th></tr></thead><tbody><tr><th data-sort="bearish">bearish</th><td data-sort="56.0" class="num">56</td><td data-sort="55.36" class="num">55.36</td><td data-sort="3.046" class="num">3.046</td></tr><tr><th data-sort="bullish">bullish</th><td data-sort="51.0" class="num">51</td><td data-sort="41.18" class="num">41.18</td><td data-sort="1.514" class="num">1.514</td></tr><tr><th data-sort="neutral">neutral</th><td data-sort="36.0" class="num">36</td><td data-sort="41.67" class="num">41.67</td><td data-sort="1.656" class="num">1.656</td></tr></tbody></table></div></section></section><section class="block-section"><h2>詮釋與實務意義</h2><p class="prose">S2 V3.2 的訊號比 V1.9 少，但每筆訊號的品質較好：勝率與獲利因子都上升。不過，這不是把任一脈絡欄位變成新規則的理由。最大的虧損型態仍是 time_bleed，代表虧損通常是逐步磨損；而改用已收盤 K 棒後，4 小時逆勢進場的勝率反而比順勢高 12.8 個百分點（56 筆對 101 筆）。整體樣本只有 157 筆，所有細分結果都只能作為描述與後續監測，不足以支撐新的硬性篩選。</p></section><section class="block-section"><h2>限制與注意事項</h2><ul class="limitations-list"><li>總樣本只有 157 筆；失敗型態、布林區位、DXY 與多時間框的細分格子多為低樣本，不能用來新增硬性規則。</li><li>本研究比較的是既有匯出交易的描述性分組，沒有重新最佳化策略或檢驗新的進場條件。</li><li>V3.2 的樣本外信心仍有限；這些結果不改變正式策略、即時風險或下單流程。</li><li>本版起（2026-10-09）脈絡表一律以「已收盤的 K 棒」對齊。先前版本以 K 棒開盤時間對齊，每筆進場讀到的是尚未收盤的 K 棒；受影響的只有布林區位、DXY 與多時間框表格，其餘數字不變。</li></ul></section><section class="block-section"><h2>Evidence 原始證據</h2><ul class="evidence-links"><li><a href="analysis.py">analysis.py — Method</a></li><li><a href="results.json">results.json — Results</a></li><li><a href="study.json">study.json — Study manifest</a></li><li><a href="reproduction_inputs.json">reproduction_inputs.json — Reproduction inputs</a></li></ul><p class="muted">reproduction_inputs.json 列出重跑 analysis.py 所需的輸入檔，含檔名、大小與雜湊；原始資料不公開。</p></section>
+<p class="more"><a href="../../../lab/">← 回研究清單</a></p>
 </article>
 
 </main>
-<footer class="shell wide"><p>研究證據，不是交易建議；執行前必須以即時 TradingView 確認。Research evidence, not trading advice.</p></footer>
+<footer class="shell wide"><p>半導體大叔的黃金筆記　研究分享，不是投資建議。</p></footer>
 <script src="../../../site/table.js" defer></script>
 </body>
 </html>

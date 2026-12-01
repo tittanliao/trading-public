@@ -5,20 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="前一根、前兩根已經完全收完的 XAUUSD 日線是漲還是跌，會不會影響現在這筆 S1 V3.9 或 S2 V3.2 的結果？單獨看有沒有差別，跟前一篇的 30 分鐘進場確認合起來看又如何？">
 <meta name="google-site-verification" content="R0rIHVMBqObQBnuGRKDUHgtiQzJN85kWQ6PT1xoaDZo">
-<title>S1 V3.9 / S2 V3.2 — prior one/two completed daily bars · Trading Research</title>
+<title>S1 V3.9 / S2 V3.2 — prior one/two completed daily bars · 半導體大叔的黃金筆記</title>
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../../favicon.svg">
 <link rel="stylesheet" href="../../../site/style.css">
 </head>
 <body>
 <header class="shell wide">
-<nav class="nav"><a class="brand" href="../../../index.html">Trading Research</a><div class="nav-links"><a href="../../../index.html">Home</a><a href="../../../xauusd/weekly/">Weekly</a><a href="../../../xauusd/dashboard/">Dashboard 儀表板</a><a href="../../../overview/">Overview 總覽</a><a href="../../../research/">Research</a><a href="../../../strategies/performance/">策略績效</a><a href="../../../tools/github/">GitHub 月報</a><a href="../../../youtube/">YouTube</a></div></nav>
+<nav class="nav"><a class="brand" href="../../../index.html">半導體大叔的黃金筆記</a><div class="nav-links"><a href="../../../index.html">首頁</a><a href="../../../xauusd/weekly/">黃金週報</a><a href="../../../youtube/">影片</a><a href="../../../research/">研究筆記</a><a href="../../../glossary/">名詞</a></div></nav>
 </header>
 <main class="shell wide">
 
 <article class="study-report">
 <p class="eyebrow">RS-XAUUSD-20260815-002 · XAUUSD · 2026-08-15</p>
 <h1>S1 V3.9 / S2 V3.2 — prior one/two completed daily bars</h1>
+
 <p class="lede research-question">前一根、前兩根已經完全收完的 XAUUSD 日線是漲還是跌，會不會影響現在這筆 S1 V3.9 或 S2 V3.2 的結果？單獨看有沒有差別，跟前一篇的 30 分鐘進場確認合起來看又如何？</p>
 
 <section class="block-section"><h2>Headline Metrics 關鍵數字</h2><div class="metrics-strip metrics-featured"><div class="metric"><div class="metric-value">59.52</div><div class="metric-label">s1 d1 down win rate %</div></div><div class="metric"><div class="metric-value">53.33</div><div class="metric-label">s1 d1 up win rate %</div></div><div class="metric"><div class="metric-value">6.19</div><div class="metric-label">s1 d1 down minus up pp</div></div><div class="metric"><div class="metric-value">7.71</div><div class="metric-label">s2 d1 down minus up pp</div></div></div></section><section class="block-section"><h2>Key Findings 重點發現</h2><div class="findings-grid"><article class="finding-card"><h3>前一天收黑，之後的做多結果比較好</h3><p>S1 在 D-1 收黑後勝率 59.52%（n=210），收紅後 53.33%（n=240）；S2 分別是 50.57%（n=87）與 42.86%（n=70）。兩個策略同向，但這比較像是「回檔後進場」的機會結構，而不是趨勢延續的因果關係。</p></article><article class="finding-card"><h3>這個方向性在最新 30% 的資料上仍然成立</h3><p>驗證區 S1 收黑後 60.87%、收紅後 46.97%（69 筆對 66 筆）；S2 是 41.67% 對 25.0%（各 24 筆）。方向一致地重複出現了。但要注意 S2 驗證區整體只有 33.33%，日線脈絡並沒有把這個策略救回來。</p></article><article class="finding-card"><h3>S1 的「紅→黑」兩日序列是最穩定的一組</h3><p>S1 UP→DOWN 全樣本 132 筆勝率 63.64%，而且前段 70%（63.83%）與最新 30%（63.16%）幾乎一模一樣。S2 沒有出現同樣穩定的兩日排序——它的 UP→DOWN 全樣本 47.83%、前段 58.62%、驗證區卻只剩 29.41%。</p></article><article class="finding-card"><h3>日線 × 盤中的交叉格子太小，不能當成硬性規則</h3><p>S2 的交叉格子中有 10 格（共 12 格）樣本數低於 20。日線方向應該當成之後重跑回測時的脈絡條件，不要和 30 分鐘的百分比相乘，也不要當成二元開關。</p></article></div></section><section class="evidence-unit">
@@ -31,10 +32,11 @@
 第二件必須講清楚的是統計強度。這裡每一組對比的 95% 信賴區間都是重疊的——S1 收黑 [52.77, 65.93] 對收紅 [47.02, 59.54]，驗證區的 [49.07, 71.52] 對 [35.43, 58.84] 也一樣。任何單一比較都無法宣稱達到統計顯著。這份研究的價值不在單次差距的大小，而在於方向在獨立的時序驗證區重複出現、而且兩個策略同向；這是值得繼續追蹤的訊號，還不是可以下注的結論。
 
 第三，把這篇和前一篇的 30 分鐘確認擺在一起看，會發現盤中確認做的工比日線脈絡多。在 S1 的交叉表裡，T+1 守住訊號低點與跌破之間的差距是 24.88 個百分點（收黑組）與 15.95 個百分點（收紅組）；而同樣在守住組內，日線收黑對收紅的差距只有 14.29 個百分點，跌破組內更只有 5.36 個百分點。兩者方向一致但強度不同，所以日線方向適合當排序或加減碼的脈絡，不適合當進場的開關。</p></section><section class="block-section"><h2>限制與注意事項</h2><ul class="limitations-list"><li>日線脈絡是關聯性觀察，不是因果關係。</li><li>D-1／D-2 序列與盤中交叉會產生小樣本格子，S2 V3.2 尤其嚴重——12 個交叉格子中有 10 格低於 n=20。</li><li>「日線收盤時間 +24 小時」的可用性規則是刻意保守的設定，目的是絕不使用尚未收完的日線。</li><li>本研究每一組對比的 95% 信賴區間都與其對照組重疊，方向一致但單一比較未達統計顯著。</li><li>交叉分析僅涵蓋能對應到 30 分鐘資料的交易（S1 165 筆、S2 65 筆），與日線分析的全樣本範圍不同。</li><li>任何日線脈絡結果都不會在沒有另外的採用決策之下改變即時訊號或正式策略規則。</li></ul></section><section class="block-section"><h2>Evidence 原始證據</h2><ul class="evidence-links"><li><a href="analysis.py">analysis.py — Method</a></li><li><a href="results.json">results.json — Results</a></li><li><a href="study.json">study.json — Study manifest</a></li><li><a href="reproduction_inputs.json">reproduction_inputs.json — Reproduction inputs</a></li></ul><p class="muted">reproduction_inputs.json 列出重跑 analysis.py 所需的輸入檔，含檔名、大小與雜湊；原始資料不公開。</p></section>
+<p class="more"><a href="../../../lab/">← 回研究清單</a></p>
 </article>
 
 </main>
-<footer class="shell wide"><p>研究證據，不是交易建議；執行前必須以即時 TradingView 確認。Research evidence, not trading advice.</p></footer>
+<footer class="shell wide"><p>半導體大叔的黃金筆記　研究分享，不是投資建議。</p></footer>
 <script src="../../../site/table.js" defer></script>
 </body>
 </html>

@@ -5,20 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="依 30 分鐘粒度的標準失敗型態規範，S1 AweWithBB V3.9 的 450 筆交易在失敗型態、進場時槽、布林區位、DXY 狀態與多時間框對齊上，各自呈現什麼樣的分布？">
 <meta name="google-site-verification" content="R0rIHVMBqObQBnuGRKDUHgtiQzJN85kWQ6PT1xoaDZo">
-<title>S1 AweWithBB V3.9 — fail-pattern report (30-minute contract) · Trading Research</title>
+<title>S1 AweWithBB V3.9 — fail-pattern report (30-minute contract) · 半導體大叔的黃金筆記</title>
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../../favicon.svg">
 <link rel="stylesheet" href="../../../site/style.css">
 </head>
 <body>
 <header class="shell wide">
-<nav class="nav"><a class="brand" href="../../../index.html">Trading Research</a><div class="nav-links"><a href="../../../index.html">Home</a><a href="../../../xauusd/weekly/">Weekly</a><a href="../../../xauusd/dashboard/">Dashboard 儀表板</a><a href="../../../overview/">Overview 總覽</a><a href="../../../research/">Research</a><a href="../../../strategies/performance/">策略績效</a><a href="../../../tools/github/">GitHub 月報</a><a href="../../../youtube/">YouTube</a></div></nav>
+<nav class="nav"><a class="brand" href="../../../index.html">半導體大叔的黃金筆記</a><div class="nav-links"><a href="../../../index.html">首頁</a><a href="../../../xauusd/weekly/">黃金週報</a><a href="../../../youtube/">影片</a><a href="../../../research/">研究筆記</a><a href="../../../glossary/">名詞</a></div></nav>
 </header>
 <main class="shell wide">
 
 <article class="study-report">
 <p class="eyebrow">RS-XAUUSD-20260727-004 · XAUUSD · 2026-07-27</p>
 <h1>S1 AweWithBB V3.9 — fail-pattern report (30-minute contract)</h1>
+
 <p class="lede research-question">依 30 分鐘粒度的標準失敗型態規範，S1 AweWithBB V3.9 的 450 筆交易在失敗型態、進場時槽、布林區位、DXY 狀態與多時間框對齊上，各自呈現什麼樣的分布？</p>
 
 <section class="block-section"><h2>Headline Metrics 關鍵數字</h2><div class="metrics-strip metrics-featured"><div class="metric"><div class="metric-value">450</div><div class="metric-label">trades</div></div><div class="metric"><div class="metric-value">56.22</div><div class="metric-label">win rate %</div></div><div class="metric"><div class="metric-value">1.869</div><div class="metric-label">profit factor</div></div><div class="metric"><div class="metric-value">25.9</div><div class="metric-label">immediate loss %</div></div></div></section><section class="block-section"><h2>Key Findings 重點發現</h2><div class="findings-grid"><article class="finding-card"><h3>最大的失敗型態是假突破；立即虧損比 V3.4 少</h3><p>197 筆虧損：假突破 33.0%（65 筆）、立即虧損 25.9%（51）、正常停損 23.4%（46）、時間耗損 17.8%（35）。立即虧損從 V3.4 的 30.9% 降到 25.9%。第 3 版修正：之前的版本一筆假突破都分不出來（工具讀到匯出檔負號的 MAE），把它們算成了正常停損與時間耗損。</p></article><article class="finding-card"><h3>V3.9 的逆勢（4H 空頭）差距很小——比 V3.4 小</h3><p>改用已收盤 K 棒後：4H RSI 空頭狀態下 184 筆，勝率 54.89%，順勢對齊 266 筆為 57.14%（差距 2.25 個百分點；V3.4 為 6.2）；獲利因子 1.845 對 1.887。先前報告的 12.25 個百分點、比 V3.4 更寬，來自讀到包含進場時點、尚未收盤的 4H K 棒。</p></article><article class="finding-card"><h3>K 棒覆蓋率有改善，但仍然只是部分樣本</h3><p>51 筆立即虧損中有 19 筆（37.3%）具備重疊的 30 分鐘 OHLCV 與 RSI 價格歷史，高於 V3.4 的 23.3%，但仍未達全樣本。</p></article><article class="finding-card"><h3>與已採用的 RS-XAUUSD-20260727-001 基準一致</h3><p>本報告的整體 n／勝率／獲利因子（450／56.22%／1.869）與 RS-XAUUSD-20260727-001 完全相同，確認這份更深入的報告並未改動已經被採用的 S1 建議分數證據。</p></article></div></section><section class="evidence-unit">
@@ -55,10 +56,11 @@
 關於整體數字的一致性：450 筆／56.22%／1.869 與已採用的 RS-XAUUSD-20260727-001 完全相同。這份更深入的報告**沒有改動**已經被採用的 S1 建議分數證據，兩者是同一批交易的不同切面，不是互相競爭的結果。
 
 最後一個必須連帶讀的限制：立即虧損那一組只有 **19/51（37.3%）** 有可對照的 30 分鐘K 棒資料。雖然比 V3.4 的 23.3% 好，但仍然是部分樣本——任何關於「立即虧損當下發生了什麼」的推論都只建立在三分之一多一點的案例上。</p></section><section class="block-section"><h2>限制與注意事項</h2><ul class="limitations-list"><li>立即虧損的 K 棒覆蓋率只有 37.3%（51 筆中有 19 筆具備重疊的 30 分鐘 OHLCV 與 RSI 歷史）。關於立即虧損成因的任何觀察都只建立在這個子集上，不是全樣本。</li><li>本報告是描述性診斷，不是策略改進提案。時槽差異等觀察都沒有配上可解析下限或置換檢定，因此不足以直接轉成新的進場規則。</li><li>各 30 分鐘時槽的樣本量差異很大，多數格子只有個位數到十幾筆交易。逐格比較要連同 n 一起看。</li><li>資料來自 TradingView 策略測試匯出檔，是單一固定版本的回測結果；本報告沒有重新最佳化或重跑策略邏輯。</li><li>整體數字與 RS-XAUUSD-20260727-001 相同，兩份報告不是互相獨立的證據，而是同一批交易的不同切面。</li><li>本版起（2026-10-09）脈絡表一律以「已收盤的 K 棒」對齊。先前版本以 K 棒開盤時間對齊，每筆進場讀到的是尚未收盤的 K 棒；受影響的只有布林區位、DXY 與多時間框表格，其餘數字不變。</li></ul></section><section class="block-section"><h2>Evidence 原始證據</h2><ul class="evidence-links"><li><a href="analysis.py">analysis.py — Method</a></li><li><a href="results.json">results.json — Results</a></li><li><a href="study.json">study.json — Study manifest</a></li><li><a href="reproduction_inputs.json">reproduction_inputs.json — Reproduction inputs</a></li></ul><p class="muted">reproduction_inputs.json 列出重跑 analysis.py 所需的輸入檔，含檔名、大小與雜湊；原始資料不公開。</p></section>
+<p class="more"><a href="../../../lab/">← 回研究清單</a></p>
 </article>
 
 </main>
-<footer class="shell wide"><p>研究證據，不是交易建議；執行前必須以即時 TradingView 確認。Research evidence, not trading advice.</p></footer>
+<footer class="shell wide"><p>半導體大叔的黃金筆記　研究分享，不是投資建議。</p></footer>
 <script src="../../../site/table.js" defer></script>
 </body>
 </html>

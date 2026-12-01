@@ -24,11 +24,12 @@ from urllib.parse import unquote, urlsplit
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build import PUBLISHED_STUDIES, QUEUED_STUDIES, SUPERSEDED_STUDIES, routes, weekly_weeks, weekly_perspectives  # noqa: E402
+from build import (PUBLISHED_STUDIES, QUEUED_STUDIES, SUPERSEDED_STUDIES, UNLISTED_ROUTES, routes,  # noqa: E402
+                   weekly_weeks, weekly_perspectives)
 
 ROOT = Path(__file__).resolve().parents[1]
 
-GENERATED_PAGES = [ROOT / (r + "/index.html" if r else "index.html") for r in routes()]
+GENERATED_PAGES = [ROOT / (r + "/index.html" if r else "index.html") for r in routes() + UNLISTED_ROUTES]
 
 # Routes this rebuild retires. Presence after cutover is a failure.
 RETIRED_PAGES = [
@@ -211,8 +212,26 @@ def check_charts(errors: list[str]) -> None:
             shown.append(name)
 
 
-READER_HEADINGS = ["關鍵價位", "劇本", "本週看什麼", "S1／S2", "事件", "上週回顧"]
+READER_HEADINGS = ["關鍵價位", "劇本", "本週看什麼", "事件", "上週回顧"]
+# Decision 2026-12-01, question 6: the strategy section, the week's recommendation and the
+# close-out deadlines are in the full edition on the password page only.
+PLAN_HEADING = "S1／S2"
 READER_BODY_LIMIT = 3000
+# Words of the trading plan that must not appear on a public weekly page (visible text).
+PUBLIC_WEEKLY_FORBIDDEN = ("S1", "S2", "本週建議", "POLICY", "規則 4", "規則4", "密碼頁", "全平", "平倉期限",
+                           "帳戶擁有者", "空手時段")
+
+
+def visible_text(text: str) -> str:
+    text = re.sub(r"<script.*?</script>|<style.*?</style>|<head>.*?</head>", "", text, flags=re.S)
+    return html.unescape(re.sub(r"<[^>]+>", " ", text))
+
+
+def check_public_weekly_words(where: str, text: str, errors: list[str]) -> None:
+    shown = visible_text(text)
+    for word in PUBLIC_WEEKLY_FORBIDDEN:
+        if word in shown:
+            errors.append(f"{where}: public weekly page shows {word!r} (belongs in the full edition on the password page)")
 
 
 def check_reader_edition(week: str, page: Path, text: str, summary: dict, errors: list[str]) -> None:
@@ -222,6 +241,8 @@ def check_reader_edition(week: str, page: Path, text: str, summary: dict, errors
     for heading in headings:
         if f"<h2>{heading}</h2>" not in text:
             errors.append(f"{week} reader edition is missing section: {heading}")
+    if f"<h2>{PLAN_HEADING}</h2>" in text:
+        errors.append(f"{week} public reader edition shows the {PLAN_HEADING} section")
     chart = page.parent / summary.get("levels_chart", {}).get("file", "levels.png")
     if not chart.is_file():
         errors.append(f"{week} reader edition has no key-level chart ({chart.name})")
@@ -246,9 +267,12 @@ def check_weekly_sections(errors: list[str]) -> None:
             continue
         text = page.read_text(encoding="utf-8")
         summary = json.loads((page.parent / "summary.json").read_text(encoding="utf-8"))
+        check_public_weekly_words(f"xauusd/weekly/{week}", text, errors)
         if summary.get("reader"):
             check_reader_edition(week, page, text, summary, errors)
             continue
+        if "S1／S2 計畫" in text:
+            errors.append(f"{week} public edition shows the S1／S2 計畫 section")
         mode_heading = "共識" if summary.get("publication_mode") == "multi_source" else "可驗證事項"
         for section in required:
             if section not in text:
@@ -270,6 +294,96 @@ def check_weekly_sections(errors: list[str]) -> None:
                 errors.append(f"{week}/{producer} perspective has no independence disclosure")
             if not path.is_file():
                 errors.append(f"{week}/{producer} perspective has no source JSON")
+            view_page = ROOT / "xauusd/weekly" / week / "perspectives" / producer / "index.html"
+            if view_page.is_file():
+                check_public_weekly_words(f"{week}/perspectives/{producer}", view_page.read_text(encoding="utf-8"), errors)
+
+
+# Password pages. They are encrypted in trading-private (scripts/research/publish_locked_page.py
+# and publish_locked_site_pages.py) and never generated here; this site only requires that each
+# one exists, is the encrypted shell, and stays out of search engines and the sitemap.
+LOCKED_DIRS = ("research/locked/", "channel/log/")
+LOCKED_PAYLOAD = re.compile(r'<script id="payload" type="application/json">(.*?)</script>', re.S)
+
+
+def locked_pages() -> list[str]:
+    return ["research/locked/overview/index.html"] + [f"research/locked/weekly/{w}/index.html" for w in weekly_weeks()]
+
+
+def placeholder_locked_pages() -> list[str]:
+    """Password pages sealed with a throwaway key by publish_locked_site_pages.py --placeholder:
+    the right shape, but nobody can open them until they are sealed again with the real key."""
+    found = []
+    for rel in locked_pages():
+        path = ROOT / rel
+        hit = LOCKED_PAYLOAD.search(path.read_text(encoding="utf-8")) if path.is_file() else None
+        if hit and json.loads(hit.group(1)).get("placeholder"):
+            found.append(rel)
+    return found
+
+
+def check_locked_pages(errors: list[str]) -> None:
+    import build as gen
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    for rel in locked_pages():
+        path = ROOT / rel
+        if not path.is_file():
+            errors.append(f"password page missing: {rel} (trading-private scripts/research/publish_locked_site_pages.py)")
+            continue
+        text = path.read_text(encoding="utf-8")
+        hit = LOCKED_PAYLOAD.search(text)
+        if not hit or '<meta name="robots" content="noindex, nofollow">' not in text:
+            errors.append(f"{rel} is not an encrypted, noindex password page")
+            continue
+        payload = json.loads(hit.group(1))
+        if not {"v", "iter", "salt", "iv", "data"} <= set(payload):
+            errors.append(f"{rel}: payload lacks the cipher fields")
+    for rel in LOCKED_DIRS:
+        if f"/{rel}" in sitemap:
+            errors.append(f"sitemap lists a password page: {rel}")
+    # What each full edition must carry, checked on the plaintext before it is sealed.
+    for week in weekly_weeks():
+        summary = json.loads((ROOT / "xauusd/weekly" / week / "summary.json").read_text(encoding="utf-8"))
+        full = gen.locked_weekly_document(week)
+        needed = f"<h2>{PLAN_HEADING}</h2>" if summary.get("reader") else "S1／S2 計畫"
+        if needed not in full:
+            errors.append(f"{week} full edition (password page) is missing its {PLAN_HEADING} section")
+        if '<meta name="robots" content="noindex, nofollow">' not in full:
+            errors.append(f"{week} full edition is not marked noindex")
+
+
+def check_new_pages(errors: list[str]) -> None:
+    """The channel front (2026-12-02): every public video is on /youtube/, the glossary keeps
+    its terms grounded in the pages and stays free of strategy codes, /lab/ stays unlisted."""
+    import build as gen
+    youtube = (ROOT / "youtube/index.html").read_text(encoding="utf-8") if (ROOT / "youtube/index.html").is_file() else ""
+    for video in gen.public_videos():
+        if video["id"] not in youtube:
+            errors.append(f"/youtube/ does not list public video {video['id']}")
+    glossary = (ROOT / "glossary/index.html").read_text(encoding="utf-8")
+    if re.search(r"S1|S2", visible_text(glossary)):
+        errors.append("glossary/ mentions a strategy code")
+    audience = gen.audience_map()
+    pages = [(ROOT / "xauusd/weekly" / w / "index.html") for w in weekly_weeks()]
+    pages += [ROOT / "research/studies" / sid / "index.html" for sid, a in audience.items() if a.get("audience") == "viewer"]
+    corpus = " ".join(visible_text(p.read_text(encoding="utf-8")) for p in pages if p.is_file())
+    for group in json.loads((ROOT / "site/glossary.json").read_text(encoding="utf-8"))["groups"]:
+        for term in group["terms"]:
+            if not any(m in corpus for m in term["match"]):
+                errors.append(f"glossary term {term['term']!r} appears on no weekly or viewer study page")
+    lab = (ROOT / "lab/index.html").read_text(encoding="utf-8")
+    if '<meta name="robots" content="noindex, nofollow">' not in lab:
+        errors.append("lab/ must be noindex")
+    if "/lab/" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"):
+        errors.append("lab/ must not be in the sitemap")
+    for page in GENERATED_PAGES:
+        if 'href="lab/"' in page.read_text(encoding="utf-8").split("</nav>")[0]:
+            errors.append(f"{page.relative_to(ROOT)}: lab/ is in the navigation")
+    for sid in PUBLISHED_STUDIES:
+        if audience[sid].get("audience") not in {"viewer", "lab"}:
+            errors.append(f"{sid}: audience must be viewer or lab")
+        if audience[sid].get("audience") == "viewer" and audience[sid].get("series") not in gen.SERIES_LABEL:
+            errors.append(f"{sid}: a viewer study needs a series")
 
 
 RELEASE_TIMES = json.loads((Path(__file__).resolve().parent / "us_release_times.json").read_text(encoding="utf-8"))
@@ -360,6 +474,45 @@ def check_account_figures(errors: list[str]) -> None:
                         f"private figure #{number} of the private list present in {path.relative_to(ROOT)}; "
                         f"published research must state capital per unit, not the real account"
                     )
+
+
+# Decision 2026-12-01, question 6: the account's trade counts and R results are shown only on
+# password pages. Two checks: the shapes below (no figures, so they can live in this public
+# repository), and the figures themselves from the private list (`account_trade_figures`),
+# which runs where the private repository is beside this one.
+ACCOUNT_TEXT_PATTERNS = (
+    ("account trade count", re.compile(r"(?:帳戶|實盤|實際進場|有做的|live account|account's own)[^。<>\n\"]{0,30}?\d+\s*(?:筆|trades)")),
+    ("account R result", re.compile(r"(?:帳戶|實盤|大倉|小倉|有做的|live account|account)[^。<>\n\"]{0,60}?[+−-]\d+(?:\.\d+)?\s?R(?![A-Za-z])")),
+)
+# Published study packages are immutable bytes (site/address_contract.json); these two mention
+# a handful of live trades in passing. Listed for the channel to decide (2026-12-02 delivery).
+ACCOUNT_TEXT_ALLOWED = ("research/studies/RS-XAUUSD-20261020-001/", "research/studies/RS-XAUUSD-20261020-002/")
+
+
+def private_trade_figures() -> tuple[str, ...]:
+    try:
+        return tuple(json.loads(PRIVATE_FIGURES_FILE.read_text(encoding="utf-8")).get("account_trade_figures", []))
+    except FileNotFoundError:
+        return ()
+
+
+def check_account_trade_text(errors: list[str]) -> None:
+    figures = private_trade_figures()
+    for path in repository_files():
+        name = str(path.relative_to(ROOT))
+        if name.startswith(LOCKED_DIRS) or name.startswith(("site/check.py",)) or path.suffix.lower() in BINARY_SUFFIXES:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        if not name.startswith(ACCOUNT_TEXT_ALLOWED):
+            for label, pattern in ACCOUNT_TEXT_PATTERNS:
+                for match in pattern.finditer(text):
+                    errors.append(f"{label} outside the password pages in {name}: {match.group(0)[:50]!r}")
+        for number, token in enumerate(figures, 1):
+            if token in text:
+                errors.append(f"account figure #{number} of the private list present in {name}")
 
 
 def repository_files() -> list[Path]:
@@ -693,7 +846,7 @@ def main() -> int:
     for fn in (check_routes, check_retired, check_links_and_images, check_weekly_sections, check_release_times,
                check_backlog, check_charts, check_privacy, check_account_figures, check_null_results, check_tables, check_presentation_blocks,
                check_table_columns, check_analysis_reproducibility, check_results_fingerprints, check_study_order,
-               check_overview, check_address_contract):
+               check_overview, check_address_contract, check_locked_pages, check_new_pages, check_account_trade_text):
         fn(errors)
     print(json.dumps({
         "routes checked": len(GENERATED_PAGES),
@@ -709,6 +862,7 @@ def main() -> int:
         ),
         "queued studies": len(QUEUED_STUDIES),
         "superseded studies": len(SUPERSEDED_STUDIES),
+        "password pages still sealed with a placeholder key": placeholder_locked_pages(),
         "failures": len(errors),
         "errors": errors,
     }, ensure_ascii=False, indent=2))
