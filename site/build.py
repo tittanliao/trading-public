@@ -221,14 +221,16 @@ def has_performance() -> bool:
 def _perf_chart(strategies: list[dict]) -> str:
     """Cumulative return (% of starting capital, fixed size) of each strategy and gold, weekly, with drawdown."""
     w, h, pad, dd_h = 900, 300, 44, 90
-    series = [(x["name"], [p["equity_pct"] for p in x["weekly"]], c)
+    # Strategies start in different weeks, so every point is placed by its date, not its array index.
+    axis = sorted({p["date"] for x in strategies for p in x["weekly"]})
+    slot = {d: i for i, d in enumerate(axis)}
+    series = [(x["name"], [(slot[p["date"]], p["equity_pct"]) for p in x["weekly"]], c)
               for x, c in zip(strategies, ("var(--cyan)", "var(--warn)"))]
-    gold = [p["gold_pct"] for p in strategies[0]["weekly"]]
-    series.append(("黃金（買進持有）", gold, "var(--muted)"))
-    dates = [p["date"] for p in strategies[0]["weekly"]]
-    values = [v for _, vs, _ in series for v in vs if v is not None]
+    series.append(("黃金（買進持有）", [(slot[p["date"]], p["gold_pct"]) for p in strategies[0]["weekly"]], "var(--muted)"))
+    dates = axis
+    values = [v for _, vs, _ in series for _, v in vs if v is not None]
     lo, hi = min(0.0, min(values)), max(values)
-    n = max(len(vs) for _, vs, _ in series)
+    n = len(axis)
 
     def xy(i: int, v: float, top: float, height: float, a: float, b: float) -> str:
         x = pad + (w - 2 * pad) * i / max(n - 1, 1)
@@ -236,14 +238,14 @@ def _perf_chart(strategies: list[dict]) -> str:
         return f"{x:.1f},{y:.1f}"
     lines = "".join(
         f'<polyline fill="none" stroke="{c}" stroke-width="2" points="'
-        + " ".join(xy(i, v, 10, h - 20, lo, hi) for i, v in enumerate(vs) if v is not None) + '"/>'
+        + " ".join(xy(i, v, 10, h - 20, lo, hi) for i, v in vs if v is not None) + '"/>'
         for _, vs, c in series)
     zero = xy(0, 0, 10, h - 20, lo, hi).split(",")[1]
-    dd = [min(p["drawdown_pct"] for p in [x["weekly"][i] for x in strategies if i < len(x["weekly"])]) for i in range(n)]
+    dd = [p["drawdown_pct"] for x in strategies for p in x["weekly"]]
     dd_lo = min(dd) or -1
     dd_paths = "".join(
         f'<polyline fill="none" stroke="{c}" stroke-width="1.5" points="'
-        + " ".join(xy(i, p["drawdown_pct"], h + 20, dd_h, dd_lo, 0) for i, p in enumerate(x["weekly"])) + '"/>'
+        + " ".join(xy(slot[p["date"]], p["drawdown_pct"], h + 20, dd_h, dd_lo, 0) for p in x["weekly"]) + '"/>'
         for x, c in zip(strategies, ("var(--cyan)", "var(--warn)")))
     legend = "　".join(f'<span style="color:{c}">━ {esc(name)}</span>' for name, _, c in series)
     return (f'<figure class="perf-chart"><svg viewBox="0 0 {w} {h + dd_h + 40}" role="img" aria-label="累計報酬與回撤">'
