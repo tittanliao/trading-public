@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-25T18:06:59+08:00",
+  "generated_at": "2026-12-01T18:41:41+08:00",
   "purpose": "A machine-readable map of what has been ruled out and how tightly, so a session can ask what is already closed before spending effort reopening it.",
   "how_to_read": {
     "verdicts": {
@@ -2201,7 +2201,7 @@
       "kind": "study",
       "family": "none — gold around FOMC statements and press conferences",
       "origin": "programme",
-      "claim": "Gold around FOMC rate decisions (FX_IDC 30m, existing data 2024-2026): first 30m and 1h range multiple vs the same ET bars on nearby ordinary weekdays, 1h direction, and press-conference bar vs statement bar (pre-registered, amended twice before any result)",
+      "claim": "Gold around FOMC rate decisions (FX_IDC 30m, 22 meetings 2024-2026): first 30m and 1h range multiple vs the same ET bars on nearby ordinary weekdays, 1h direction, and press-conference bar vs statement bar (pre-registered, amended twice before any result; 30m prices extended once after)",
       "null_tested_against": null,
       "verdict": "study_level",
       "reason": null,

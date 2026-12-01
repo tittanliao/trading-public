@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T13:49:41+08:00",
+  "generated_at": "2026-12-01T18:43:23+08:00",
   "kinds": {
     "rule": {
       "label_zh": "已成規則",
@@ -2266,20 +2266,20 @@
       "topic": "market",
       "kind": "reference",
       "strength": "moderate",
-      "statement_zh": "FOMC 公布後 30 分鐘與 1 小時，黃金波動約是平常日同一時段的 3.4 與 4.1 倍；1 小時方向分不出偏向",
-      "detail_zh": "2024–2026 年 21 次 FOMC（排程會議 23 次，2 次因對照日不足排除）：第一根 30 分鐘高低差是前後兩週平常日同一時段的 3.36 倍（界線 2.33–4.86），1 小時 4.07 倍（3.02–5.47），兩者都過 Holm 校正，逐次拿掉任何一次都不改變判定。1 小時方向：平均與平常日差 -0.10 個百分點（界線 ±0.43），21 次中 9 次收漲（95% 區間約 24–63%，事後補算），分不出偏向。這些倍數的分母是下午兩點的平常日，和 CPI 研究（早上八點半的平常日）不同，不能直接比大小；FOMC 公布那根實際幅度中位數 0.63%、CPI 0.77%，分不出誰大（未校正）。只有 21 次、2024 年以後。",
-      "how_to_use_zh": "FOMC 公布後第一個小時預期波動放大；不要押方向；不要說 FOMC 比 CPI 更猛。這是 21 次的平均，不是對下一次的預測。",
+      "statement_zh": "FOMC 公布後 30 分鐘與 1 小時，黃金波動約是平常日同一時段的 3.3 與 4.0 倍；1 小時方向分不出偏向",
+      "detail_zh": "2024–2026 年 22 次 FOMC（排程會議 23 次，1 次因對照日不足排除）：第一根 30 分鐘高低差是前後兩週平常日同一時段的 3.33 倍（界線 2.35–4.72），1 小時 4.04 倍（3.05–5.36），兩者都過 Holm 校正，逐次拿掉任何一次都不改變判定。1 小時方向：平均與平常日差 -0.10 個百分點（界線 ±0.41），22 次中 9 次收漲（95% 區間約 23–61%，事後補算），分不出偏向。這些倍數的分母是下午兩點的平常日，和 CPI 研究（早上八點半的平常日）不同，不能直接比大小；FOMC 公布那根實際幅度中位數 0.58%、CPI 0.77%，分不出誰大（未校正）。只有 22 次、2024 年以後。",
+      "how_to_use_zh": "FOMC 公布後第一個小時預期波動放大；不要押方向；不要說 FOMC 比 CPI 更猛。這是 22 次的平均，不是對下一次的預測。",
       "policy_ref": null,
       "prereg_ref": null,
       "backlog_ref": null,
       "supersedes": null,
       "since": "2026-11-04",
-      "reviewed_on": "2026-11-04",
+      "reviewed_on": "2026-12-01",
       "preliminary": true,
       "evidence": [
         {
           "study_id": "RS-XAUUSD-20261104-002",
-          "says_zh": "P1 30 分鐘 3.36 倍（2.33–4.86）、1 小時 4.07 倍（3.02–5.47）；1 小時方向 -0.10 個百分點（±0.43）分不出，9/21 收漲"
+          "says_zh": "P1 30 分鐘 3.33 倍（2.35–4.72）、1 小時 4.04 倍（3.05–5.36）；1 小時方向 -0.10 個百分點（±0.41）分不出，9/22 收漲"
         }
       ]
     },
@@ -2288,20 +2288,20 @@
       "topic": "market",
       "kind": "reference",
       "strength": "weak",
-      "statement_zh": "FOMC 當天「記者會那半小時 ÷ 公布那半小時」的比值，比平常日高約 1.35 倍；但 21 次中有 12 次的記者會開始時間是推定的",
-      "detail_zh": "檢定的是 X = R ÷ C = 1.35（界線 1.09–1.66，過 Holm）：FOMC 當天這個比值 R = 1.19，平常日 C = 0.88；R 只是描述，沒有單獨檢定。21 次中 12 次的記者會 14:30 開始是依慣例推定（聯準會頁面沒有寫開始時間：0 次確認、0 次矛盾）；有官方行事曆標示開始時間的 9 次，X = 1.15（0.80–1.66，分不出），推定的 12 次 X = 1.52（1.16–2.00），兩組彼此分不出差別（p = 0.12，事後補算）。",
-      "how_to_use_zh": "只當背景：記者會那半小時通常比公布那半小時大一些，但有標示開始時間的 9 次分不出；不要把記者會 14:30 開始當成已確認的事實。",
+      "statement_zh": "FOMC 當天「記者會那半小時 ÷ 公布那半小時」的比值，比平常日高約 1.37 倍；但 22 次中有 12 次的記者會開始時間是推定的",
+      "detail_zh": "檢定的是 X = R ÷ C = 1.37（界線 1.12–1.68，過 Holm）：FOMC 當天這個比值 R = 1.22，平常日 C = 0.89；R 只是描述，沒有單獨檢定。22 次中 12 次的記者會 14:30 開始是依慣例推定（聯準會頁面沒有寫開始時間：0 次確認、0 次矛盾）；有官方行事曆標示開始時間的 10 次，X = 1.21（0.86–1.70，分不出），推定的 12 次 X = 1.52（1.16–2.00），兩組彼此分不出差別（p = 0.18，事後補算）。",
+      "how_to_use_zh": "只當背景：記者會那半小時通常比公布那半小時大一些，但有標示開始時間的 10 次分不出；不要把記者會 14:30 開始當成已確認的事實。",
       "policy_ref": null,
       "prereg_ref": null,
       "backlog_ref": null,
       "supersedes": null,
       "since": "2026-11-04",
-      "reviewed_on": "2026-11-04",
+      "reviewed_on": "2026-12-01",
       "preliminary": true,
       "evidence": [
         {
           "study_id": "RS-XAUUSD-20261104-002",
-          "says_zh": "X 1.35（1.09–1.66），R 1.19、C 0.88；標示開始時間的 9 次 X 1.15（分不出），推定的 12 次 X 1.52"
+          "says_zh": "X 1.37（1.12–1.68），R 1.22、C 0.89；標示開始時間的 10 次 X 1.21（分不出），推定的 12 次 X 1.52"
         }
       ]
     },
@@ -2550,7 +2550,7 @@
         "反向單前瞻檢驗（PREREG-20261117-002）",
         "請分析的部位狀態"
       ],
-      "last_date": "2026-11-27"
+      "last_date": "2026-12-01"
     },
     {
       "id": "xau_30m_long",
@@ -4067,11 +4067,11 @@
       "id": "RS-XAUUSD-20261104-002",
       "market": "XAUUSD",
       "status": "confirmed",
-      "revision": 5,
+      "revision": 6,
       "theme": "event",
-      "title": "Gold around FOMC rate decisions (FX_IDC 30m, existing data 2024-2026): first 30m and 1h range multiple vs the same ET bars on nearby ordinary weekdays, 1h direction, and press-conference bar vs statement bar (pre-registered, amended twice before any result)",
-      "title_zh": "黃金在 FOMC 利率決議前後的波動與方向（2024–2026 年 21 次，FX_IDC 30 分鐘）：公布後 30 分鐘與 1 小時的高低差是附近平常日的數倍，1 小時方向分不出偏向",
-      "summary_zh": "2024–2026 年 21 次 FOMC：公布後 30 分鐘黃金高低差是附近平常日同一時段的 3.36 倍（界線 2.33–4.86），1 小時 4.07 倍（3.02–5.47）。1 小時方向分不出偏向（21 次中 9 次收漲）。記者會那半小時相對公布那半小時的比值，FOMC 當天比平常日高 1.35 倍。樣本只有 21 次，其中 12 次的記者會開始時間是推定。",
+      "title": "Gold around FOMC rate decisions (FX_IDC 30m, 22 meetings 2024-2026): first 30m and 1h range multiple vs the same ET bars on nearby ordinary weekdays, 1h direction, and press-conference bar vs statement bar (pre-registered, amended twice before any result; 30m prices extended once after)",
+      "title_zh": "黃金在 FOMC 利率決議前後的波動與方向（2024–2026 年 22 次，FX_IDC 30 分鐘）：公布後 30 分鐘與 1 小時的高低差是附近平常日的數倍，1 小時方向分不出偏向",
+      "summary_zh": "2024–2026 年 22 次 FOMC：公布後 30 分鐘黃金高低差是附近平常日同一時段的 3.33 倍（界線 2.35–4.72），1 小時 4.04 倍（3.05–5.36）。1 小時方向分不出偏向（22 次中 9 次收漲）。記者會那半小時相對公布那半小時的比值，FOMC 當天比平常日高 1.37 倍。樣本只有 22 次，其中 12 次的記者會開始時間是推定。",
       "superseded_by": null,
       "visibility": "public",
       "url": "research/studies/RS-XAUUSD-20261104-002/",

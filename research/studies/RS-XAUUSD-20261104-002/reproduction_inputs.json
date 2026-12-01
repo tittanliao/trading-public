@@ -2,6 +2,12 @@
   "study_id": "RS-XAUUSD-20261104-002",
   "note": "Where each input this script reads comes from. Stage a file with the matching sha256 at the given path before running analysis.py.",
   "inputs": {
+    "local-inputs/extension/FX_IDC_XAUUSD, 30.csv": {
+      "original_filename": "FX_IDC_XAUUSD, 30.csv",
+      "sha256": "2951e2c0af38ad3c5f6549666ff18274e95fc62c105111fce3b5e0a4202368cf",
+      "size_bytes": 460707,
+      "role": "price_30m_extension"
+    },
     "local-inputs/FX_IDC_XAUUSD, 30.csv": {
       "original_filename": "FX_IDC_XAUUSD, 30.csv",
       "sha256": "85136e93b4e2c6eb02f26b474225cfb22e57e708eec6e17ff449f8fc6bd7b687",
