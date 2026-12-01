@@ -38,7 +38,7 @@ STUDY_CONFIG = {
     "RS-XAUUSD-20260727-001": {
         "version": "V3.9",
         "strategy_id": "S1-AweWithBB",
-        "trade_csv": "xauusd/XAUUSD-Long-S1-AweWithBB/S1-Awe-V3.9_FX_IDC_XAUUSD_2026-07-11.csv",
+        "trade_csv": "local-inputs/S1-Awe-V3.9_FX_IDC_XAUUSD_2026-07-11.csv",
         "with_macro": True,
         "policy_impact": True,
         "with_temporal_stability": True,
@@ -46,28 +46,28 @@ STUDY_CONFIG = {
     "RS-XAUUSD-20260727-003": {
         "version": "V3.4",
         "strategy_id": "S1-AweWithBB",
-        "trade_csv": "xauusd/XAUUSD-Long-S1-AweWithBB/S1-Awe-V3.4_FX_IDC_XAUUSD_2026-04-26.csv",
+        "trade_csv": "local-inputs/S1-Awe-V3.4_FX_IDC_XAUUSD_2026-04-26.csv",
         "with_macro": False,
         "policy_impact": False,
     },
     "RS-XAUUSD-20260727-004": {
         "version": "V3.9",
         "strategy_id": "S1-AweWithBB",
-        "trade_csv": "xauusd/XAUUSD-Long-S1-AweWithBB/S1-Awe-V3.9_FX_IDC_XAUUSD_2026-07-11.csv",
+        "trade_csv": "local-inputs/S1-Awe-V3.9_FX_IDC_XAUUSD_2026-07-11.csv",
         "with_macro": False,
         "policy_impact": False,
     },
     "RS-XAUUSD-20260727-006": {
         "version": "V1.9",
         "strategy_id": "S2-Hammer",
-        "trade_csv": "xauusd/XAUUSD-Long-S2-Hammer/S2-Pullback-V1.9_FX_IDC_XAUUSD_2026-07-11.csv",
+        "trade_csv": "local-inputs/S2-Pullback-V1.9_FX_IDC_XAUUSD_2026-07-11.csv",
         "with_macro": False,
         "policy_impact": False,
     },
     "RS-XAUUSD-20260727-007": {
         "version": "V3.2",
         "strategy_id": "S2-Hammer",
-        "trade_csv": "xauusd/XAUUSD-Long-S2-Hammer/S2-Hammer-V3.2_FX_IDC_XAUUSD_2026-07-11.csv",
+        "trade_csv": "local-inputs/S2-Hammer-V3.2_FX_IDC_XAUUSD_2026-07-11.csv",
         "with_macro": False,
         "policy_impact": False,
     },
@@ -138,20 +138,18 @@ def build(study_id: str, legacy_root: Path, output_dir: Path) -> dict:
     market = study_id.split("-")[1]
     with_macro = cfg["with_macro"]
     legacy = legacy_root.resolve()
-    trade_path = legacy / cfg["trade_csv"]
-    csv_dir = legacy / "xauusd/csv/20260711"
-    csv_root = legacy / "xauusd/csv"
+    trade_path = Path(cfg["trade_csv"])
     price_paths = {
-        "price_30m": csv_dir / "FX_IDC_XAUUSD, 30.csv",
-        "price_60m": csv_dir / "FX_IDC_XAUUSD, 60.csv",
-        "price_4h": csv_dir / "FX_IDC_XAUUSD, 240.csv",
-        "price_1d": csv_dir / "FX_IDC_XAUUSD, 1D.csv",
-        "dxy_1d": csv_dir / "TVC_DXY, 1D.csv",
+        "price_30m": Path("local-inputs/FX_IDC_XAUUSD, 30.csv"),
+        "price_60m": Path("local-inputs/FX_IDC_XAUUSD, 60.csv"),
+        "price_4h": Path("local-inputs/FX_IDC_XAUUSD, 240.csv"),
+        "price_1d": Path("local-inputs/FX_IDC_XAUUSD, 1D.csv"),
+        "dxy_1d": Path("local-inputs/TVC_DXY, 1D.csv"),
     }
     macro_only_paths = {
-        "macro_us10y": csv_root / "TVC_US10Y, 1D.csv",
-        "macro_t10yie": csv_root / "FRED_T10YIE, 1D.csv",
-        "macro_vix": csv_root / "TVC_VIX, 1D.csv",
+        "macro_us10y": Path("local-inputs/TVC_US10Y, 1D.csv"),
+        "macro_t10yie": Path("local-inputs/FRED_T10YIE, 1D.csv"),
+        "macro_vix": Path("local-inputs/TVC_VIX, 1D.csv"),
     }
     source_paths = {"trades": trade_path, **price_paths}
     if with_macro:
