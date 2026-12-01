@@ -257,7 +257,10 @@ def main() -> None:
     (OUT / "results.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2, default=str) + "\n")
 
     def loc(p: Path) -> str:
-        return str(p.relative_to(ROOT))
+        try:
+            return str(p.relative_to(ROOT))
+        except ValueError:  # a relative local-inputs/ path in a clean copy
+            return p.name
     inputs = [{"role": f"price_30m_{k}", "source_system": "TradingView FX_IDC:XAUUSD chart export",
                "locator": loc(base.EXPORTS / n), **base.sha(base.EXPORTS / n), "immutable": True, "privacy": "private_raw_source"}
               for k, n in enumerate(base.M30_FILES, 1)]

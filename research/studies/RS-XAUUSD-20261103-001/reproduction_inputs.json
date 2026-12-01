@@ -1,0 +1,30 @@
+{
+  "study_id": "RS-XAUUSD-20261103-001",
+  "note": "Where each input this script reads comes from. Stage a file with the matching sha256 at the given path before running analysis.py.",
+  "inputs": {
+    "local-inputs/cpi_surprise_2024_2026.csv": {
+      "original_filename": "cpi_surprise_2024_2026.csv",
+      "sha256": "aa4424f0c5da908e04595814b1b72bf685c4ccd96c19df352f0a11ff979f75fc",
+      "size_bytes": 11565,
+      "role": "cpi_surprise"
+    },
+    "local-inputs/FX_IDC_XAUUSD, 30.csv": {
+      "original_filename": "FX_IDC_XAUUSD, 30.csv",
+      "sha256": "85136e93b4e2c6eb02f26b474225cfb22e57e708eec6e17ff449f8fc6bd7b687",
+      "size_bytes": 4433593,
+      "role": "price_30m_1"
+    },
+    "local-inputs/FX_IDC_XAUUSD, 30_to_2026-10-03.csv": {
+      "original_filename": "FX_IDC_XAUUSD, 30_to_2026-10-03.csv",
+      "sha256": "f602bcd1a95a30feb15688821e01f1d487e2ff1246217bb1ac9bef0d53897d72",
+      "size_bytes": 203094,
+      "role": "price_30m_2"
+    },
+    "local-inputs/FX_IDC_XAUUSD, 15_to_2026-10-31.csv": {
+      "original_filename": "FX_IDC_XAUUSD, 15_to_2026-10-31.csv",
+      "sha256": "b072bff335de8383a2da4daf6fc7cd1ce577d22c354d165b00a58f071ee355e9",
+      "size_bytes": 1183180,
+      "role": "price_15m"
+    }
+  }
+}
