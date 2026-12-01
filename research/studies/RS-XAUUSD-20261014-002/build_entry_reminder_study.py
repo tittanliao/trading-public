@@ -45,6 +45,9 @@ STRATEGIES = {
 
 HALF = pd.Timestamp("2025-07-01")
 
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
 def _read_export(path: Path) -> pd.DataFrame:
     raw = pd.read_csv(path, encoding="utf-8-sig")
     raw = raw[raw["Date and time"] != "Open"]
