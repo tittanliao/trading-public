@@ -1,0 +1,30 @@
+{
+  "study_id": "RS-XAUUSD-20260815-002",
+  "note": "Where each input this script reads comes from. Stage a file with the matching sha256 at the given path before running analysis.py.",
+  "inputs": {
+    "local-inputs/FX_IDC_XAUUSD, 1D.csv": {
+      "original_filename": "FX_IDC_XAUUSD, 1D.csv",
+      "sha256": "a36cd71bb41ffa6c3105cd89a7ac6e4e558b31eca96818a1a4cd62cda1aee4f2",
+      "size_bytes": 146598,
+      "role": "price_1d"
+    },
+    "local-inputs/FX_IDC_XAUUSD, 30.csv": {
+      "original_filename": "FX_IDC_XAUUSD, 30.csv",
+      "sha256": "91c3908af218f47af518c55c6abf0412d32b09a6bbc94a32723411963f646532",
+      "size_bytes": 564502,
+      "role": "price_30m"
+    },
+    "local-inputs/S1-Awe-V3.9_FX_IDC_XAUUSD_2026-07-11.csv": {
+      "original_filename": "S1-Awe-V3.9_FX_IDC_XAUUSD_2026-07-11.csv",
+      "sha256": "bb4325b2e4e5247851c68dc7c00200dc9ce6af5efbd576e83dfcd454d3a65db5",
+      "size_bytes": 102943,
+      "role": "s1_v3.9_trades"
+    },
+    "local-inputs/S2-Hammer-V3.2_FX_IDC_XAUUSD_2026-07-11.csv": {
+      "original_filename": "S2-Hammer-V3.2_FX_IDC_XAUUSD_2026-07-11.csv",
+      "sha256": "f3cf7595e74a44e925cc685c356eeb2ceecc2a5c0ce3af8330f3a975a916ae55",
+      "size_bytes": 36171,
+      "role": "s2_v3.2_trades"
+    }
+  }
+}
