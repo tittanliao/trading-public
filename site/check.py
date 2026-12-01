@@ -566,13 +566,34 @@ def repository_files() -> list[Path]:
     return [ROOT / name for name in sorted(names) if (ROOT / name).is_file()]
 
 
+def without_ciphertext(text: str, name: str) -> str:
+    """A password page's text with its ciphertext cut out, for the word list only. The ciphertext is random
+    base64: over the 19 password pages (about 1.2 million characters) one reseal spells a short plain-letter
+    word of the list by chance about once in 25 runs (2026-12-02: eight random characters held the list's
+    five-letter word in mixed case and stopped a push that leaked nothing). Only the payload's `data` value goes, only in a page under
+    LOCKED_DIRS, and only when it is at least 1,000 characters of pure base64, which cannot hold readable
+    text; the shell around it is scanned as before, and the patterns still read the whole file."""
+    if not name.startswith(LOCKED_DIRS):
+        return text
+    hit = LOCKED_PAYLOAD.search(text)
+    if not hit:
+        return text
+    try:
+        data = json.loads(hit.group(1)).get("data")
+    except (json.JSONDecodeError, AttributeError):
+        return text
+    if not isinstance(data, str) or len(data) < 1000 or not re.fullmatch(r"[A-Za-z0-9+/]+={0,2}", data):
+        return text
+    return text.replace(data, "", 1)
+
+
 def prohibited_in(text: str, name: str) -> list[str]:
     """Hits of the shared list in one file's text; `name` is the path used by `allow`."""
     allowed = {rule for entry in PROHIBITED["allow"] if fnmatch.fnmatch(name, entry["path"])
                for rule in entry["rules"]}
     if "*" in allowed:
         return []
-    lowered = text.lower()
+    lowered = without_ciphertext(text, name).lower()
     found = [f"prohibited token '{token}' in {name}" for token in PROHIBITED["tokens"]
              if token in lowered and token not in allowed]
     for rule, label, pattern, show_match in PROHIBITED_PATTERNS:
