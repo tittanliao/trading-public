@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "id": "RS-XAUUSD-20261101-004",
+  "revision": 1,
+  "title": "XAUUSD intraday rules by regime: 16 left/right-side rules x 8 pre-registered regime states on 15m",
+  "market": "XAUUSD",
+  "strategy": "none — a search for new short-timeframe patterns, not a tuning of an existing strategy",
+  "status": "confirmed",
+  "created_on": "2026-11-01",
+  "question": "Does any of the 16 textbook left/right-side intraday rules beat same-regime random entries on 15m XAUUSD bars when traded only in one pre-registered regime state (volatility tercile, daily trend, share of the day's range already spent)?",
+  "hypothesis": "At least one rule x regime-state cell beats its same-regime, same-hour random baseline on 15m training data after Holm correction over 128 cells, stays positive in the holdout and keeps its sign on 5m and 30m.",
+  "headline": {
+    "hypotheses": 128,
+    "survivors": 0,
+    "verdicts": {
+      "no_evidence": 76,
+      "underpowered": 52
+    },
+    "best_powered_train_edge_15m": {
+      "id": "L1_prior_day_sweep_short__trend_up",
+      "edge_r": 0.49,
+      "holdout_r": -0.025
+    }
+  },
+  "card_metrics": [
+    "hypotheses",
+    "survivors",
+    "verdicts",
+    "best_powered_train_edge_15m"
+  ],
+  "findings": [
+    {
+      "tone": "info",
+      "title": "0 of 128 rule x regime cells survive the screens",
+      "detail": "Conditioning the 16 textbook rules on volatility, daily trend or range spent did not produce a cell that beats same-regime random entries after Holm correction and holds in the holdout and on 5m / 30m.",
+      "title_zh": "128 格「規則 × 盤勢」通過篩選 0 格",
+      "detail_zh": "76 格沒有證據、52 格樣本不足（15 分訓練期不到 30 筆）。128 格裡原始 p 最小是 0.0105（前日高點刺破收回做空 × 日線趨勢向上），Holm 校正後全部是 1.00。"
+    },
+    {
+      "tone": "warn",
+      "title": "Training-period winners did not carry over reliably (post hoc)",
+      "detail": "Post hoc, not pre-registered, not used in the verdict: of the 33 powered cells that beat same-regime random entries in training, 17 were still profitable in the holdout; the holdout has no random baseline and the cells share trades, so these are not 33 independent tests.",
+      "title_zh": "訓練期的好看沒有穩定延續（事後整理）",
+      "detail_zh": "（事後整理，不在事前登記，不影響判定）訓練期贏過同盤勢隨機、樣本夠的 33 格，到保留期仍賺錢的有 17 格；但保留期沒有和隨機比，而且這些格子共用同一批交易，不能當成 33 次獨立的考試，只能說訓練期的好看沒有穩定延續。"
+    },
+    {
+      "tone": "warn",
+      "title": "What this sample can and cannot resolve",
+      "detail": "Among the 76 cells with at least 30 training trades, the smallest resolvable effect runs from ±0.20R to ±0.63R (median ±0.34R); smaller regime effects are not visible in this data.",
+      "title_zh": "這份資料分得出多大的差別",
+      "detail_zh": "樣本夠（訓練期至少 30 筆）的 76 格，能分辨的最小差距介於 ±0.20R 到 ±0.63R、中位數 ±0.34R：大部分盤勢格子要差到約 0.3R 以上（範圍 0.2～0.6R）才分得出，比這小的效果這份資料看不出來。"
+    }
+  ],
+  "policy_impacts": [],
+  "theme": "methodology",
+  "card_summary": "16 intraday rules x 8 regime states on 15m gold bars: 0 of 128 cells beat same-regime random entries after cost and correction.",
+  "title_zh": "同樣 16 條短線規則，只在特定盤勢裡做就有用嗎？",
+  "question_zh": "把同一份研究的 16 條日內短線規則，按事先定好的 8 種盤勢（波動高中低、日線趨勢上下、當天區間已走多少）分開，只在某一種盤勢裡做，能不能贏過同盤勢、同時段的隨機進場？",
+  "hypothesis_zh": "128 格（16 條 × 8 種盤勢）裡至少有一格，在 15 分訓練期經 128 格的 Holm 校正後贏過同盤勢隨機進場，到保留期仍為正，而且 5 分和 30 分同號。",
+  "card_summary_zh": "16 條短線規則再分 8 種盤勢，128 格沒有一格和同盤勢隨機進場分得出差別；大部分格子要差到約 0.3R 以上才分得出，比這小的盤勢效果這份資料看不出來。",
+  "limitations_zh": [
+    "128 格一起做 Holm 校正，標準很嚴：只有 4000 次隨機抽樣全部輸給規則的格子才可能通過，真實但溫和的盤勢效果仍不會過關。",
+    "按盤勢切開後，每格只剩規則交易的三分之一到一半，很多格不到 30 筆；同一條規則的各格共用交易，幾格同時為正不是獨立證據。",
+    "出場只測一種、事先固定：停損 1 倍 ATR、停利 1.5 倍 ATR、4 小時時間出場；某些盤勢可能需要不同出場，本研究沒測。",
+    "成本每筆來回 0.35 點是假設的點差，實際點差與滑價沒有量測。",
+    "15 分 K 只有 2025-12-24～2026-10-31（訓練到 2026-07-31）；5 分 K 只有 2026-05-04～10-31，訓練期約 3.5 個月。",
+    "保留期、5 分、30 分只看正負號，沒有各自的隨機對照。"
+  ],
+  "interpretation_zh": "前一份研究發現 16 條常見的日內短線規則，不分盤勢時都和隨機進場分不出差別。常見的反駁是：「規則要看盤勢用，在對的盤勢才有效。」這份研究就照這句話做：事先定好 8 種盤勢（波動高、中、低；日線趨勢上、下；當天區間還沒走、走一半、走完），每條規則只在一種盤勢裡做，而且和同一種盤勢裡、同時段的隨機進場比，避免把盤勢本身的漲跌算成規則的功勞。\n\n結果 128 格沒有一格分得出差別。實務上的意思：看到「這個型態在某種盤勢特別準」的說法，先問有沒有和同盤勢的隨機進場比過，以及切完盤勢以後還剩幾筆。這不是證明盤勢沒有影響：這份資料大部分格子要差到約 0.3R 以上才分得出，比這小的效果看不出來。",
+  "presentation": [
+    {
+      "type": "metrics",
+      "source": "headline",
+      "keys": [
+        "hypotheses",
+        "survivors"
+      ]
+    },
+    {
+      "type": "findings",
+      "source": "findings"
+    },
+    {
+      "type": "metric_table",
+      "title": "Verdicts 判定",
+      "source": "headline.verdicts",
+      "keys": [
+        "no_evidence",
+        "underpowered"
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Top 10 Powered Cells by Training Edge 訓練期優勢最大的 10 格",
+      "takeaway_zh": "只列 15 分訓練期至少 30 筆的格子。優勢都小於可分辨範圍，Holm 校正後全部 1.00；保留期沒有隨機對照，5 分、30 分只看正負號。這 10 格不是候選規則。",
+      "source": "summary.top_powered_cells_by_edge",
+      "columns": [
+        "id",
+        "n",
+        "mean_r",
+        "random_r",
+        "edge_r",
+        "bound_r",
+        "p_raw",
+        "p_holm",
+        "holdout_r",
+        "holdout_n",
+        "r_5m",
+        "r_30m",
+        "verdict"
+      ]
+    },
+    {
+      "type": "interpretation",
+      "source": "interpretation_zh"
+    },
+    {
+      "type": "limitations",
+      "source": "limitations_zh"
+    },
+    {
+      "type": "evidence_links"
+    }
+  ],
+  "public_release": {
+    "status": "reviewed",
+    "raw_csv_included": false,
+    "private_conversation_included": false,
+    "aggregate_results_included": true,
+    "method_included": true,
+    "charts_included": false
+  }
+}

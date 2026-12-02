@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "RS-XAUUSD-20261101-001",
+  "revision": 1,
+  "title": "XAUUSD intraday pattern sweep: 8 left/right-side patterns x long/short on 15m, 5m, 30m",
+  "market": "XAUUSD",
+  "strategy": "none — a search for new short-timeframe patterns, not a tuning of an existing strategy",
+  "status": "confirmed",
+  "created_on": "2026-11-01",
+  "question": "Do standard left-side (fade) or right-side (breakout/trend) intraday patterns on 15m / 5m / 30m XAUUSD bars beat random entries with the same timing and exits, after cost?",
+  "hypothesis": "At least one of 16 pattern-direction rules beats its random-entry baseline on 15m training data after Holm correction, stays positive in the holdout and keeps its sign on 5m and 30m.",
+  "headline": {
+    "hypotheses": 16,
+    "survivors": 0,
+    "verdicts": {
+      "no_evidence": 14,
+      "underpowered": 2
+    },
+    "best_train_edge_15m": {
+      "id": "L1_prior_day_sweep_short",
+      "edge_r": 0.14936157224712365,
+      "holdout_r": 0.13600512851202645
+    }
+  },
+  "card_metrics": [
+    "hypotheses",
+    "survivors",
+    "verdicts",
+    "best_train_edge_15m"
+  ],
+  "findings": [
+    {
+      "tone": "info",
+      "title": "0 of 16 rules survive the screens",
+      "detail": "No pattern beat random entries with the same hour mix and exits after Holm correction; near-misses on training data did not hold in the holdout or on the other timeframes.",
+      "title_zh": "16 條規則通過篩選 0 條",
+      "detail_zh": "8 種型態 × 做多／做空共 16 條，在 15 分 K 訓練期（2025-12-24～2026-07-31）和同方向、同台北時段分佈、同出場的隨機進場比，扣每筆來回 0.35 點成本後：14 條沒有證據、2 條樣本不足（訓練期不到 30 筆）。Holm 校正後最小的 p 是 0.955（唐奇安突破做多），沒有一條接近 0.05。"
+    },
+    {
+      "tone": "warn",
+      "title": "The best-looking rule is inside its own noise band",
+      "detail": "The largest training edge on 15m (prior-day high sweep, short) is +0.149R against random, below the ±0.31R this sample can resolve; its holdout is +0.136R (n=78) but its 30m training mean is −0.150R.",
+      "title_zh": "看起來最好的一條，還在樣本能分辨的範圍內",
+      "detail_zh": "15 分訓練期優勢最大的是「前日高點刺破收回做空」：比隨機多 +0.149R，小於這份樣本能分辨的 ±0.31R；保留期 +0.136R（n=78），但換到 30 分 K 訓練期是 −0.150R。分不出它和運氣的差別。"
+    },
+    {
+      "tone": "info",
+      "title": "Why the comparison is random entries, not zero",
+      "detail": "Gold rose about 24% to the 2026-01-29 high and then fell about 31% to 2026-10-31 inside the 15m sample; scoring against zero would credit that drift to a rule.",
+      "title_zh": "為什麼是和隨機進場比，不是和 0 比",
+      "detail_zh": "15 分 K 樣本期間黃金先漲約 24%（到 2026-01-29 高點）再跌約 31%（到 2026-10-31）。直接看賺不賺，會把這段漲跌算成規則的功勞；所以每條規則都和同方向、同時段、同出場的隨機進場比。"
+    }
+  ],
+  "policy_impacts": [],
+  "theme": "methodology",
+  "card_summary": "16 textbook intraday rules on 15m / 5m / 30m gold bars: none beat random entries after cost.",
+  "title_zh": "16 條教科書式日內短線規則，扣成本後贏得過隨機進場嗎？",
+  "question_zh": "在黃金 15 分 K（5 分、30 分對照）上，8 種常見的左側（逆勢摸頭底）與右側（順勢追突破）型態、做多做空共 16 條規則，扣掉成本後，能不能贏過同方向、同時段、同出場的隨機進場？",
+  "hypothesis_zh": "16 條規則裡至少有一條，在 15 分訓練期經 Holm 校正後贏過隨機進場，到保留期仍為正，而且 5 分和 30 分同號。",
+  "card_summary_zh": "黃金 16 條常見的日內短線規則，扣成本後沒有一條和同時段隨機進場分得出差別；這是「沒有證據支持」，不是證明沒用。",
+  "limitations_zh": [
+    "出場只測一種、事先固定：停損 1 倍 ATR、停利 1.5 倍 ATR、4 小時時間出場；換別的出場方式，結果可能不同。",
+    "成本每筆來回 0.35 點是假設的點差，實際點差與滑價沒有量測。",
+    "15 分 K 只有 2025-12-24～2026-10-31 約 10 個月（一段大漲加一段大跌），5 分 K 只有 2026-05-04～10-31 約 6 個月。",
+    "隨機對照先抽 200 次，原始 p ≤ 0.05 的規則續抽到 4000 次。",
+    "「分不出差別」是沒有證據支持，不是證明這些型態沒用：比可分辨範圍小的優勢，這份資料看不出來。"
+  ],
+  "interpretation_zh": "這份研究問的是：網路上最常見的幾種日內短線做法，放到黃金的 15 分 K 上，扣掉成本以後，能不能比亂槍打鳥好？答案是分不出來。16 條規則（左側 8 條、右側 8 條）沒有一條在校正多重比較後贏過同時段的隨機進場，訓練期看起來最好的一條，優勢也小於樣本能分辨的範圍，換到 30 分 K 方向就反了。\n\n實務上的意思：看到「某某型態勝率很高」的說法，先問它有沒有和同時段、同出場的隨機進場比過，以及扣了成本沒有。這份研究不是證明這些型態沒用：出場只測了一種，資料只有約 10 個月，比約 0.3R 小的優勢這份樣本本來就看不出來。",
+  "presentation": [
+    {
+      "type": "metrics",
+      "source": "headline",
+      "keys": [
+        "hypotheses",
+        "survivors"
+      ]
+    },
+    {
+      "type": "findings",
+      "source": "findings"
+    },
+    {
+      "type": "metric_table",
+      "title": "Verdicts 判定",
+      "source": "headline.verdicts",
+      "keys": [
+        "no_evidence",
+        "underpowered"
+      ]
+    },
+    {
+      "type": "table",
+      "title": "All 16 Rules on 15m Training 16 條規則（15 分 K 訓練期）",
+      "takeaway_zh": "每條規則扣成本後的平均 R、比隨機多出的優勢，以及這份樣本能分辨的最小差距；優勢小於可分辨範圍就分不出來。16 條都沒有通過。",
+      "source": "hypotheses",
+      "columns": [
+        "claim",
+        "n_condition",
+        "effect_net_of_cost",
+        "effect",
+        "smallest_resolvable_effect",
+        "verdict"
+      ]
+    },
+    {
+      "type": "interpretation",
+      "source": "interpretation_zh"
+    },
+    {
+      "type": "limitations",
+      "source": "limitations_zh"
+    },
+    {
+      "type": "evidence_links"
+    }
+  ],
+  "public_release": {
+    "status": "reviewed",
+    "raw_csv_included": false,
+    "private_conversation_included": false,
+    "aggregate_results_included": true,
+    "method_included": true,
+    "charts_included": false
+  }
+}

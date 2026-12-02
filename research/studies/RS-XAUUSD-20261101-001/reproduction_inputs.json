@@ -1,0 +1,36 @@
+{
+  "study_id": "RS-XAUUSD-20261101-001",
+  "note": "Where each input this script reads comes from. Stage a file with the matching sha256 at the given path before running analysis.py.",
+  "inputs": {
+    "local-inputs/FX_IDC_XAUUSD, 15_to_2026-10-31.csv": {
+      "original_filename": "FX_IDC_XAUUSD, 15_to_2026-10-31.csv",
+      "sha256": "b072bff335de8383a2da4daf6fc7cd1ce577d22c354d165b00a58f071ee355e9",
+      "size_bytes": 1183180,
+      "role": "xauusd_15m_bars"
+    },
+    "local-inputs/FX_IDC_XAUUSD, 5.csv": {
+      "original_filename": "FX_IDC_XAUUSD, 5.csv",
+      "sha256": "2d2d617cea1bc508ae86b140ccaf9c8bc36826020a836c0f1be9e3a3180da57e",
+      "size_bytes": 2923599,
+      "role": "xauusd_5m_bars"
+    },
+    "local-inputs/FX_IDC_XAUUSD, 5_to_2026-10-31.csv": {
+      "original_filename": "FX_IDC_XAUUSD, 5_to_2026-10-31.csv",
+      "sha256": "64ffa724e29dc5502ec444bd20e1b1e8de0721a82610a870ae61ca79514d6467",
+      "size_bytes": 1203190,
+      "role": "xauusd_5m_bars"
+    },
+    "local-inputs/FX_IDC_XAUUSD, 30_volumn.csv": {
+      "original_filename": "FX_IDC_XAUUSD, 30_volumn.csv",
+      "sha256": "ead71e9c8830b86ce82f599d021b4117b4817b040900aee601f6134eb9a534b6",
+      "size_bytes": 4618315,
+      "role": "xauusd_30m_bars"
+    },
+    "local-inputs/FX_IDC_XAUUSD, 30_to_2026-10-03.csv": {
+      "original_filename": "FX_IDC_XAUUSD, 30_to_2026-10-03.csv",
+      "sha256": "f602bcd1a95a30feb15688821e01f1d487e2ff1246217bb1ac9bef0d53897d72",
+      "size_bytes": 203094,
+      "role": "xauusd_30m_bars"
+    }
+  }
+}

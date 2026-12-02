@@ -1,0 +1,1884 @@
+{
+  "schema_version": 1,
+  "study_id": "RS-XAUUSD-20261101-001",
+  "generated_at": "2026-12-02T18:18:41+08:00",
+  "method": {
+    "entry": "next bar open",
+    "stop_atr": 1.0,
+    "target_atr": 1.5,
+    "time_stop": "4 hours of bars",
+    "cost_points_round_trip": 0.35,
+    "random_draws": "200, extended to 4000 when p <= 0.05",
+    "correction": "Holm across 16 hypotheses per timeframe (train)",
+    "seed": 20261101,
+    "day_boundary_taipei": "07:00",
+    "sessions": "Asia 07:00 to London 08:00; London window 3h from London 08:00; NY opening range first 30 min after 09:30 New York, signals for 2h after it (DST-aware)"
+  },
+  "limitations": [
+    "Exits are one fixed geometry (1 ATR stop, 1.5 ATR target, 4 h); a pattern could work with other exits.",
+    "Cost 0.35 points is an assumed spread; the actual spread and slippage are not measured.",
+    "15m covers 2025-12-24 to 2026-10-31 (one up-leg and one down-leg); 5m covers only 2026-05-04 to 10-31.",
+    "Random baselines use 200 draws, extended to 4,000 when raw p <= 0.05 (smallest p about 0.00025)."
+  ],
+  "hypotheses": [
+    {
+      "id": "L1_prior_day_sweep_long",
+      "family": "intraday_left",
+      "origin": "textbook intraday pattern; requested 2026-11-01",
+      "claim": "前一日低點（高點）被刺破後收回：做多（做空）（long）",
+      "null": "random entries, same direction, same Taipei hour mix, same exits",
+      "verdict": "no_evidence",
+      "reason": "15m train n=174, net -0.255R vs random -0.106R, Holm p=1.00; holdout -0.127R (n=100)",
+      "n_condition": 174,
+      "effect": -0.14899086336580597,
+      "unit": "R per trade vs random entry (15m train, net of 0.35-point cost)",
+      "smallest_resolvable_effect": 0.242490076911809,
+      "effect_net_of_cost": -0.2553684255106094,
+      "bootstrap_p_two_sided": null,
+      "sign_consistent_all_periods": true,
+      "data_gap": null
+    },
+    {
+      "id": "L1_prior_day_sweep_short",
+      "family": "intraday_left",
+      "origin": "textbook intraday pattern; requested 2026-11-01",
+      "claim": "前一日低點（高點）被刺破後收回：做多（做空）（short）",
+      "null": "random entries, same direction, same Taipei hour mix, same exits",
+      "verdict": "no_evidence",
+      "reason": "15m train n=122, net +0.166R vs random +0.017R, Holm p=1.00; holdout 0.136R (n=78)",
+      "n_condition": 122,
+      "effect": 0.14936157224712365,
+      "unit": "R per trade vs random entry (15m train, net of 0.35-point cost)",
+      "smallest_resolvable_effect": 0.3115084078402141,
+      "effect_net_of_cost": 0.16599670444987866,
+      "bootstrap_p_two_sided": null,
+      "sign_consistent_all_periods": false,
+      "data_gap": null
+    },
+    {
+      "id": "L2_bollinger_reentry_long",
+      "family": "intraday_left",
+      "origin": "textbook intraday pattern; requested 2026-11-01",
+      "claim": "收在布林下軌（上軌）外、下一根收回軌內：做多（做空）（long）",
+      "null": "random entries, same direction, same Taipei hour mix, same exits",
+      "verdict": "no_evidence",
+      "reason": "15m train n=460, net -0.149R vs random -0.103R, Holm p=1.00; holdout -0.133R (n=182)",
+      "n_condition": 460,
+      "effect": -0.04642168130115629,
+      "unit": "R per trade vs random entry (15m train, net of 0.35-point cost)",
+      "smallest_resolvable_effect": 0.1539844102195486,
+      "effect_net_of_cost": -0.1490678921081073,
+      "bootstrap_p_two_sided": null,
+      "sign_consistent_all_periods": false,
+      "data_gap": null
+    },
+    {
+      "id": "L2_bollinger_reentry_short",
+      "family": "intraday_left",
+      "origin": "textbook intraday pattern; requested 2026-11-01",
+      "claim": "收在布林下軌（上軌）外、下一根收回軌內：做多（做空）（short）",
+      "null": "random entries, same direction, same Taipei hour mix, same exits",
+      "verdict": "no_evidence",
+      "reason": "15m train n=388, net -0.013R vs random +0.015R, Holm p=1.00; holdout -0.039R (n=184)",
+      "n_condition": 388,
+      "effect": -0.028433555147098527,
+      "unit": "R per trade vs random entry (15m train, net of 0.35-point cost)",
+      "smallest_resolvable_effect": 0.16965875752876974,
+      "effect_net_of_cost": -0.013408750620040634,
+      "bootstrap_p_two_sided": null,
+      "sign_consistent_all_periods": true,
+      "data_gap": null
+    },
+    {
+      "id": "L3_asia_extreme_fade_long",
+      "family": "intraday_left",
+      "origin": "textbook intraday pattern; requested 2026-11-01",
+      "claim": "倫敦開盤 3 小時內刺破亞洲盤低點（高點）後收回：做多（做空）（long）",
+      "null": "random entries, same direction, same Taipei hour mix, same exits",
+      "verdict": "no_evidence",
+      "reason": "15m train n=30, net -0.068R vs random -0.213R, Holm p=1.00; holdout -0.419R (n=16)",
+      "n_condition": 30,
+      "effect": 0.14549971656772182,
+      "unit": "R per trade vs random entry (15m train, net of 0.35-point cost)",
+      "smallest_resolvable_effect": 0.6017479229618069,
+      "effect_net_of_cost": -0.06772635669689178,
+      "bootstrap_p_two_sided": null,
+      "sign_consistent_all_periods": false,
+      "data_gap": null
+    },
+    {
+      "id": "L3_asia_extreme_fade_short",
+      "family": "intraday_left",
+      "origin": "textbook intraday pattern; requested 2026-11-01",
+      "claim": "倫敦開盤 3 小時內刺破亞洲盤低點（高點）後收回：做多（做空）（short）",
+      "null": "random entries, same direction, same Taipei hour mix, same exits",
+      "verdict": "no_evidence",
+      "reason": "15m train n=34, net -0.206R vs random +0.029R, Holm p=1.00; holdout -0.211R (n=21)",
+      "n_condition": 34,
+      "effect": -0.23569577590005597,
+      "unit": "R per trade vs random entry (15m train, net of 0.35-point cost)",
+      "smallest_resolvable_effect": 0.54678135060316,
+      "effect_net_of_cost": -0.206496086353569,
+      "bootstrap_p_two_sided": null,
+      "sign_consistent_all_periods": false,
+      "data_gap": null
+    },
+    {
+      "id": "L4_rsi_exhaustion_long",
+      "family": "intraday_left",
+      "origin": "textbook intraday pattern; requested 2026-11-01",
+      "claim": "RSI(14) 從 25 以下回到 25 以上：做多（75 以上回落：做空）（long）",
+      "null": "random entries, same direction, same Taipei hour mix, same exits",
+      "verdict": "no_evidence",
+      "reason": "15m train n=100, net -0.245R vs random -0.101R, Holm p=1.00; holdout -0.085R (n=33)",
+      "n_condition": 100,
+      "effect": -0.14398780506986142,
+      "unit": "R per trade vs random entry (15m train, net of 0.35-point cost)",
+      "smallest_resolvable_effect": 0.3196632180797024,
+      "effect_net_of_cost": -0.24455195393343057,
+      "bootstrap_p_two_sided": null,
+      "sign_consistent_all_periods": true,
+      "data_gap": null
+    },
+    {
+      "id": "L4_rsi_exhaustion_short",
+      "family": "intraday_left",
+      "origin": "textbook intraday pattern; requested 2026-11-01",
+      "claim": "RSI(14) 從 25 以下回到 25 以上：做多（75 以上回落：做空）（short）",
+      "null": "random entries, same direction, same Taipei hour mix, same exits",
+      "verdict": "no_evidence",
+      "reason": "15m train n=94, net -0.150R vs random +0.001R, Holm p=1.00; holdout -0.055R (n=40)",
+      "n_condition": 94,
+      "effect": -0.1512516986666194,
+      "unit": "R per trade vs random entry (15m train, net of 0.35-point cost)",
+      "smallest_resolvable_effect": 0.3414596584962134,
+      "effect_net_of_cost": -0.14982425951562683,
+      "bootstrap_p_two_sided": null,
+      "sign_consistent_all_periods": true,
+      "data_gap": null
+    },
+    {
+      "id": "R1_asia_breakout_long",
+      "family": "intraday_right",
+      "origin": "textbook intraday pattern; requested 2026-11-01",
+      "claim": "倫敦開盤 3 小時內收盤突破亞洲盤高點（跌破低點）：做多（做空）（long）",
+      "null": "random entries, same direction, same Taipei hour mix, same exits",
+      "verdict": "underpowered",
+      "reason": "15m train n=26, net -0.246R vs random -0.194R, Holm p=1.00; holdout -0.209R (n=9)",
+      "n_condition": 26,
+      "effect": -0.05167072190610911,
+      "unit": "R per trade vs random entry (15m train, net of 0.35-point cost)",
+      "smallest_resolvable_effect": 0.6388671190199193,
+      "effect_net_of_cost": -0.24594693827047157,
+      "bootstrap_p_two_sided": null,
+      "sign_consistent_all_periods": true,
+      "data_gap": "fewer than 30 training trades; needs longer 15m history (one TradingView export is about 20,000 bars, roughly 10 months)"
+    },
+    {
+      "id": "R1_asia_breakout_short",
+      "family": "intraday_right",
+      "origin": "textbook intraday pattern; requested 2026-11-01",
+      "claim": "倫敦開盤 3 小時內收盤突破亞洲盤高點（跌破低點）：做多（做空）（short）",
+      "null": "random entries, same direction, same Taipei hour mix, same exits",
+      "verdict": "underpowered",
+      "reason": "15m train n=29, net -0.002R vs random +0.024R, Holm p=1.00; holdout 0.067R (n=18)",
+      "n_condition": 29,
+      "effect": -0.025880550142464504,
+      "unit": "R per trade vs random entry (15m train, net of 0.35-point cost)",
+      "smallest_resolvable_effect": 0.6499810939003441,
+      "effect_net_of_cost": -0.0016373751395153708,
+      "bootstrap_p_two_sided": null,
+      "sign_consistent_all_periods": false,
+      "data_gap": "fewer than 30 training trades; needs longer 15m history (one TradingView export is about 20,000 bars, roughly 10 months)"
+    },
+    {
+      "id": "R2_ny_opening_range_long",
+      "family": "intraday_right",
+      "origin": "textbook intraday pattern; requested 2026-11-01",
+      "claim": "紐約開盤 30 分鐘區間，之後 2 小時內收盤突破上緣（跌破下緣）：做多（做空）（long）",
+      "null": "random entries, same direction, same Taipei hour mix, same exits",
+      "verdict": "no_evidence",
+      "reason": "15m train n=77, net -0.319R vs random -0.095R, Holm p=1.00; holdout -0.069R (n=25)",
+      "n_condition": 77,
+      "effect": -0.22431080310456628,
+      "unit": "R per trade vs random entry (15m train, net of 0.35-point cost)",
+      "smallest_resolvable_effect": 0.3481742159173536,
+      "effect_net_of_cost": -0.3188747901448125,
+      "bootstrap_p_two_sided": null,
+      "sign_consistent_all_periods": false,
+      "data_gap": null
+    },
+    {
+      "id": "R2_ny_opening_range_short",
+      "family": "intraday_right",
+      "origin": "textbook intraday pattern; requested 2026-11-01",
+      "claim": "紐約開盤 30 分鐘區間，之後 2 小時內收盤突破上緣（跌破下緣）：做多（做空）（short）",
+      "null": "random entries, same direction, same Taipei hour mix, same exits",
+      "verdict": "no_evidence",
+      "reason": "15m train n=72, net +0.187R vs random +0.048R, Holm p=1.00; holdout -0.487R (n=36)",
+      "n_condition": 72,
+      "effect": 0.13875435451995394,
+      "unit": "R per trade vs random entry (15m train, net of 0.35-point cost)",
+      "smallest_resolvable_effect": 0.4038597592557844,
+      "effect_net_of_cost": 0.1872383759726115,
+      "bootstrap_p_two_sided": null,
+      "sign_consistent_all_periods": false,
+      "data_gap": null
+    },
+    {
+      "id": "R3_ema_pullback_long",
+      "family": "intraday_right",
+      "origin": "textbook intraday pattern; requested 2026-11-01",
+      "claim": "EMA20 在 EMA50 之上且 EMA50 上彎，回踩 EMA20 收紅：做多（反之做空）（long）",
+      "null": "random entries, same direction, same Taipei hour mix, same exits",
+      "verdict": "no_evidence",
+      "reason": "15m train n=390, net -0.095R vs random -0.115R, Holm p=1.00; holdout -0.018R (n=173)",
+      "n_condition": 390,
+      "effect": 0.020557140147683034,
+      "unit": "R per trade vs random entry (15m train, net of 0.35-point cost)",
+      "smallest_resolvable_effect": 0.16961727810960922,
+      "effect_net_of_cost": -0.0947349076027207,
+      "bootstrap_p_two_sided": null,
+      "sign_consistent_all_periods": false,
+      "data_gap": null
+    },
+    {
+      "id": "R3_ema_pullback_short",
+      "family": "intraday_right",
+      "origin": "textbook intraday pattern; requested 2026-11-01",
+      "claim": "EMA20 在 EMA50 之上且 EMA50 上彎，回踩 EMA20 收紅：做多（反之做空）（short）",
+      "null": "random entries, same direction, same Taipei hour mix, same exits",
+      "verdict": "no_evidence",
+      "reason": "15m train n=428, net -0.036R vs random +0.013R, Holm p=1.00; holdout 0.07R (n=180)",
+      "n_condition": 428,
+      "effect": -0.048740919811636536,
+      "unit": "R per trade vs random entry (15m train, net of 0.35-point cost)",
+      "smallest_resolvable_effect": 0.1628274291787487,
+      "effect_net_of_cost": -0.03598036512033884,
+      "bootstrap_p_two_sided": null,
+      "sign_consistent_all_periods": false,
+      "data_gap": null
+    },
+    {
+      "id": "R4_donchian_breakout_long",
+      "family": "intraday_right",
+      "origin": "textbook intraday pattern; requested 2026-11-01",
+      "claim": "收盤創 20 根新高且在 EMA200 之上：做多（新低且在下：做空）（long）",
+      "null": "random entries, same direction, same Taipei hour mix, same exits",
+      "verdict": "no_evidence",
+      "reason": "15m train n=308, net +0.034R vs random -0.084R, Holm p=0.96; holdout -0.079R (n=143)",
+      "n_condition": 308,
+      "effect": 0.11772014587735546,
+      "unit": "R per trade vs random entry (15m train, net of 0.35-point cost)",
+      "smallest_resolvable_effect": 0.1945643612589093,
+      "effect_net_of_cost": 0.034059852630988145,
+      "bootstrap_p_two_sided": null,
+      "sign_consistent_all_periods": false,
+      "data_gap": null
+    },
+    {
+      "id": "R4_donchian_breakout_short",
+      "family": "intraday_right",
+      "origin": "textbook intraday pattern; requested 2026-11-01",
+      "claim": "收盤創 20 根新高且在 EMA200 之上：做多（新低且在下：做空）（short）",
+      "null": "random entries, same direction, same Taipei hour mix, same exits",
+      "verdict": "no_evidence",
+      "reason": "15m train n=319, net -0.017R vs random +0.014R, Holm p=1.00; holdout 0.017R (n=143)",
+      "n_condition": 319,
+      "effect": -0.030763845483356565,
+      "unit": "R per trade vs random entry (15m train, net of 0.35-point cost)",
+      "smallest_resolvable_effect": 0.19066693055798736,
+      "effect_net_of_cost": -0.017012329776099566,
+      "bootstrap_p_two_sided": null,
+      "sign_consistent_all_periods": false,
+      "data_gap": null
+    }
+  ],
+  "patterns": [
+    {
+      "id": "L1_prior_day_sweep",
+      "side": "left",
+      "description_zh": "前一日低點（高點）被刺破後收回：做多（做空）"
+    },
+    {
+      "id": "L2_bollinger_reentry",
+      "side": "left",
+      "description_zh": "收在布林下軌（上軌）外、下一根收回軌內：做多（做空）"
+    },
+    {
+      "id": "L3_asia_extreme_fade",
+      "side": "left",
+      "description_zh": "倫敦開盤 3 小時內刺破亞洲盤低點（高點）後收回：做多（做空）"
+    },
+    {
+      "id": "L4_rsi_exhaustion",
+      "side": "left",
+      "description_zh": "RSI(14) 從 25 以下回到 25 以上：做多（75 以上回落：做空）"
+    },
+    {
+      "id": "R1_asia_breakout",
+      "side": "right",
+      "description_zh": "倫敦開盤 3 小時內收盤突破亞洲盤高點（跌破低點）：做多（做空）"
+    },
+    {
+      "id": "R2_ny_opening_range",
+      "side": "right",
+      "description_zh": "紐約開盤 30 分鐘區間，之後 2 小時內收盤突破上緣（跌破下緣）：做多（做空）"
+    },
+    {
+      "id": "R3_ema_pullback",
+      "side": "right",
+      "description_zh": "EMA20 在 EMA50 之上且 EMA50 上彎，回踩 EMA20 收紅：做多（反之做空）"
+    },
+    {
+      "id": "R4_donchian_breakout",
+      "side": "right",
+      "description_zh": "收盤創 20 根新高且在 EMA200 之上：做多（新低且在下：做空）"
+    }
+  ],
+  "timeframes": {
+    "15m": {
+      "bars": 20164,
+      "bar_minutes": 15,
+      "from": "2025-12-24T03:15:00+08:00",
+      "to": "2026-10-31T04:45:00+08:00",
+      "holdout_from": "2026-08-01",
+      "hold_bars": 16,
+      "patterns": {
+        "L1_prior_day_sweep_long": {
+          "pattern": "L1_prior_day_sweep",
+          "side": "left",
+          "direction": "long",
+          "train": {
+            "n": 174,
+            "mean_r": -0.2553684255106094,
+            "win_rate": 0.3160919540229885,
+            "pf": 0.6352797876963227,
+            "total_r": -44.43410603884604,
+            "sd": 1.1423799286993,
+            "smallest_resolvable_r": 0.242490076911809,
+            "gross_mean_r": -0.22556960224402475,
+            "random_baseline_mean_r": -0.10637756214480344,
+            "edge_vs_random_r": -0.14899086336580597,
+            "p_vs_random": 0.9701492537313433,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 100,
+            "mean_r": -0.12724290695717733,
+            "win_rate": 0.38,
+            "pf": 0.7996878575908474,
+            "total_r": -12.724290695717732,
+            "sd": 1.1739553476228002,
+            "smallest_resolvable_r": 0.32870749733438404
+          }
+        },
+        "L1_prior_day_sweep_short": {
+          "pattern": "L1_prior_day_sweep",
+          "side": "left",
+          "direction": "short",
+          "train": {
+            "n": 122,
+            "mean_r": 0.16599670444987866,
+            "win_rate": 0.4918032786885246,
+            "pf": 1.319634949605515,
+            "total_r": 20.251597942885198,
+            "sd": 1.2288295801729898,
+            "smallest_resolvable_r": 0.3115084078402141,
+            "gross_mean_r": 0.19984660846806448,
+            "random_baseline_mean_r": 0.016635132202755018,
+            "edge_vs_random_r": 0.14936157224712365,
+            "p_vs_random": 0.0945273631840796,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 78,
+            "mean_r": 0.13600512851202645,
+            "win_rate": 0.48717948717948717,
+            "pf": 1.255065000623829,
+            "total_r": 10.608400023938064,
+            "sd": 1.2293294487708775,
+            "smallest_resolvable_r": 0.38974362062745194
+          }
+        },
+        "L2_bollinger_reentry_long": {
+          "pattern": "L2_bollinger_reentry",
+          "side": "left",
+          "direction": "long",
+          "train": {
+            "n": 460,
+            "mean_r": -0.1490678921081073,
+            "win_rate": 0.36086956521739133,
+            "pf": 0.772920687020087,
+            "total_r": -68.57123036972936,
+            "sd": 1.1794991668738906,
+            "smallest_resolvable_r": 0.1539844102195486,
+            "gross_mean_r": -0.11590569947487413,
+            "random_baseline_mean_r": -0.10264621080695102,
+            "edge_vs_random_r": -0.04642168130115629,
+            "p_vs_random": 0.7910447761194029,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 182,
+            "mean_r": -0.133449485417753,
+            "win_rate": 0.3626373626373626,
+            "pf": 0.7935696776966913,
+            "total_r": -24.287806346031047,
+            "sd": 1.1804647526846073,
+            "smallest_resolvable_r": 0.24500523355559464
+          }
+        },
+        "L2_bollinger_reentry_short": {
+          "pattern": "L2_bollinger_reentry",
+          "side": "left",
+          "direction": "short",
+          "train": {
+            "n": 388,
+            "mean_r": -0.013408750620040634,
+            "win_rate": 0.41494845360824745,
+            "pf": 0.9770662304865065,
+            "total_r": -5.202595240575766,
+            "sd": 1.193532126950184,
+            "smallest_resolvable_r": 0.16965875752876974,
+            "gross_mean_r": 0.01971783978425972,
+            "random_baseline_mean_r": 0.015024804527057891,
+            "edge_vs_random_r": -0.028433555147098527,
+            "p_vs_random": 0.6915422885572139,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 184,
+            "mean_r": -0.03920109224332729,
+            "win_rate": 0.4076086956521739,
+            "pf": 0.9358583473314859,
+            "total_r": -7.213000972772221,
+            "sd": 1.210843207345914,
+            "smallest_resolvable_r": 0.2499407275231318
+          }
+        },
+        "L3_asia_extreme_fade_long": {
+          "pattern": "L3_asia_extreme_fade",
+          "side": "left",
+          "direction": "long",
+          "train": {
+            "n": 30,
+            "mean_r": -0.06772635669689178,
+            "win_rate": 0.4,
+            "pf": 0.8857834027229737,
+            "total_r": -2.0317907009067535,
+            "sd": 1.1771103976359378,
+            "smallest_resolvable_r": 0.6017479229618069,
+            "gross_mean_r": -0.029771348647880034,
+            "random_baseline_mean_r": -0.2132260732646136,
+            "edge_vs_random_r": 0.14549971656772182,
+            "p_vs_random": 0.2537313432835821,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 16,
+            "mean_r": -0.419499625017999,
+            "win_rate": 0.25,
+            "pf": 0.46518376858131966,
+            "total_r": -6.711994000287984,
+            "sd": 1.1204461405802204,
+            "smallest_resolvable_r": 0.7843122984061542
+          }
+        },
+        "L3_asia_extreme_fade_short": {
+          "pattern": "L3_asia_extreme_fade",
+          "side": "left",
+          "direction": "short",
+          "train": {
+            "n": 34,
+            "mean_r": -0.206496086353569,
+            "win_rate": 0.3235294117647059,
+            "pf": 0.6825272901952754,
+            "total_r": -7.0208669360213465,
+            "sd": 1.1386627687019888,
+            "smallest_resolvable_r": 0.54678135060316,
+            "gross_mean_r": -0.17088911879042468,
+            "random_baseline_mean_r": 0.029199689546486968,
+            "edge_vs_random_r": -0.23569577590005597,
+            "p_vs_random": 0.8905472636815921,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 21,
+            "mean_r": -0.21051494942795987,
+            "win_rate": 0.3333333333333333,
+            "pf": 0.6972881542486189,
+            "total_r": -4.420813937987157,
+            "sd": 1.2066107956418546,
+            "smallest_resolvable_r": 0.7372513740506255
+          }
+        },
+        "L4_rsi_exhaustion_long": {
+          "pattern": "L4_rsi_exhaustion",
+          "side": "left",
+          "direction": "long",
+          "train": {
+            "n": 100,
+            "mean_r": -0.24455195393343057,
+            "win_rate": 0.33,
+            "pf": 0.6448451468077137,
+            "total_r": -24.455195393343057,
+            "sd": 1.1416543502846515,
+            "smallest_resolvable_r": 0.3196632180797024,
+            "gross_mean_r": -0.2179983755539482,
+            "random_baseline_mean_r": -0.10056414886356917,
+            "edge_vs_random_r": -0.14398780506986142,
+            "p_vs_random": 0.8905472636815921,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 33,
+            "mean_r": -0.08549739530124167,
+            "win_rate": 0.3939393939393939,
+            "pf": 0.859340436368766,
+            "total_r": -2.8214140449409753,
+            "sd": 1.1734367409382396,
+            "smallest_resolvable_r": 0.5719535283695022
+          }
+        },
+        "L4_rsi_exhaustion_short": {
+          "pattern": "L4_rsi_exhaustion",
+          "side": "left",
+          "direction": "short",
+          "train": {
+            "n": 94,
+            "mean_r": -0.14982425951562683,
+            "win_rate": 0.3617021276595745,
+            "pf": 0.771662423104106,
+            "total_r": -14.083480394468921,
+            "sd": 1.182347934723109,
+            "smallest_resolvable_r": 0.3414596584962134,
+            "gross_mean_r": -0.11803167154721497,
+            "random_baseline_mean_r": 0.0014274391509925411,
+            "edge_vs_random_r": -0.1512516986666194,
+            "p_vs_random": 0.8706467661691543,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 40,
+            "mean_r": -0.05450709926534623,
+            "win_rate": 0.4,
+            "pf": 0.910421563010421,
+            "total_r": -2.180283970613849,
+            "sd": 1.2101695731935675,
+            "smallest_resolvable_r": 0.5357649088855729
+          }
+        },
+        "R1_asia_breakout_long": {
+          "pattern": "R1_asia_breakout",
+          "side": "right",
+          "direction": "long",
+          "train": {
+            "n": 26,
+            "mean_r": -0.24594693827047157,
+            "win_rate": 0.3076923076923077,
+            "pf": 0.6457306315154393,
+            "total_r": -6.394620395032261,
+            "sd": 1.1634271094554902,
+            "smallest_resolvable_r": 0.6388671190199193,
+            "gross_mean_r": -0.2086154493558558,
+            "random_baseline_mean_r": -0.19427621636436246,
+            "edge_vs_random_r": -0.05167072190610911,
+            "p_vs_random": 0.5771144278606966,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 9,
+            "mean_r": -0.20880919085321137,
+            "win_rate": 0.3333333333333333,
+            "pf": 0.6997271589757271,
+            "total_r": -1.8792827176789022,
+            "sd": 1.2514412478885655,
+            "smallest_resolvable_r": 1.168011831362661
+          }
+        },
+        "R1_asia_breakout_short": {
+          "pattern": "R1_asia_breakout",
+          "side": "right",
+          "direction": "short",
+          "train": {
+            "n": 29,
+            "mean_r": -0.0016373751395153708,
+            "win_rate": 0.41379310344827586,
+            "pf": 0.9972976752155891,
+            "total_r": -0.047483879045945754,
+            "sd": 1.2500911829196144,
+            "smallest_resolvable_r": 0.6499810939003441,
+            "gross_mean_r": 0.0344827586206951,
+            "random_baseline_mean_r": 0.024243175002949133,
+            "edge_vs_random_r": -0.025880550142464504,
+            "p_vs_random": 0.5771144278606966,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 18,
+            "mean_r": 0.06688965321026062,
+            "win_rate": 0.4444444444444444,
+            "pf": 1.1154540738502987,
+            "total_r": 1.2040137577846912,
+            "sd": 1.2767102455443708,
+            "smallest_resolvable_r": 0.8425857740857824
+          }
+        },
+        "R2_ny_opening_range_long": {
+          "pattern": "R2_ny_opening_range",
+          "side": "right",
+          "direction": "long",
+          "train": {
+            "n": 77,
+            "mean_r": -0.3188747901448125,
+            "win_rate": 0.2857142857142857,
+            "pf": 0.5495177539423304,
+            "total_r": -24.553358841150565,
+            "sd": 1.091148694743912,
+            "smallest_resolvable_r": 0.3481742159173536,
+            "gross_mean_r": -0.29090114069483247,
+            "random_baseline_mean_r": -0.09456398704024624,
+            "edge_vs_random_r": -0.22431080310456628,
+            "p_vs_random": 0.9402985074626866,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 25,
+            "mean_r": -0.06858161501484768,
+            "win_rate": 0.4,
+            "pf": 0.889502184985108,
+            "total_r": -1.7145403753711919,
+            "sd": 1.219242713511905,
+            "smallest_resolvable_r": 0.6827759195666668
+          }
+        },
+        "R2_ny_opening_range_short": {
+          "pattern": "R2_ny_opening_range",
+          "side": "right",
+          "direction": "short",
+          "train": {
+            "n": 72,
+            "mean_r": 0.1872383759726115,
+            "win_rate": 0.5,
+            "pf": 1.3706239972046592,
+            "total_r": 13.481163070028028,
+            "sd": 1.2238798903634214,
+            "smallest_resolvable_r": 0.4038597592557844,
+            "gross_mean_r": 0.21537638811656926,
+            "random_baseline_mean_r": 0.04848402145265755,
+            "edge_vs_random_r": 0.13875435451995394,
+            "p_vs_random": 0.19900497512437812,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 36,
+            "mean_r": -0.4866618112756576,
+            "win_rate": 0.2222222222222222,
+            "pf": 0.3929199650387,
+            "total_r": -17.519825205923674,
+            "sd": 1.0345391636177912,
+            "smallest_resolvable_r": 0.4827849430216358
+          }
+        },
+        "R3_ema_pullback_long": {
+          "pattern": "R3_ema_pullback",
+          "side": "right",
+          "direction": "long",
+          "train": {
+            "n": 390,
+            "mean_r": -0.0947349076027207,
+            "win_rate": 0.382051282051282,
+            "pf": 0.8508125155027516,
+            "total_r": -36.946613965061076,
+            "sd": 1.1963117321942887,
+            "smallest_resolvable_r": 0.16961727810960922,
+            "gross_mean_r": -0.059869434615562385,
+            "random_baseline_mean_r": -0.11529204775040373,
+            "edge_vs_random_r": 0.020557140147683034,
+            "p_vs_random": 0.35323383084577115,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 173,
+            "mean_r": -0.018312452854938977,
+            "win_rate": 0.4161849710982659,
+            "pf": 0.9699221549103628,
+            "total_r": -3.1680543439044433,
+            "sd": 1.222472899935843,
+            "smallest_resolvable_r": 0.2602401017873918
+          }
+        },
+        "R3_ema_pullback_short": {
+          "pattern": "R3_ema_pullback",
+          "side": "right",
+          "direction": "short",
+          "train": {
+            "n": 428,
+            "mean_r": -0.03598036512033884,
+            "win_rate": 0.39953271028037385,
+            "pf": 0.9404808463669401,
+            "total_r": -15.399596271505025,
+            "sd": 1.2030714457779759,
+            "smallest_resolvable_r": 0.1628274291787487,
+            "gross_mean_r": -0.002156456886931062,
+            "random_baseline_mean_r": 0.012760554691297695,
+            "edge_vs_random_r": -0.048740919811636536,
+            "p_vs_random": 0.8109452736318408,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 180,
+            "mean_r": 0.0700921598739295,
+            "win_rate": 0.45,
+            "pf": 1.1270506892387082,
+            "total_r": 12.61658877730731,
+            "sd": 1.2139664824699343,
+            "smallest_resolvable_r": 0.25335441387284746
+          }
+        },
+        "R4_donchian_breakout_long": {
+          "pattern": "R4_donchian_breakout",
+          "side": "right",
+          "direction": "long",
+          "train": {
+            "n": 308,
+            "mean_r": 0.034059852630988145,
+            "win_rate": 0.42857142857142855,
+            "pf": 1.0589156891980818,
+            "total_r": 10.49043461034435,
+            "sd": 1.2194966722161604,
+            "smallest_resolvable_r": 0.1945643612589093,
+            "gross_mean_r": 0.06707730316076914,
+            "random_baseline_mean_r": -0.08366029324636731,
+            "edge_vs_random_r": 0.11772014587735546,
+            "p_vs_random": 0.05970149253731343,
+            "p_holm": 0.9552238805970149
+          },
+          "holdout": {
+            "n": 143,
+            "mean_r": -0.07853393082571361,
+            "win_rate": 0.3916083916083916,
+            "pf": 0.8748611397097016,
+            "total_r": -11.230352108077046,
+            "sd": 1.204155160858881,
+            "smallest_resolvable_r": 0.28195023698157184
+          }
+        },
+        "R4_donchian_breakout_short": {
+          "pattern": "R4_donchian_breakout",
+          "side": "right",
+          "direction": "short",
+          "train": {
+            "n": 319,
+            "mean_r": -0.017012329776099566,
+            "win_rate": 0.4106583072100313,
+            "pf": 0.9717616901061183,
+            "total_r": -5.426933198575762,
+            "sd": 1.216221524840282,
+            "smallest_resolvable_r": 0.19066693055798736,
+            "gross_mean_r": 0.01598253455464395,
+            "random_baseline_mean_r": 0.013751515707256998,
+            "edge_vs_random_r": -0.030763845483356565,
+            "p_vs_random": 0.6567164179104478,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 143,
+            "mean_r": 0.016615439507578458,
+            "win_rate": 0.43356643356643354,
+            "pf": 1.0283044568014996,
+            "total_r": 2.3760078495837194,
+            "sd": 1.2202739008879722,
+            "smallest_resolvable_r": 0.28572440389857034
+          }
+        }
+      }
+    },
+    "5m": {
+      "bars": 35724,
+      "bar_minutes": 5,
+      "from": "2026-05-04T06:00:00+08:00",
+      "to": "2026-10-31T04:55:00+08:00",
+      "holdout_from": "2026-08-16",
+      "hold_bars": 48,
+      "patterns": {
+        "L1_prior_day_sweep_long": {
+          "pattern": "L1_prior_day_sweep",
+          "side": "left",
+          "direction": "long",
+          "train": {
+            "n": 124,
+            "mean_r": -0.2320516306869586,
+            "win_rate": 0.33064516129032256,
+            "pf": 0.6725321756827636,
+            "total_r": -28.774402205182867,
+            "sd": 1.1810013143856983,
+            "smallest_resolvable_r": 0.2969597368699661,
+            "gross_mean_r": -0.17338709677419606,
+            "random_baseline_mean_r": -0.129177458306544,
+            "edge_vs_random_r": -0.1028741723804146,
+            "p_vs_random": 0.8258706467661692,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 161,
+            "mean_r": -0.13355268570048554,
+            "win_rate": 0.37267080745341613,
+            "pf": 0.8000366347967651,
+            "total_r": -21.50198239777817,
+            "sd": 1.212025675130959,
+            "smallest_resolvable_r": 0.2674588132159105
+          }
+        },
+        "L1_prior_day_sweep_short": {
+          "pattern": "L1_prior_day_sweep",
+          "side": "left",
+          "direction": "short",
+          "train": {
+            "n": 95,
+            "mean_r": 0.19508842058086262,
+            "win_rate": 0.5052631578947369,
+            "pf": 1.369891244691245,
+            "total_r": 18.53339995518195,
+            "sd": 1.2555727539037904,
+            "smallest_resolvable_r": 0.3606933301925043,
+            "gross_mean_r": 0.2579460139593332,
+            "random_baseline_mean_r": -0.010587648887579728,
+            "edge_vs_random_r": 0.20567606946844236,
+            "p_vs_random": 0.05548612846788303,
+            "p_holm": 0.8877780554861284
+          },
+          "holdout": {
+            "n": 105,
+            "mean_r": -0.18071500117624048,
+            "win_rate": 0.3523809523809524,
+            "pf": 0.7362905887249639,
+            "total_r": -18.97507512350525,
+            "sd": 1.1972783282629158,
+            "smallest_resolvable_r": 0.3271587222096137
+          }
+        },
+        "L2_bollinger_reentry_long": {
+          "pattern": "L2_bollinger_reentry",
+          "side": "left",
+          "direction": "long",
+          "train": {
+            "n": 628,
+            "mean_r": -0.11842530316841907,
+            "win_rate": 0.38057324840764334,
+            "pf": 0.8212305605347234,
+            "total_r": -74.37109038976718,
+            "sd": 1.2144688846582585,
+            "smallest_resolvable_r": 0.13569523638156886,
+            "gross_mean_r": -0.04856687898089166,
+            "random_baseline_mean_r": -0.13670841595788027,
+            "edge_vs_random_r": 0.01828311278946121,
+            "p_vs_random": 0.373134328358209,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 471,
+            "mean_r": -0.0692340249199749,
+            "win_rate": 0.4033970276008493,
+            "pf": 0.8919218336664587,
+            "total_r": -32.60922573730818,
+            "sd": 1.2247450235630135,
+            "smallest_resolvable_r": 0.15801316106799762
+          }
+        },
+        "L2_bollinger_reentry_short": {
+          "pattern": "L2_bollinger_reentry",
+          "side": "left",
+          "direction": "short",
+          "train": {
+            "n": 567,
+            "mean_r": -0.00249325377475386,
+            "win_rate": 0.42680776014109345,
+            "pf": 0.9959333869911151,
+            "total_r": -1.4136748902854386,
+            "sd": 1.237931810179738,
+            "smallest_resolvable_r": 0.14556709821296016,
+            "gross_mean_r": 0.06701940035273243,
+            "random_baseline_mean_r": -0.030150495068130168,
+            "edge_vs_random_r": 0.02765724129337631,
+            "p_vs_random": 0.29850746268656714,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 397,
+            "mean_r": 0.05293866798066747,
+            "win_rate": 0.44836272040302266,
+            "pf": 1.090166225867719,
+            "total_r": 21.016651188324985,
+            "sd": 1.242340330553205,
+            "smallest_resolvable_r": 0.17458356681869242
+          }
+        },
+        "L3_asia_extreme_fade_long": {
+          "pattern": "L3_asia_extreme_fade",
+          "side": "left",
+          "direction": "long",
+          "train": {
+            "n": 22,
+            "mean_r": -0.1575349270081653,
+            "win_rate": 0.36363636363636365,
+            "pf": 0.7677144502432595,
+            "total_r": -3.4657683941796367,
+            "sd": 1.2297938942550903,
+            "smallest_resolvable_r": 0.734140229829835,
+            "gross_mean_r": -0.09090909090909753,
+            "random_baseline_mean_r": -0.12670095149901878,
+            "edge_vs_random_r": -0.030833975509146516,
+            "p_vs_random": 0.5174129353233831,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 16,
+            "mean_r": -0.6060844957351266,
+            "win_rate": 0.1875,
+            "pf": 0.30619079799487287,
+            "total_r": -9.697351931762025,
+            "sd": 1.0085003028931157,
+            "smallest_resolvable_r": 0.7059502120251809
+          }
+        },
+        "L3_asia_extreme_fade_short": {
+          "pattern": "L3_asia_extreme_fade",
+          "side": "left",
+          "direction": "short",
+          "train": {
+            "n": 21,
+            "mean_r": 0.12115444051847729,
+            "win_rate": 0.47619047619047616,
+            "pf": 1.216480289719427,
+            "total_r": 2.544243250888023,
+            "sd": 1.2785527998958663,
+            "smallest_resolvable_r": 0.7812086647360713,
+            "gross_mean_r": 0.19047619047618558,
+            "random_baseline_mean_r": -0.06631304579088482,
+            "edge_vs_random_r": 0.1874674863093621,
+            "p_vs_random": 0.21393034825870647,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 16,
+            "mean_r": -0.13307839081961914,
+            "win_rate": 0.375,
+            "pf": 0.8010659691474173,
+            "total_r": -2.1292542531139063,
+            "sd": 1.2497006620030278,
+            "smallest_resolvable_r": 0.8747904634021194
+          }
+        },
+        "L4_rsi_exhaustion_long": {
+          "pattern": "L4_rsi_exhaustion",
+          "side": "left",
+          "direction": "long",
+          "train": {
+            "n": 110,
+            "mean_r": -0.05634211759068755,
+            "win_rate": 0.4,
+            "pf": 0.9111392707638809,
+            "total_r": -6.197632934975631,
+            "sd": 1.2309927017647746,
+            "smallest_resolvable_r": 0.32863753685477937,
+            "gross_mean_r": -2.0670334131202913e-15,
+            "random_baseline_mean_r": -0.1335149089627547,
+            "edge_vs_random_r": 0.07717279137206715,
+            "p_vs_random": 0.2736318407960199,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 80,
+            "mean_r": -0.053954867450872655,
+            "win_rate": 0.4125,
+            "pf": 0.9140641701339065,
+            "total_r": -4.3163893960698125,
+            "sd": 1.2285940526677286,
+            "smallest_resolvable_r": 0.3846107745923797
+          }
+        },
+        "L4_rsi_exhaustion_short": {
+          "pattern": "L4_rsi_exhaustion",
+          "side": "left",
+          "direction": "short",
+          "train": {
+            "n": 126,
+            "mean_r": -0.2595534035474614,
+            "win_rate": 0.3253968253968254,
+            "pf": 0.6377591275323578,
+            "total_r": -32.70372884698014,
+            "sd": 1.1667076885698295,
+            "smallest_resolvable_r": 0.2910280294095502,
+            "gross_mean_r": -0.19925253526290634,
+            "random_baseline_mean_r": -0.023272708685267877,
+            "edge_vs_random_r": -0.23628069486219355,
+            "p_vs_random": 0.9800995024875622,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 77,
+            "mean_r": 0.13624651845107674,
+            "win_rate": 0.4805194805194805,
+            "pf": 1.2467939026406771,
+            "total_r": 10.49098192073291,
+            "sd": 1.2549454453413569,
+            "smallest_resolvable_r": 0.4004400578541946
+          }
+        },
+        "R1_asia_breakout_long": {
+          "pattern": "R1_asia_breakout",
+          "side": "right",
+          "direction": "long",
+          "train": {
+            "n": 16,
+            "mean_r": -0.7590823565236015,
+            "win_rate": 0.125,
+            "pf": 0.19039122685229595,
+            "total_r": -12.145317704377623,
+            "sd": 0.8538990220860565,
+            "smallest_resolvable_r": 0.5977293154602396,
+            "gross_mean_r": -0.6874999999999976,
+            "random_baseline_mean_r": -0.12176359426158545,
+            "edge_vs_random_r": -0.637318762262016,
+            "p_vs_random": 0.9850746268656716,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 12,
+            "mean_r": -0.4491289279963717,
+            "win_rate": 0.25,
+            "pf": 0.4437827785689509,
+            "total_r": -5.389547135956461,
+            "sd": 1.1352115897597514,
+            "smallest_resolvable_r": 0.9175806037089658
+          }
+        },
+        "R1_asia_breakout_short": {
+          "pattern": "R1_asia_breakout",
+          "side": "right",
+          "direction": "short",
+          "train": {
+            "n": 23,
+            "mean_r": -0.30764120963457414,
+            "win_rate": 0.30434782608695654,
+            "pf": 0.5852097570832087,
+            "total_r": -7.075747821595206,
+            "sd": 1.1726347797257375,
+            "smallest_resolvable_r": 0.6846315111928855,
+            "gross_mean_r": -0.23913043478260776,
+            "random_baseline_mean_r": -0.05112497968228572,
+            "edge_vs_random_r": -0.2565162299522884,
+            "p_vs_random": 0.835820895522388,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 17,
+            "mean_r": 0.39717896575820605,
+            "win_rate": 0.5882352941176471,
+            "pf": 1.9030879111725296,
+            "total_r": 6.752042417889503,
+            "sd": 1.2636998821400258,
+            "smallest_resolvable_r": 0.85817827416488
+          }
+        },
+        "R2_ny_opening_range_long": {
+          "pattern": "R2_ny_opening_range",
+          "side": "right",
+          "direction": "long",
+          "train": {
+            "n": 39,
+            "mean_r": -0.278733964663044,
+            "win_rate": 0.3076923076923077,
+            "pf": 0.6156174872293593,
+            "total_r": -10.870624621858717,
+            "sd": 1.1681957339939635,
+            "smallest_resolvable_r": 0.5237708732688097,
+            "gross_mean_r": -0.2307692307692244,
+            "random_baseline_mean_r": -0.06454690087237447,
+            "edge_vs_random_r": -0.21418706379066954,
+            "p_vs_random": 0.8656716417910447,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 25,
+            "mean_r": -0.04881637470425806,
+            "win_rate": 0.4,
+            "pf": 0.9223345505032514,
+            "total_r": -1.2204093676064514,
+            "sd": 1.2485047347899516,
+            "smallest_resolvable_r": 0.6991626514823729
+          }
+        },
+        "R2_ny_opening_range_short": {
+          "pattern": "R2_ny_opening_range",
+          "side": "right",
+          "direction": "short",
+          "train": {
+            "n": 40,
+            "mean_r": 0.07622818748247902,
+            "win_rate": 0.45,
+            "pf": 1.1320874074076706,
+            "total_r": 3.0491274992991606,
+            "sd": 1.2601867370999575,
+            "smallest_resolvable_r": 0.5579084512920348,
+            "gross_mean_r": 0.12500000000000117,
+            "random_baseline_mean_r": -0.04596570152833551,
+            "edge_vs_random_r": 0.12219388901081453,
+            "p_vs_random": 0.2835820895522388,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 34,
+            "mean_r": -0.16915675021575613,
+            "win_rate": 0.35294117647058826,
+            "pf": 0.7514526209179738,
+            "total_r": -5.751329507335709,
+            "sd": 1.2131532371926694,
+            "smallest_resolvable_r": 0.5825513784708721
+          }
+        },
+        "R3_ema_pullback_long": {
+          "pattern": "R3_ema_pullback",
+          "side": "right",
+          "direction": "long",
+          "train": {
+            "n": 486,
+            "mean_r": -0.19767640148345733,
+            "win_rate": 0.3497942386831276,
+            "pf": 0.7166225015516658,
+            "total_r": -96.07073112096026,
+            "sd": 1.1946989641593604,
+            "smallest_resolvable_r": 0.15173940747373546,
+            "gross_mean_r": -0.1250307163120442,
+            "random_baseline_mean_r": -0.12627076262216502,
+            "edge_vs_random_r": -0.07140563886129231,
+            "p_vs_random": 0.9303482587064676,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 382,
+            "mean_r": -0.15636622619280952,
+            "win_rate": 0.36649214659685864,
+            "pf": 0.769490156957701,
+            "total_r": -59.73189840565324,
+            "sd": 1.204771841236973,
+            "smallest_resolvable_r": 0.1725961715766207
+          }
+        },
+        "R3_ema_pullback_short": {
+          "pattern": "R3_ema_pullback",
+          "side": "right",
+          "direction": "short",
+          "train": {
+            "n": 626,
+            "mean_r": -0.020961793035402222,
+            "win_rate": 0.42012779552715657,
+            "pf": 0.9662930357075448,
+            "total_r": -13.12208244016179,
+            "sd": 1.23651891185937,
+            "smallest_resolvable_r": 0.1383794588072407,
+            "gross_mean_r": 0.0503194888178905,
+            "random_baseline_mean_r": -0.03421568465493481,
+            "edge_vs_random_r": 0.013253891619532589,
+            "p_vs_random": 0.39303482587064675,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 440,
+            "mean_r": -0.04476175862117649,
+            "win_rate": 0.4113636363636364,
+            "pf": 0.9289982598675824,
+            "total_r": -19.695173793317657,
+            "sd": 1.2291741357802437,
+            "smallest_resolvable_r": 0.1640760175788642
+          }
+        },
+        "R4_donchian_breakout_long": {
+          "pattern": "R4_donchian_breakout",
+          "side": "right",
+          "direction": "long",
+          "train": {
+            "n": 433,
+            "mean_r": -0.1109028853413904,
+            "win_rate": 0.3833718244803695,
+            "pf": 0.8316823841972565,
+            "total_r": -48.02094935282204,
+            "sd": 1.2161465689028061,
+            "smallest_resolvable_r": 0.16364396815748417,
+            "gross_mean_r": -0.04102754763892812,
+            "random_baseline_mean_r": -0.13421637473835463,
+            "edge_vs_random_r": 0.023313489396964232,
+            "p_vs_random": 0.3482587064676617,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 324,
+            "mean_r": -0.09293997433315694,
+            "win_rate": 0.39197530864197533,
+            "pf": 0.8576218365981828,
+            "total_r": -30.112551683942847,
+            "sd": 1.2234073988894745,
+            "smallest_resolvable_r": 0.19030781760502935
+          }
+        },
+        "R4_donchian_breakout_short": {
+          "pattern": "R4_donchian_breakout",
+          "side": "right",
+          "direction": "short",
+          "train": {
+            "n": 491,
+            "mean_r": -0.0751109261181489,
+            "win_rate": 0.3971486761710794,
+            "pf": 0.8833524192850065,
+            "total_r": -36.87946472401111,
+            "sd": 1.224855090822536,
+            "smallest_resolvable_r": 0.15477542201847036,
+            "gross_mean_r": -0.0071283095723043526,
+            "random_baseline_mean_r": -0.027834199987359323,
+            "edge_vs_random_r": -0.04727672613078958,
+            "p_vs_random": 0.8159203980099502,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 377,
+            "mean_r": -0.11816687889069122,
+            "win_rate": 0.3819628647214854,
+            "pf": 0.821691526657189,
+            "total_r": -44.54891334179059,
+            "sd": 1.215494242416886,
+            "smallest_resolvable_r": 0.17528318751553107
+          }
+        }
+      }
+    },
+    "30m": {
+      "bars": 32564,
+      "bar_minutes": 30,
+      "from": "2024-01-02T07:00:00+08:00",
+      "to": "2026-10-03T04:30:00+08:00",
+      "holdout_from": "2026-01-01",
+      "hold_bars": 8,
+      "patterns": {
+        "L1_prior_day_sweep_long": {
+          "pattern": "L1_prior_day_sweep",
+          "side": "left",
+          "direction": "long",
+          "train": {
+            "n": 338,
+            "mean_r": -0.025545648718343653,
+            "win_rate": 0.46153846153846156,
+            "pf": 0.9525312965519883,
+            "total_r": -8.634429266800154,
+            "sd": 1.1133970937529158,
+            "smallest_resolvable_r": 0.16957029064684823,
+            "gross_mean_r": 0.03649282023015183,
+            "random_baseline_mean_r": -0.02800393338693576,
+            "edge_vs_random_r": 0.002458284668592107,
+            "p_vs_random": 0.5422885572139303,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 166,
+            "mean_r": -0.21510902142053304,
+            "win_rate": 0.3373493975903614,
+            "pf": 0.6516131546747973,
+            "total_r": -35.708097555808486,
+            "sd": 1.0646080824215254,
+            "smallest_resolvable_r": 0.2313629143959498
+          }
+        },
+        "L1_prior_day_sweep_short": {
+          "pattern": "L1_prior_day_sweep",
+          "side": "left",
+          "direction": "short",
+          "train": {
+            "n": 456,
+            "mean_r": -0.14950758471339748,
+            "win_rate": 0.3793859649122807,
+            "pf": 0.7592795533592273,
+            "total_r": -68.17545862930925,
+            "sd": 1.1332687935168786,
+            "smallest_resolvable_r": 0.1485964861802698,
+            "gross_mean_r": -0.08308316371938936,
+            "random_baseline_mean_r": -0.1285738215309426,
+            "edge_vs_random_r": -0.02093376318245488,
+            "p_vs_random": 0.6368159203980099,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 133,
+            "mean_r": 0.10923739391264126,
+            "win_rate": 0.48120300751879697,
+            "pf": 1.215624040973385,
+            "total_r": 14.528573390381288,
+            "sd": 1.1792285436524728,
+            "smallest_resolvable_r": 0.286305831433571
+          }
+        },
+        "L2_bollinger_reentry_long": {
+          "pattern": "L2_bollinger_reentry",
+          "side": "left",
+          "direction": "long",
+          "train": {
+            "n": 636,
+            "mean_r": 0.04198563071341941,
+            "win_rate": 0.48742138364779874,
+            "pf": 1.0822461147160445,
+            "total_r": 26.702861133734743,
+            "sd": 1.1272917800293631,
+            "smallest_resolvable_r": 0.1251600747207042,
+            "gross_mean_r": 0.10611056816079702,
+            "random_baseline_mean_r": -0.017498239724472044,
+            "edge_vs_random_r": 0.05948387043789145,
+            "p_vs_random": 0.10945273631840796,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 268,
+            "mean_r": -0.08512704658428107,
+            "win_rate": 0.39925373134328357,
+            "pf": 0.8488542170276439,
+            "total_r": -22.814048484587325,
+            "sd": 1.1059461335983654,
+            "smallest_resolvable_r": 0.18915795448160294
+          }
+        },
+        "L2_bollinger_reentry_short": {
+          "pattern": "L2_bollinger_reentry",
+          "side": "left",
+          "direction": "short",
+          "train": {
+            "n": 760,
+            "mean_r": -0.16709980389679296,
+            "win_rate": 0.375,
+            "pf": 0.7262556247600771,
+            "total_r": -126.99585096156265,
+            "sd": 1.1017929452003814,
+            "smallest_resolvable_r": 0.11190544599942935,
+            "gross_mean_r": -0.09886225486409156,
+            "random_baseline_mean_r": -0.12756764545384863,
+            "edge_vs_random_r": -0.03953215844294433,
+            "p_vs_random": 0.8507462686567164,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 229,
+            "mean_r": -0.014859477584875559,
+            "win_rate": 0.44541484716157204,
+            "pf": 0.9714195394684916,
+            "total_r": -3.402820366936503,
+            "sd": 1.0972111235984356,
+            "smallest_resolvable_r": 0.20301610534802092
+          }
+        },
+        "L3_asia_extreme_fade_long": {
+          "pattern": "L3_asia_extreme_fade",
+          "side": "left",
+          "direction": "long",
+          "train": {
+            "n": 107,
+            "mean_r": 0.09203952293442055,
+            "win_rate": 0.4766355140186916,
+            "pf": 1.1776144500867969,
+            "total_r": 9.848228953983,
+            "sd": 1.1803598851329415,
+            "smallest_resolvable_r": 0.3195071519258535,
+            "gross_mean_r": 0.1700379198719704,
+            "random_baseline_mean_r": -0.005995686002230533,
+            "edge_vs_random_r": 0.09803520893665109,
+            "p_vs_random": 0.1890547263681592,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 38,
+            "mean_r": -0.18384927993742328,
+            "win_rate": 0.42105263157894735,
+            "pf": 0.6910178908170588,
+            "total_r": -6.9862726376220845,
+            "sd": 1.0782681047018292,
+            "smallest_resolvable_r": 0.48977091605317286
+          }
+        },
+        "L3_asia_extreme_fade_short": {
+          "pattern": "L3_asia_extreme_fade",
+          "side": "left",
+          "direction": "short",
+          "train": {
+            "n": 131,
+            "mean_r": -0.1740884152911147,
+            "win_rate": 0.37404580152671757,
+            "pf": 0.723765796683551,
+            "total_r": -22.80558240313603,
+            "sd": 1.1282878214976617,
+            "smallest_resolvable_r": 0.27602110108265054,
+            "gross_mean_r": -0.09722534852858257,
+            "random_baseline_mean_r": -0.1382823162908725,
+            "edge_vs_random_r": -0.0358060990002422,
+            "p_vs_random": 0.6169154228855721,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 48,
+            "mean_r": -0.13009425163071484,
+            "win_rate": 0.3541666666666667,
+            "pf": 0.7752674709566634,
+            "total_r": -6.244524078274312,
+            "sd": 1.0993243815934315,
+            "smallest_resolvable_r": 0.44428665934778055
+          }
+        },
+        "L4_rsi_exhaustion_long": {
+          "pattern": "L4_rsi_exhaustion",
+          "side": "left",
+          "direction": "long",
+          "train": {
+            "n": 128,
+            "mean_r": -0.08300861926679544,
+            "win_rate": 0.4140625,
+            "pf": 0.8519638277491824,
+            "total_r": -10.625103266149816,
+            "sd": 1.0994467165969017,
+            "smallest_resolvable_r": 0.27209918010063366,
+            "gross_mean_r": -0.03051708655686132,
+            "random_baseline_mean_r": -0.03065529591243182,
+            "edge_vs_random_r": -0.052353323354363615,
+            "p_vs_random": 0.7114427860696517,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 64,
+            "mean_r": 0.08556212365414122,
+            "win_rate": 0.453125,
+            "pf": 1.1644521642662138,
+            "total_r": 5.475975913865038,
+            "sd": 1.1851865296889925,
+            "smallest_resolvable_r": 0.41481528539114737
+          }
+        },
+        "L4_rsi_exhaustion_short": {
+          "pattern": "L4_rsi_exhaustion",
+          "side": "left",
+          "direction": "short",
+          "train": {
+            "n": 234,
+            "mean_r": -0.260342474562024,
+            "win_rate": 0.3333333333333333,
+            "pf": 0.6078346957972104,
+            "total_r": -60.920139047513615,
+            "sd": 1.0874372484619472,
+            "smallest_resolvable_r": 0.19904639101541435,
+            "gross_mean_r": -0.19819178638008564,
+            "random_baseline_mean_r": -0.13080472384208344,
+            "edge_vs_random_r": -0.12953775071994053,
+            "p_vs_random": 0.9651741293532339,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 64,
+            "mean_r": 0.23346332080053914,
+            "win_rate": 0.546875,
+            "pf": 1.5651510201623804,
+            "total_r": 14.941652531234505,
+            "sd": 1.1173080766058074,
+            "smallest_resolvable_r": 0.3910578268120326
+          }
+        },
+        "R1_asia_breakout_long": {
+          "pattern": "R1_asia_breakout",
+          "side": "right",
+          "direction": "long",
+          "train": {
+            "n": 158,
+            "mean_r": -0.0545933770876812,
+            "win_rate": 0.4240506329113924,
+            "pf": 0.9100382018419448,
+            "total_r": -8.62575357985363,
+            "sd": 1.1899133636641597,
+            "smallest_resolvable_r": 0.26506038832029866,
+            "gross_mean_r": 0.02432558275519787,
+            "random_baseline_mean_r": -0.006237014858055856,
+            "edge_vs_random_r": -0.048356362229625346,
+            "p_vs_random": 0.6865671641791045,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 27,
+            "mean_r": -0.24041926070468536,
+            "win_rate": 0.3333333333333333,
+            "pf": 0.6153513155336301,
+            "total_r": -6.491320039026505,
+            "sd": 1.0487432874596705,
+            "smallest_resolvable_r": 0.5651260713706102
+          }
+        },
+        "R1_asia_breakout_short": {
+          "pattern": "R1_asia_breakout",
+          "side": "right",
+          "direction": "short",
+          "train": {
+            "n": 105,
+            "mean_r": -0.12936941862329604,
+            "win_rate": 0.3904761904761905,
+            "pf": 0.7983548581348582,
+            "total_r": -13.583788955446083,
+            "sd": 1.1810095708982786,
+            "smallest_resolvable_r": 0.32271325138991286,
+            "gross_mean_r": -0.05485122894489298,
+            "random_baseline_mean_r": -0.14236041037783015,
+            "edge_vs_random_r": 0.01299099175453411,
+            "p_vs_random": 0.4427860696517413,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 38,
+            "mean_r": 0.1571414045400962,
+            "win_rate": 0.47368421052631576,
+            "pf": 1.2910183330219334,
+            "total_r": 5.971373372523655,
+            "sd": 1.2638410876860433,
+            "smallest_resolvable_r": 0.5740618725180601
+          }
+        },
+        "R2_ny_opening_range_long": {
+          "pattern": "R2_ny_opening_range",
+          "side": "right",
+          "direction": "long",
+          "train": {
+            "n": 226,
+            "mean_r": 0.03568089297759644,
+            "win_rate": 0.4690265486725664,
+            "pf": 1.0736232845363636,
+            "total_r": 8.063881812936796,
+            "sd": 1.0904951508190552,
+            "smallest_resolvable_r": 0.2031082435576801,
+            "gross_mean_r": 0.09104844488064658,
+            "random_baseline_mean_r": -0.015362736162546553,
+            "edge_vs_random_r": 0.051043629140142995,
+            "p_vs_random": 0.25870646766169153,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 86,
+            "mean_r": -0.2721061021028421,
+            "win_rate": 0.313953488372093,
+            "pf": 0.5450572834808762,
+            "total_r": -23.40112478084442,
+            "sd": 0.9788374860238241,
+            "smallest_resolvable_r": 0.29554212977360633
+          }
+        },
+        "R2_ny_opening_range_short": {
+          "pattern": "R2_ny_opening_range",
+          "side": "right",
+          "direction": "short",
+          "train": {
+            "n": 195,
+            "mean_r": -0.05479868395700145,
+            "win_rate": 0.39487179487179486,
+            "pf": 0.8991833000451047,
+            "total_r": -10.685743371615283,
+            "sd": 1.1079284583794813,
+            "smallest_resolvable_r": 0.22215313355679508,
+            "gross_mean_r": 0.0016438627660679236,
+            "random_baseline_mean_r": -0.1414767058341361,
+            "edge_vs_random_r": 0.08667802187713465,
+            "p_vs_random": 0.14427860696517414,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 78,
+            "mean_r": 0.09395004213859867,
+            "win_rate": 0.47435897435897434,
+            "pf": 1.1934574420301582,
+            "total_r": 7.328103286810697,
+            "sd": 1.1319146298904927,
+            "smallest_resolvable_r": 0.3588594632104397
+          }
+        },
+        "R3_ema_pullback_long": {
+          "pattern": "R3_ema_pullback",
+          "side": "right",
+          "direction": "long",
+          "train": {
+            "n": 832,
+            "mean_r": 0.005778041852361531,
+            "win_rate": 0.4543269230769231,
+            "pf": 1.0108216512110797,
+            "total_r": 4.807330821164793,
+            "sd": 1.1355546642748249,
+            "smallest_resolvable_r": 0.11023116914210092,
+            "gross_mean_r": 0.07816923787680799,
+            "random_baseline_mean_r": -0.022558387024868592,
+            "edge_vs_random_r": 0.028336428877230122,
+            "p_vs_random": 0.21890547263681592,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 254,
+            "mean_r": -0.05016497766397978,
+            "win_rate": 0.41732283464566927,
+            "pf": 0.9119703332428174,
+            "total_r": -12.741904326650864,
+            "sd": 1.1437589529588459,
+            "smallest_resolvable_r": 0.20094429451957554
+          }
+        },
+        "R3_ema_pullback_short": {
+          "pattern": "R3_ema_pullback",
+          "side": "right",
+          "direction": "short",
+          "train": {
+            "n": 554,
+            "mean_r": -0.10711083236651307,
+            "win_rate": 0.3844765342960289,
+            "pf": 0.8185185893101143,
+            "total_r": -59.33940113104824,
+            "sd": 1.1264003829282938,
+            "smallest_resolvable_r": 0.13399726632309295,
+            "gross_mean_r": -0.03990179191891939,
+            "random_baseline_mean_r": -0.13938719574473452,
+            "edge_vs_random_r": 0.03227636337822144,
+            "p_vs_random": 0.23383084577114427,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 265,
+            "mean_r": 0.05420823661779259,
+            "win_rate": 0.4641509433962264,
+            "pf": 1.1029899007934751,
+            "total_r": 14.365182703715035,
+            "sd": 1.1645881252517905,
+            "smallest_resolvable_r": 0.20031222357019463
+          }
+        },
+        "R4_donchian_breakout_long": {
+          "pattern": "R4_donchian_breakout",
+          "side": "right",
+          "direction": "long",
+          "train": {
+            "n": 767,
+            "mean_r": -0.036132260360973396,
+            "win_rate": 0.43285528031290743,
+            "pf": 0.9364338725903902,
+            "total_r": -27.713443696866594,
+            "sd": 1.1520284336133122,
+            "smallest_resolvable_r": 0.11647254027220291,
+            "gross_mean_r": 0.03108941385019388,
+            "random_baseline_mean_r": -0.028086881493035093,
+            "edge_vs_random_r": -0.008045378867938303,
+            "p_vs_random": 0.6069651741293532,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 214,
+            "mean_r": -0.014587158369016102,
+            "win_rate": 0.4252336448598131,
+            "pf": 0.9733643525553409,
+            "total_r": -3.1216518909694457,
+            "sd": 1.145446949448582,
+            "smallest_resolvable_r": 0.21924319614298682
+          }
+        },
+        "R4_donchian_breakout_short": {
+          "pattern": "R4_donchian_breakout",
+          "side": "right",
+          "direction": "short",
+          "train": {
+            "n": 413,
+            "mean_r": -0.12351758578216329,
+            "win_rate": 0.3728813559322034,
+            "pf": 0.8001896631234492,
+            "total_r": -51.01276292803344,
+            "sd": 1.1528712420866114,
+            "smallest_resolvable_r": 0.1588414385229286,
+            "gross_mean_r": -0.06087854136817662,
+            "random_baseline_mean_r": -0.12766447846133142,
+            "edge_vs_random_r": 0.004146892679168124,
+            "p_vs_random": 0.4626865671641791,
+            "p_holm": 1.0
+          },
+          "holdout": {
+            "n": 198,
+            "mean_r": 0.08431213344566922,
+            "win_rate": 0.45454545454545453,
+            "pf": 1.1584955895566562,
+            "total_r": 16.693802422242506,
+            "sd": 1.193812113277656,
+            "smallest_resolvable_r": 0.23755349122848132
+          }
+        }
+      }
+    }
+  },
+  "verdicts": {
+    "L1_prior_day_sweep_long": {
+      "verdict": "no_evidence",
+      "cross_tf_sign_agrees": [
+        "5m",
+        "30m"
+      ],
+      "other_tf_train_mean_r": {
+        "5m": -0.2320516306869586,
+        "30m": -0.025545648718343653
+      }
+    },
+    "L1_prior_day_sweep_short": {
+      "verdict": "no_evidence",
+      "cross_tf_sign_agrees": [
+        "5m"
+      ],
+      "other_tf_train_mean_r": {
+        "5m": 0.19508842058086262,
+        "30m": -0.14950758471339748
+      }
+    },
+    "L2_bollinger_reentry_long": {
+      "verdict": "no_evidence",
+      "cross_tf_sign_agrees": [
+        "5m"
+      ],
+      "other_tf_train_mean_r": {
+        "5m": -0.11842530316841907,
+        "30m": 0.04198563071341941
+      }
+    },
+    "L2_bollinger_reentry_short": {
+      "verdict": "no_evidence",
+      "cross_tf_sign_agrees": [
+        "5m",
+        "30m"
+      ],
+      "other_tf_train_mean_r": {
+        "5m": -0.00249325377475386,
+        "30m": -0.16709980389679296
+      }
+    },
+    "L3_asia_extreme_fade_long": {
+      "verdict": "no_evidence",
+      "cross_tf_sign_agrees": [
+        "5m"
+      ],
+      "other_tf_train_mean_r": {
+        "5m": -0.1575349270081653,
+        "30m": 0.09203952293442055
+      }
+    },
+    "L3_asia_extreme_fade_short": {
+      "verdict": "no_evidence",
+      "cross_tf_sign_agrees": [
+        "30m"
+      ],
+      "other_tf_train_mean_r": {
+        "5m": 0.12115444051847729,
+        "30m": -0.1740884152911147
+      }
+    },
+    "L4_rsi_exhaustion_long": {
+      "verdict": "no_evidence",
+      "cross_tf_sign_agrees": [
+        "5m",
+        "30m"
+      ],
+      "other_tf_train_mean_r": {
+        "5m": -0.05634211759068755,
+        "30m": -0.08300861926679544
+      }
+    },
+    "L4_rsi_exhaustion_short": {
+      "verdict": "no_evidence",
+      "cross_tf_sign_agrees": [
+        "5m",
+        "30m"
+      ],
+      "other_tf_train_mean_r": {
+        "5m": -0.2595534035474614,
+        "30m": -0.260342474562024
+      }
+    },
+    "R1_asia_breakout_long": {
+      "verdict": "underpowered",
+      "cross_tf_sign_agrees": [
+        "5m",
+        "30m"
+      ],
+      "other_tf_train_mean_r": {
+        "5m": -0.7590823565236015,
+        "30m": -0.0545933770876812
+      }
+    },
+    "R1_asia_breakout_short": {
+      "verdict": "underpowered",
+      "cross_tf_sign_agrees": [
+        "5m",
+        "30m"
+      ],
+      "other_tf_train_mean_r": {
+        "5m": -0.30764120963457414,
+        "30m": -0.12936941862329604
+      }
+    },
+    "R2_ny_opening_range_long": {
+      "verdict": "no_evidence",
+      "cross_tf_sign_agrees": [
+        "5m"
+      ],
+      "other_tf_train_mean_r": {
+        "5m": -0.278733964663044,
+        "30m": 0.03568089297759644
+      }
+    },
+    "R2_ny_opening_range_short": {
+      "verdict": "no_evidence",
+      "cross_tf_sign_agrees": [
+        "5m"
+      ],
+      "other_tf_train_mean_r": {
+        "5m": 0.07622818748247902,
+        "30m": -0.05479868395700145
+      }
+    },
+    "R3_ema_pullback_long": {
+      "verdict": "no_evidence",
+      "cross_tf_sign_agrees": [
+        "5m"
+      ],
+      "other_tf_train_mean_r": {
+        "5m": -0.19767640148345733,
+        "30m": 0.005778041852361531
+      }
+    },
+    "R3_ema_pullback_short": {
+      "verdict": "no_evidence",
+      "cross_tf_sign_agrees": [
+        "5m",
+        "30m"
+      ],
+      "other_tf_train_mean_r": {
+        "5m": -0.020961793035402222,
+        "30m": -0.10711083236651307
+      }
+    },
+    "R4_donchian_breakout_long": {
+      "verdict": "no_evidence",
+      "cross_tf_sign_agrees": [],
+      "other_tf_train_mean_r": {
+        "5m": -0.1109028853413904,
+        "30m": -0.036132260360973396
+      }
+    },
+    "R4_donchian_breakout_short": {
+      "verdict": "no_evidence",
+      "cross_tf_sign_agrees": [
+        "5m",
+        "30m"
+      ],
+      "other_tf_train_mean_r": {
+        "5m": -0.0751109261181489,
+        "30m": -0.12351758578216329
+      }
+    }
+  },
+  "survivors": []
+}

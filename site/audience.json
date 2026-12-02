@@ -299,6 +299,16 @@
    "audience": "lab",
    "group": "strategy"
   },
+  "RS-XAUUSD-20261101-001": {
+   "audience": "viewer",
+   "series": "research",
+   "why": "channel decision 2026-12-02: published for viewers (left-side/right-side concept film)"
+  },
+  "RS-XAUUSD-20261101-004": {
+   "audience": "viewer",
+   "series": "research",
+   "why": "channel decision 2026-12-02: published for viewers (left-side/right-side concept film)"
+  },
   "RS-XAUUSD-20261102-001": {
    "audience": "viewer",
    "series": "event",
