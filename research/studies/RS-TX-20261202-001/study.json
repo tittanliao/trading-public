@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "id": "RS-TX-20261202-001",
+  "revision": 1,
+  "title": "TAIEX: days up 1.5-3% on thin trading value (bottom 20% of the past year's weekday value ratios) versus the same rallies on normal value — excess return 1, 5 and 20 sessions later and the give-back share (1998-2026, discovery/validation split at 2015-06-01; pre-registered)",
+  "market": "TX",
+  "strategy": "none — descriptive event study on the TAIEX cash index",
+  "status": "confirmed",
+  "created_on": "2026-12-02",
+  "question": "After TAIEX rises 1.5% to 3% in one session on thin trading value (value divided by the median of the previous 20 weekday sessions, ranked in the bottom 20% of the previous 250 weekday sessions), does the index's same-year excess return 1, 5 and 20 sessions later, or the share that gives back the whole rise within 20 sessions, differ from rallies of the same size on normal value (30-70%)?",
+  "hypothesis": "Pre-registered, two-sided in discovery (1998-07-14 to 2015-05-29), one-sided in the discovery direction in validation (2015-06-01 to 2026-11-23). No direction assumed. The most likely outcome is not distinguishable; the smallest resolvable difference is reported.",
+  "headline": {
+    "thin_events_discovery": 25,
+    "thin_giveback_discovery": 17,
+    "normal_events_discovery": 117,
+    "normal_giveback_discovery": 48,
+    "thin_events_validation": 25,
+    "thin_giveback_validation": 10,
+    "normal_events_validation": 63,
+    "normal_giveback_validation": 28
+  },
+  "card_metrics": [
+    "thin_events_discovery",
+    "thin_giveback_discovery",
+    "normal_events_discovery",
+    "normal_giveback_discovery",
+    "thin_events_validation",
+    "thin_giveback_validation",
+    "normal_events_validation",
+    "normal_giveback_validation"
+  ],
+  "findings": [
+    {
+      "tone": "warn",
+      "title": "Thin-value rallies of 1.5-3%: whole rise given back within 20 sessions 17 of 25 (68%) in 1998-2015 against 48 of 117 (41%) on normal value; from 2015 on, 10 of 25 (40%) against 28 of 63 (44%)",
+      "detail": "Give-back means a close at or below the previous day's close within the next 20 sessions, before a close at least as far above the event close as the event day rose. S1+S2 pooled, all 200-day regimes. 1998-07-14 to 2015-05-29 and 2015-06-01 to 2026-11-23. Read this together with the next item.",
+      "title_zh": "成交很少的大漲（漲 1.5%–3%）：1998–2015 年 25 次裡 17 次（68%）在 20 個交易日內全部吐回，成交正常的 117 次裡 48 次（41%）；2015 年之後，成交很少的 25 次裡 10 次（40%），成交正常的 63 次裡 28 次（44%）",
+      "detail_zh": "「全部吐回」是指 20 個交易日內，收盤先跌回大漲前一天的收盤，而不是先再漲一段（和大漲當天同樣的漲幅）。「成交很少」是當天成交金額相對前 20 個平日的中位數（量比），排在過去一年最低兩成，不是成交金額本身最低。1998-07-14～2015-05-29 是探索段，2015-06-01～2026-11-23 是驗證段。早期看到的差距，在 2015 年之後的資料裡沒有看到（點估計反方向、區間很寬），一定要和下一條一起看。"
+    },
+    {
+      "tone": "warn",
+      "title": "The 1998-2015 gap was not seen in the data after 2015, so it is not counted as separable",
+      "detail": "Pre-registered primary tests, stratified by rally size (1.5-2%, 2-3%) and by previous close above or below its 200-day mean. Give-back share, thin minus normal: 1998-2015 +28.0 points (95% interval +6.3 to +47.1; smallest resolvable about 20.5); after 2015 -7.0 (-31.3 to +20.6; about 26.2). Next-session excess return over the same-year average, thin minus normal: 1998-2015 -1.0 points (-2.0 to -0.2); after 2015 +0.1 (-1.0 to +0.9). 5-session excess: -2.0 (-3.6 to -0.5), then +1.6 (-1.3 to +4.0). The earlier segment passed its correction by a small margin; the later segment did not.",
+      "title_zh": "1998–2015 年的差距，2015 年之後的資料裡沒有看到，所以不算分得出",
+      "detail_zh": "事先登記的主要檢定，依漲幅（1.5%–2%、2%–3%）和前一天收盤在 200 日均線上或下分層後估計。20 天內全部吐回的比例，成交很少減成交正常：1998–2015 年多 28.0 個百分點（95% 區間 +6.3 到 +47.1，這份資料能分辨的最小差距約 20.5）；2015 年之後 −7.0（−31.3 到 +20.6，約 26.2）。隔天扣掉同年平均後的報酬差：1998–2015 年 −1.0 個百分點（−2.0 到 −0.2），2015 年之後 +0.1（−1.0 到 +0.9）。5 個交易日：−2.0（−3.6 到 −0.5），之後 +1.6（−1.3 到 +4.0）。早期那段只是剛好過關，驗證段沒有過，所以不能說「量縮大漲比較會被吐回」。"
+    },
+    {
+      "tone": "warn",
+      "title": "Two reasons to be careful with the 1998-2015 gap: removing a few episodes could make it fail, and the two groups are not the same kind of day",
+      "detail": "Removing any one of the 61 episodes could move the 1998-2015 results across the pass line (4 episodes for the next-session test, 8 for the 5-session test), though the direction of the difference did not change. Before the thin-value rallies, the previous 5 sessions were down in 24 of 25 cases (96%); for normal-value rallies 72% (1998-2015). After 2015: 22 of 26 (85%) against 67%. The groups were not matched.",
+      "title_zh": "早期的差距有兩個要小心：拿掉少數幾段行情就可能不再過關，而且兩組不是同一種日子",
+      "detail_zh": "61 段行情裡拿掉任何一段，1998–2015 年的結果就可能不再過關（隔天那項有 4 段、5 日那項有 8 段會讓它翻過去），但差的方向不變，所以不能說是「少數行情造成的」。另外，成交很少的大漲，前 5 個交易日在跌的占 25 次中 24 次（96%），成交正常的是 72%（1998–2015）；2015 年之後 26 次中 22 次（85%）對 67%。兩組沒有配對，早期的差距可能來自這一點。"
+    },
+    {
+      "tone": "info",
+      "title": "20 sessions later the index return cannot be told apart between the two groups (about 3 points cannot be resolved)",
+      "detail": "Excess return over the same-year average 20 sessions later, thin minus normal, 1998-2015: -0.6 points (95% interval -3.9 to +2.5); the smallest difference this sample can resolve is about 3.2 points. It did not pass in 1998-2015, so it was not carried to 2015 onward.",
+      "title_zh": "20 個交易日後的漲跌，兩組分不出差別：比約 3 個百分點小的差，這份資料看不出來",
+      "detail_zh": "20 個交易日後扣掉同年平均的報酬，成交很少減成交正常，1998–2015 年差 −0.6 個百分點（95% 區間 −3.9 到 +2.5），這份資料能分辨的最小差距約 3.2 個百分點。探索段沒有過，所以沒有帶到 2015 年之後再驗。這是「分不出」，不是「沒有差別」。"
+    },
+    {
+      "tone": "info",
+      "title": "Three outcomes within 20 sessions, thin / normal: 1998-2015 rose another leg 8 / 67, gave back 17 / 48, stayed in between 0 / 2; from 2015 15 / 34, 10 / 28, 0 / 1",
+      "detail": "Counts of events (S1+S2, all regimes). Thin: 25 and 25; normal: 117 and 63. Closes only; the window must be complete.",
+      "title_zh": "20 個交易日內三種下場，成交很少／成交正常：1998–2015 年再漲一段 8／67 次、全部吐回 17／48 次、還在中間 0／2 次；2015 年之後 15／34、10／28、0／1",
+      "detail_zh": "次數。成交很少：兩段各 25 次；成交正常：117 次與 63 次。只看收盤價，要 20 個交易日的窗口完整。「再漲一段」是收盤先漲到大漲當天收盤再加一次同樣的漲幅，「全部吐回」是先跌回大漲前一天收盤。不能拿「本來就一半一半」解讀，台股長期往上、只看收盤，兩邊並不對稱。"
+    },
+    {
+      "tone": "info",
+      "title": "Rallies of 3% or more, including 2026-11-24 (+8.99%), are listed only and are not tested",
+      "detail": "2026-11-24 closed up 8.99% on a value ratio in the lowest tenth of the past year, with the previous close below its 200-day mean. Since 1998 that cell (3% or more, lowest 10%, below the 200-day mean) had 0 events in 1998-2015 and 2 after 2015 (2020-03-24, 2025-04-10). Two events are a list, not evidence, and this says nothing about what follows 2026-11-24.",
+      "title_zh": "漲 3% 以上（包含 11/24 漲 8.99%）只列出來，沒有檢定",
+      "detail_zh": "11/24 漲 8.99%，量比是過去一年最低一成，前一天收盤在 200 日均線之下。1998 年以來這一格（漲 3% 以上、量比最低一成、200 日均線之下）：1998–2015 年 0 次，2015 年之後 2 次（2020-03-24、2025-04-10）。2 次只是一張清單，不是證據，也不能拿 1.5%–3% 的結果去推 11/24 之後會怎麼走。這一段部分在設計前就看過，不進任何檢定。"
+    }
+  ],
+  "policy_impacts": [],
+  "theme": "market_structure",
+  "card_summary": "TAIEX rallies of 1.5-3% on thin trading value: 1998-2015 the whole rise was given back within 20 sessions 17 of 25 times (68%) against 48 of 117 (41%) on normal value; from 2015 it was 10 of 25 (40%) against 28 of 63 (44%). The earlier gap was not seen in the later data, so it is not counted as separable.",
+  "title_zh": "台股成交很少的大漲（漲 1.5%–3%），之後怎麼走（事先登記）",
+  "question_zh": "加權指數一天漲 1.5% 到 3%、成交金額的量比排在過去一年最低兩成的日子，之後 1、5、20 個交易日，和漲幅一樣、成交金額正常的日子走得不一樣嗎？",
+  "hypothesis_zh": "事先登記：探索段雙尾、驗證段照探索段方向單尾；不預設方向。最可能是分不出，會附這份資料能分辨的最小差距。",
+  "card_summary_zh": "加權指數一天漲 1.5%–3%：1998–2015 年，成交很少的 25 次裡有 17 次（68%）在 20 個交易日內全部吐回，成交正常的 117 次裡 48 次（41%）；2015 年之後，成交很少的 25 次裡 10 次（40%），成交正常的 63 次裡 28 次（44%）。早期的差距在 2015 年之後的資料裡沒有看到，所以不算分得出。",
+  "limitations_zh": [
+    "只是描述，不是預測、也不是買賣規則：沒有扣交易成本，加權指數是價格指數、不含股息。",
+    "成交金額是全市場（證交所 FMTQIK，含 ETF、權證）；量比是當天金額除以前 20 個平日金額的中位數，「成交很少」是量比排在過去一年（250 個平日）最低兩成，不是金額本身最低。",
+    "同年基準用事件之後的交易日算（扣掉同年平均），不是可以事先拿來交易的基準。",
+    "2015 年之後成交很少的大漲只有 25–26 次（14–15 段行情），只比最低門檻（20 次、10 段）多一點，區間很寬，份量輕。",
+    "早期那段剛好過關，拿掉其中任何一段行情就可能不再過關；兩組沒有配對，成交很少的大漲幾乎都是前 5 天在跌的反彈日。",
+    "漲 3% 以上（包含 11/24）部分在設計前就看過，只列出來，不進主要、次要檢定與驗證；漲 1.5%–3% 的子集（大跌後反彈）也在舊研究 RS-TX-20261113-001 看過走勢，但沒有分成交多寡。",
+    "週六曾是交易日：2001 年起證交所官方頁是平日 9:00–13:30，2000 年以前週六的官方原文沒有核到；本研究不把週六當事件，也不放進量比與排名視窗。",
+    "「分不出」是沒有證據，不是證明沒有差別：比這份資料能分辨的最小差距小的差，看不出來。",
+    "`results.json` 的 `groups` 也列了漲 3% 以上那一層各格之後的報酬；11/24 所在那一格只有 2 次，只是列出，不拿來推 11/24 之後。"
+  ],
+  "interpretation_zh": "這份研究問的是：台股一天漲 1.5% 到 3%，但成交金額相對前一個月很少（排在過去一年最低兩成）時，之後走得和成交正常的大漲不一樣嗎？1998–2015 年看起來不一樣：成交很少的 25 次裡有 17 次（68%）在 20 個交易日內全部吐回，成交正常的 117 次裡 48 次（41%）。但 2015 年之後再驗，成交很少的 25 次裡 10 次（40%），成交正常的 63 次裡 28 次（44%），差距沒有看到，所以不算分得出。早期那段本來就是剛好過關，而且成交很少的大漲幾乎都是前幾天先跌的反彈日，兩組不是同一種日子。\n\n實務上的意思：不能因為「量縮大漲」就當作它一定會被吐回，也不能反過來當作它比較安全。11/24 漲 8.99% 屬於漲 3% 以上，這份研究只把這一類列出來（0 次和 2 次），不拿 1.5%–3% 的結果去推它之後的走勢。",
+  "presentation": [
+    {
+      "type": "metrics",
+      "source": "headline",
+      "keys": [
+        "thin_events_discovery",
+        "thin_giveback_discovery",
+        "normal_events_discovery",
+        "normal_giveback_discovery",
+        "thin_events_validation",
+        "thin_giveback_validation",
+        "normal_events_validation",
+        "normal_giveback_validation"
+      ]
+    },
+    {
+      "type": "findings",
+      "source": "findings"
+    },
+    {
+      "type": "interpretation",
+      "source": "interpretation_zh"
+    },
+    {
+      "type": "limitations",
+      "source": "limitations_zh"
+    },
+    {
+      "type": "evidence_links"
+    }
+  ],
+  "public_release": {
+    "status": "reviewed",
+    "raw_csv_included": false,
+    "private_conversation_included": false,
+    "aggregate_results_included": true,
+    "method_included": true,
+    "charts_included": false
+  }
+}

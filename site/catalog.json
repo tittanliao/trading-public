@@ -31,6 +31,7 @@
     "/research/",
     "/research/null-results/",
     "/research/backlog/",
+    "/research/studies/RS-TX-20261202-001/",
     "/research/studies/RS-TX-20261125-001/",
     "/research/studies/RS-TX-20261124-001/",
     "/research/studies/RS-TX-20261121-001/",
@@ -128,6 +129,7 @@
     "2026-W34"
   ],
   "published_studies": [
+    "RS-TX-20261202-001",
     "RS-TX-20261125-001",
     "RS-TX-20261124-001",
     "RS-TX-20261121-001",
