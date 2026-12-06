@@ -2819,20 +2819,6 @@
       ]
     },
     {
-      "id": "RS-XAUUSD-20260816-001",
-      "market": "XAUUSD",
-      "status": "confirmed",
-      "revision": 1,
-      "theme": "strategy_diagnostics",
-      "title": "Live S1 trades — signal-delay and discretionary execution study",
-      "title_zh": null,
-      "summary_zh": null,
-      "superseded_by": null,
-      "visibility": "private",
-      "url": null,
-      "claims": []
-    },
-    {
       "id": "RS-XAUUSD-20260817-001",
       "market": "XAUUSD",
       "status": "confirmed",
@@ -3325,48 +3311,6 @@
       "claims": [
         "K-S1-002"
       ]
-    },
-    {
-      "id": "RS-XAUUSD-20261009-002",
-      "market": "XAUUSD",
-      "status": "confirmed",
-      "revision": 2,
-      "theme": "strategy_diagnostics",
-      "title": "Live account attribution — R versus position sizing",
-      "title_zh": null,
-      "summary_zh": null,
-      "superseded_by": null,
-      "visibility": "locked",
-      "url": "research/locked/",
-      "claims": []
-    },
-    {
-      "id": "RS-XAUUSD-20261009-003",
-      "market": "XAUUSD",
-      "status": "confirmed",
-      "revision": 2,
-      "theme": "strategy_diagnostics",
-      "title": "Avoiding bad trades — fourteen entry conditions in the account's own log, none separates",
-      "title_zh": null,
-      "summary_zh": null,
-      "superseded_by": null,
-      "visibility": "locked",
-      "url": "research/locked/",
-      "claims": []
-    },
-    {
-      "id": "RS-XAUUSD-20261009-004",
-      "market": "XAUUSD",
-      "status": "confirmed",
-      "revision": 2,
-      "theme": "strategy_diagnostics",
-      "title": "Discretion against the strategies — selection, execution and reversal trades",
-      "title_zh": null,
-      "summary_zh": null,
-      "superseded_by": null,
-      "visibility": "locked",
-      "url": "research/locked/",
-      "claims": []
     },
     {
       "id": "RS-XAUUSD-20261009-005",

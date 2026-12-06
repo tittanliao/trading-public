@@ -15,7 +15,7 @@
     "extending": "Add a hypothesis to a sweep runner, or add a study. This file is derived and regenerated; editing it by hand would make it drift from the evidence."
   },
   "totals": {
-    "studies": 90,
+    "studies": 86,
     "sweep_studies": [
       "RS-XAUUSD-20260824-001",
       "RS-XAUUSD-20260824-002",
@@ -725,19 +725,6 @@
       "reason": "None. Private research only; checklist candidates are descriptive/shadow-use evidence and do not change formal strategy or live 請分析 rules.",
       "status": "progress",
       "created_on": "2026-08-15"
-    },
-    {
-      "entry_id": "RS-XAUUSD-20260816-001",
-      "study_id": "RS-XAUUSD-20260816-001",
-      "kind": "study",
-      "family": "Live S1 execution journal v1 (S1 V3.9 signal context)",
-      "origin": "programme",
-      "claim": "Live S1 trades — signal-delay and discretionary execution study",
-      "null_tested_against": null,
-      "verdict": "study_level",
-      "reason": "None. Private behavioral research only; reconstructed signal links are descriptive and do not change formal S1 or live entry rules.",
-      "status": "confirmed",
-      "created_on": "2026-08-16"
     },
     {
       "entry_id": "RS-XAUUSD-20260817-001",
@@ -2164,45 +2151,6 @@
       "null_tested_against": null,
       "verdict": "study_level",
       "reason": "S1 forward-check recommendation rule adopted 2026-10-09 (PREREG-20261009-001): S1 stops being recommended if its next 31 tester trades sum to -1.50% or worse. No S1 logic or parameter change.",
-      "status": "confirmed",
-      "created_on": "2026-10-09"
-    },
-    {
-      "entry_id": "RS-XAUUSD-20261009-002",
-      "study_id": "RS-XAUUSD-20261009-002",
-      "kind": "study",
-      "family": "account — every Notion leg, S1/S2/untagged",
-      "origin": "programme",
-      "claim": "Live account attribution — R versus position sizing",
-      "null_tested_against": null,
-      "verdict": "study_level",
-      "reason": "Private account research. Adopted 2026-10-09 as four account risk rules: fixed per-trade risk, S2 never above S1, one open position at a time, stops always placed and no weekend holds. Figures stay private.",
-      "status": "confirmed",
-      "created_on": "2026-10-09"
-    },
-    {
-      "entry_id": "RS-XAUUSD-20261009-003",
-      "study_id": "RS-XAUUSD-20261009-003",
-      "kind": "study",
-      "family": "account execution — every Notion leg, S1/S2/untagged",
-      "origin": "programme",
-      "claim": "Avoiding bad trades — fourteen entry conditions in the account's own log, none separates",
-      "null_tested_against": null,
-      "verdict": "study_level",
-      "reason": "None. Private account research: fourteen entry conditions screened on the account's own legs, none separates; late signal-chasing is the nearest and stays inside its bound.",
-      "status": "confirmed",
-      "created_on": "2026-10-09"
-    },
-    {
-      "entry_id": "RS-XAUUSD-20261009-004",
-      "study_id": "RS-XAUUSD-20261009-004",
-      "kind": "study",
-      "family": "discretionary trading vs S1 V3.9 / S2 V3.2 — selection, execution, reversal",
-      "origin": "programme",
-      "claim": "Discretion against the strategies — selection, execution and reversal trades",
-      "null_tested_against": null,
-      "verdict": "study_level",
-      "reason": "Adopted 2026-10-09 as account risk rules 6 (only trades that follow a live signal) and 7 (reversal / short limits with forward check PREREG-20261009-002). Private figures.",
       "status": "confirmed",
       "created_on": "2026-10-09"
     },
