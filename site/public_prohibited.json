@@ -27,6 +27,7 @@
   {"id": "decision_log", "label": "private decision logs"}
  ],
  "allow": [
+  {"path": ".agents/skills/publish/SKILL.md", "rules": ["owner"], "why": "commit-message marker syntax only"},
   {"path": "site/public_prohibited.json", "rules": ["*"], "why": "this list"},
   {"path": "xauusd/dashboard/LICENSE-lightweight-charts.txt", "rules": ["owner"], "why": "third-party licence text"},
   {"path": "xauusd/dashboard/lightweight-charts-*.js", "rules": ["owner"], "why": "third-party library carrying its licence text"},

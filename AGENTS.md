@@ -1,35 +1,47 @@
-# Repository Instructions
+# Public 網站入口
 
-## Role
+這個 repo 是頻道與研究共用的公開網站，只收審查後的發布產物。
 
-This repository contains only intentionally published code, research outputs, and the
-generated GitHub Pages site. Private memory, raw data, binary documents, governance, and
-cross-model handoffs belong in sibling `trading-private`.
+## 我要做什麼
 
-## Source of truth
+| 我要做什麼 | 在哪開 | 怎麼說 | 會產出什麼 | 會發布到 Public 嗎 |
+|---|---|---|---|---|
+| 改網站本身 | Public | 很少需要；直接說要改什麼 | 網站程式 | 照分支流程，驗收合併後推 |
+| 別的事去哪開 | Private：分析、週報、研究、共通規則；YouTube：影片 | 在對應 repo 說要做什麼 | 各領域產物 | 由來源 repo 的發布流程交付 |
 
-When both sibling repositories are available, read `../trading-private/AGENTS.md` and
-`../trading-private/docs/RESEARCH_DEVELOPMENT_SPEC.md` first. Otherwise read
-`docs/RESEARCH_PUBLICATION_SPEC.md` and limit work to publication-only scope. Public
-facts must be supported by reproducible code, versioned inputs, reports, and Git
-history; model-specific memory is not a fact source.
+## 領域與正本
 
-## Safety
+- 網站模板：`site/build.py`；產生頁面不能手改。
+- 已發布研究：`research/studies/`；公開包格式見 `docs/RESEARCH_PUBLICATION_SPEC.md`。
+- 週報：`xauusd/weekly/`；只收已審查彙總；已發布版本受 `site/address_contract.json` 保護。
+- 影片清單：`youtube/videos.json`；儀表板與工具：各自資料夾內的公開資料。
+- 規則正本在私有工作區；Public 不保存私有內容、路徑或決策。
 
-- Never copy `.claude/memory`, private journals, DOCX/XLSX, raw CSV, credentials, cookies,
-  tokens, private keys, or unreviewed source documents into this repository.
-- The sole weekly exception is a reviewed aggregate at
-  `xauusd/weekly/<forecast-week>/summary.json`; it may not contain the underlying model
-  report artifacts, private provenance, input-set IDs, internal paths, journals/state,
-  raw data, or screenshots.
-- The one screenshot exception, approved 2026-08-31, is a CFTC positioning image
-  published beside the weekly summary it was read from, declared through the summary's
-  `cftc_evidence` key. The executor must open and inspect the image first for account
-  identifiers, usernames, watermarks, holdings or any other personal data, and the private
-  source path lives in `private_provenance.cftc_evidence_source`, never in the public
-  summary. TradingView captures, broker screens and platform UI remain unpublishable.
-- Do not change formal strategy logic, parameters, performance values, or research
-  conclusions without explicit scope from the repository's maintainer.
-- Generated landing pages are rebuilt with `python3 site/build.py`; do not hand-edit them.
-- Legacy sibling `trading` and Google Drive/XAUUSD are read-only sources.
-- Before commit/push, run `python3 site/build.py --check` and `python3 site/check.py`.
+## 檢查
+
+`site/run_checks.sh`（建置一致性、網站、測試、寫死路徑基準）；hook 安裝見發布技能的參考資料。
+
+## 技能
+
+- 發布：改網站、檢查網站或交付核准版本時，讀 `.agents/skills/publish/SKILL.md`。
+
+## 背景服務
+
+本 repo 沒有背景服務；來源端的發布程式由來源 repo 管理。
+
+## 權限
+
+| 等級 | 項目 |
+|---|---|
+| 一律允許 | 讀檔、跑測試、本機建置 |
+| 先問頻道主 | 安裝、推到公開網站、上架、發訊息、花錢、刪除、動正在跑的服務、啟動監聽或監控 |
+| 一律禁止 | 讀或印出密鑰；在 Data1 與 repo 裡建捷徑；改正在用的資料庫 |
+
+## 角色
+
+規劃、實作、驗收，由誰擔任看當時訂了哪幾家；有另一家由另一家乾淨對話驗收，只有一家或額度不足時用同家乾淨對話代理覆核。
+
+## 還沒寫成檢查的教訓
+
+- 發布圖片前親自打開看有沒有個人資料；文字掃描看不到像素裡的內容。
+- 未經明確授權不改策略、參數或研究結論；Public 不承接尚未審完的研究。

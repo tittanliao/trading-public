@@ -1,0 +1,7 @@
+{
+  "baseline_commit": "47848a9361c71151c3e01de5ff449fd9d8cca697",
+  "why": "Existing hardcoded local-path occurrences; only additional matches fail. Never refresh automatically.",
+  "occurrences": {
+    "site/public_prohibited.json:e899852b43ab9a3e9e6e4329ff7e885b9cb665e904bc53aebbae04f60984000d": 1
+  }
+}
