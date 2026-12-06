@@ -25,8 +25,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Verify generated site
         run: |
-          python3 site/build.py --check
-          python3 site/check.py
+          site/run_checks.sh
       # Stage the artifact instead of uploading the repository root. site/build.py
       # already declares _retire is not part of the site, but uploading "." published it
       # anyway: excluded from navigation, still reachable by direct URL. This makes the

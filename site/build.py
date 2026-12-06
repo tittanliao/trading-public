@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Public site generator — clean rebuild (docs/PUBLIC_SITE_REBUILD_SPEC.md in trading-private).
+"""Public site generator — clean rebuild (reviewed public data and templates).
 
 Weekly-first, Research-second. Renders the canonical route allow-list below from reviewed
 study.json/results.json data and published Weekly summary.json files — nothing else.
@@ -69,7 +69,7 @@ def weekly_perspectives(week: str) -> list[dict]:
     return views
 
 
-# The gold risk dashboard is rendered in trading-private (scripts/gold_dashboard) from the
+# The gold risk dashboard is rendered by the approved exporter from the
 # same completed weekly closes as the Weekly edition and exported here as a sanitized body
 # fragment; this site only wraps it. Absent fragment -> no route.
 DASHBOARD_DIR = ROOT / "xauusd/dashboard"
@@ -85,8 +85,8 @@ def dashboard_page() -> str:
     return document("黃金風險儀表板", meta["description"], 2, body)
 
 
-# Monthly list of popular open-source trading/quant projects, collected in trading-private
-# (scripts/github_scan) as data.json; this site renders it. Absent data -> no route.
+# Monthly list of popular open-source trading/quant projects, collected by the approved exporter
+# as data.json; this site renders it. Absent data -> no route.
 GITHUB_DIR = ROOT / "tools/github"
 GITHUB_STATUS = {
     "adopted": "已導入",
@@ -142,7 +142,7 @@ def github_scan_page() -> str:
     return document("GitHub 熱門專案月報", "每月整理熱門的量化交易、回測、TradingView 開源專案與評估狀態。", 2, body, wide=True)
 
 
-# S1/S2 backtest performance (QuantStats), built in trading-private (scripts/research/strategy_performance.py)
+# S1/S2 backtest performance (QuantStats), built by the approved exporter
 # from the account holder's TradingView Strategy Tester exports and published here as data.json. Absent -> no route.
 PERFORMANCE_DIR = ROOT / "strategies/performance"
 
@@ -1081,9 +1081,9 @@ def public_text(text: object, full: bool = False) -> str:
     return text.lstrip("，,；; ").strip()
 
 
-# From 2026-W50 the exporter (trading-private publish_public_summary.py) publishes this shape:
+# From 2026-W50 the approved weekly exporter publishes this shape:
 # the summary below minus the trading plan, marked `public_shape`. The complete summary stays in
-# trading-private (research/locked/weekly/<week>/summary.json) and only the sealed full edition
+# the private workspace and only the sealed full edition
 # carries it. The 16 editions W34-W49 have no marker and keep their bytes (address contract).
 PUBLIC_SHAPE = "market_only"
 TRADING_KEYS = ("recommendation", "strategy_plan", "strategy_performance")
@@ -2300,7 +2300,7 @@ TABLE_JS = """
 # Research overview (2026-10-09)
 # ---------------------------------------------------------------------------
 # One page for what the research concluded. Data comes from research/overview/overview.json,
-# written by trading-private scripts/research/build_overview.py from the authored knowledge
+# written by the approved exporter from the authored knowledge
 # layer, the source registry, the study registry and the prereg evaluators. Everything on the
 # page is driven by that file: a new claim, topic, kind, source or prereg needs no change here.
 
@@ -2550,9 +2550,9 @@ UNLISTED_ROUTES = ["lab", "private"]
 
 def locked_weekly_document(week: str, full_summary: dict | None = None) -> str:
     """The full edition of one week, as plaintext for its password page
-    (research/locked/weekly/<week>/). trading-private scripts/research/publish_locked_site_pages.py
+    (research/locked/weekly/<week>/). The approved private publisher
     encrypts it; this site never writes that page itself. A `market_only` edition needs its
-    complete summary from trading-private (`full_summary`); the 16 older ones render from the
+    complete summary from the private workspace (`full_summary`); the 16 older ones render from the
     public file."""
     public = load_json(ROOT / "xauusd/weekly" / week / "summary.json")
     if public.get("public_shape") == PUBLIC_SHAPE and full_summary is None:

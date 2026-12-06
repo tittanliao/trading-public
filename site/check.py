@@ -49,16 +49,8 @@ PROHIBITED_PATTERNS = [(rule["id"], rule["label"], re.compile(rule["regex"]), ru
 # new kind of file is either scanned or listed here on purpose.
 BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".woff", ".woff2"}
 
-# 2026-09-06 independent review (Codex). The word list above matches the *names* of
-# private fields, so it does not catch a private identifier or the fact of a private state
-# written out in prose -- exactly how the W37 aggregate reached this site twice:
-# scripts/xauusd_weekly/publish_public_summary.py's `--check` gate in trading-private
-# passed a sentence naming an input-set id by value, and separately passed prose stating
-# this run's actual journal/position status. Both fixes are ported here as this site's own
-# last-line check, because trading-public must stand alone (it is what a reader clones) and
-# cannot import trading-private's tooling. Keep this in sync with
-# scripts/xauusd_weekly/publish_public_summary.py's `scan_private_values` and
-# `scan_journal_state_disclosure` in trading-private if either changes.
+# Field-name scans missed identifiers and private state spelled out in prose.
+# These local value-shape checks keep the public weekly edition self-contained.
 IDENTIFIER_PATTERNS = (
     ("run or input-set identity", re.compile(r"\d{8}T\d{6}Z")),
     ("hash digest", re.compile(r"[0-9a-fA-F]{32,}")),
@@ -307,8 +299,7 @@ def check_weekly_sections(errors: list[str]) -> None:
                 check_public_weekly_words(f"{week}/perspectives/{producer}", view_page.read_text(encoding="utf-8"), errors)
 
 
-# Password pages. They are encrypted in trading-private (scripts/research/publish_locked_page.py
-# and publish_locked_site_pages.py) and never generated here; this site only requires that each
+# Password pages are sealed by the approved publisher, never generated here; each
 # one exists, is the encrypted shell, and stays out of search engines and the sitemap.
 LOCKED_DIRS = ("research/locked/", "channel/log/")
 LOCKED_PAYLOAD = re.compile(r'<script id="payload" type="application/json">(.*?)</script>', re.S)
@@ -336,7 +327,7 @@ def check_locked_pages(errors: list[str]) -> None:
     for rel in locked_pages():
         path = ROOT / rel
         if not path.is_file():
-            errors.append(f"password page missing: {rel} (trading-private scripts/research/publish_locked_site_pages.py)")
+            errors.append(f"password page missing: {rel} (run the approved publisher)")
             continue
         text = path.read_text(encoding="utf-8")
         hit = LOCKED_PAYLOAD.search(text)
@@ -351,7 +342,7 @@ def check_locked_pages(errors: list[str]) -> None:
             errors.append(f"sitemap lists a password page: {rel}")
     # What each full edition must carry, checked on the plaintext before it is sealed. A
     # `market_only` edition (from 2026-W50) has no trading fields here; its plaintext exists only in
-    # trading-private, where publish_locked_site_pages.py makes the same assertion before sealing.
+    # the private workspace, where the approved publisher checks it before sealing.
     contract = json.loads((ROOT / "site/address_contract.json").read_text(encoding="utf-8"))["sha256"]
     for week in weekly_weeks():
         rel = f"xauusd/weekly/{week}/summary.json"
@@ -480,45 +471,7 @@ def check_release_times(errors: list[str]) -> None:
                               f"{release['label']} is released at {release['time']} on a weekday")
 
 
-# Private figures that must never reach a published study. A figure once reached the live
-# site inside a published analysis.py; a scan is cheaper than remembering. The list itself
-# is private: it lives in the sibling private repository, never in this public one
-# (moved 2026-12-01). The check runs where that file exists — the publishing Mac,
-# through the private repository's autopublish — and is skipped where it does not (CI).
-PRIVATE_FIGURES_FILE = ROOT.parent / "trading-private/config/public_forbidden_figures.json"
-
-
-def private_figures() -> tuple[str, ...]:
-    try:
-        return tuple(json.loads(PRIVATE_FIGURES_FILE.read_text(encoding="utf-8"))["account_figures"])
-    except FileNotFoundError:
-        return ()
-
-
-def check_account_figures(errors: list[str]) -> None:
-    figures = private_figures()
-    if not figures:
-        print("note: private figures list not present here; account-figure scan skipped")
-        return
-    for study_dir in (ROOT / "research/studies").iterdir():
-        if not study_dir.is_dir():
-            continue
-        for path in study_dir.glob("*"):
-            if path.suffix not in {".py", ".json", ".md", ".html"}:
-                continue
-            text = path.read_text(encoding="utf-8", errors="ignore")
-            for number, token in enumerate(figures, 1):
-                if token in text:
-                    errors.append(
-                        f"private figure #{number} of the private list present in {path.relative_to(ROOT)}; "
-                        f"published research must state capital per unit, not the real account"
-                    )
-
-
-# Decision 2026-12-01, question 6: the account's trade counts and R results are shown only on
-# password pages. Two checks: the shapes below (no figures, so they can live in this public
-# repository), and the figures themselves from the private list (`account_trade_figures`),
-# which runs where the private repository is beside this one.
+# Generic account-claim shapes are checked locally; private values are screened before delivery.
 ACCOUNT_TEXT_PATTERNS = (
     ("account trade count", re.compile(r"(?:帳戶|實盤|實際進場|有做的|live account|account's own)[^。<>\n\"]{0,30}?\d+\s*(?:筆|trades)")),
     ("account R result", re.compile(r"(?:帳戶|實盤|大倉|小倉|有做的|live account|account)[^。<>\n\"]{0,60}?[+−-]\d+(?:\.\d+)?\s?R(?![A-Za-z])")),
@@ -528,15 +481,7 @@ ACCOUNT_TEXT_PATTERNS = (
 ACCOUNT_TEXT_ALLOWED = ("research/studies/RS-XAUUSD-20261020-001/", "research/studies/RS-XAUUSD-20261020-002/")
 
 
-def private_trade_figures() -> tuple[str, ...]:
-    try:
-        return tuple(json.loads(PRIVATE_FIGURES_FILE.read_text(encoding="utf-8")).get("account_trade_figures", []))
-    except FileNotFoundError:
-        return ()
-
-
 def check_account_trade_text(errors: list[str]) -> None:
-    figures = private_trade_figures()
     for path in repository_files():
         name = str(path.relative_to(ROOT))
         if name.startswith(LOCKED_DIRS) or name.startswith(("site/check.py",)) or path.suffix.lower() in BINARY_SUFFIXES:
@@ -549,9 +494,6 @@ def check_account_trade_text(errors: list[str]) -> None:
             for label, pattern in ACCOUNT_TEXT_PATTERNS:
                 for match in pattern.finditer(text):
                     errors.append(f"{label} outside the password pages in {name}: {match.group(0)[:50]!r}")
-        for number, token in enumerate(figures, 1):
-            if token in text:
-                errors.append(f"account figure #{number} of the private list present in {name}")
 
 
 def repository_files() -> list[Path]:
@@ -863,11 +805,11 @@ def check_study_order(errors: list[str]) -> None:
 
 
 def check_overview(errors: list[str]) -> None:
-    """research/overview/overview.json is generated in trading-private; this is the site's own
+    """research/overview/overview.json is generated in the private workspace; this is the site's own
     check that it is coherent before the page built from it goes live."""
     path = ROOT / "research/overview/overview.json"
     if not path.is_file():
-        errors.append("research/overview/overview.json missing (run build_overview.py in trading-private)")
+        errors.append("research/overview/overview.json missing (run the approved overview exporter)")
         return
     o = json.loads(path.read_text(encoding="utf-8"))
     studies = {s["id"]: s for s in o.get("studies", [])}
@@ -904,7 +846,7 @@ def check_address_contract(errors: list[str]) -> None:
 def main() -> int:
     errors: list[str] = []
     for fn in (check_routes, check_retired, check_links_and_images, check_weekly_sections, check_release_times,
-               check_backlog, check_charts, check_privacy, check_account_figures, check_null_results, check_tables, check_presentation_blocks,
+               check_backlog, check_charts, check_privacy, check_null_results, check_tables, check_presentation_blocks,
                check_table_columns, check_analysis_reproducibility, check_results_fingerprints, check_study_order,
                check_overview, check_address_contract, check_locked_pages, check_new_pages, check_account_trade_text):
         fn(errors)
