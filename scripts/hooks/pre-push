@@ -1,6 +1,10 @@
 #!/bin/sh
 set -eu
 cd "$(git rev-parse --show-toplevel)"
+# Push-time Git variables must not redirect checks on disposable repositories.
+unset $(git rev-parse --local-env-vars)
+PATH="/opt/homebrew/bin:/usr/local/bin${PATH:+:$PATH}"
+export PATH
 PY=${PYTHON:-python3.12}
 "$PY" site/check_workspace.py --tracked
 exec site/run_checks.sh
