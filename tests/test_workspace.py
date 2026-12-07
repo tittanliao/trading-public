@@ -1,10 +1,14 @@
 import importlib.util
+import os
+import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-spec = importlib.util.spec_from_file_location("workspace", Path(__file__).resolve().parents[1] / "site/check_workspace.py")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("workspace", REPO_ROOT / "site/check_workspace.py")
 workspace = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(workspace)
 
@@ -38,6 +42,35 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(workspace.tracked_errors(self.root), [])
         self.git("add", "shortcut", "token.json", ".env.example")
         self.assertEqual(len(workspace.tracked_errors(self.root)), 2)
+
+    def test_pre_push_hook_works_under_minimal_launchd_path(self):
+        hook = self.root / "pre-push"
+        shutil.copy2(REPO_ROOT / "scripts/hooks/pre-push", hook)
+        hook.chmod(0o755)
+        (self.root / "site").mkdir()
+        (self.root / "site/check_workspace.py").write_text(
+            "import os, sys\n"
+            "assert '--tracked' in sys.argv\n"
+            "assert 'GIT_DIR' not in os.environ\n"
+            "assert '/opt/homebrew/bin' in os.environ.get('PATH', '').split(':')\n",
+            encoding="utf-8",
+        )
+        run_checks = self.root / "site/run_checks.sh"
+        run_checks.write_text(
+            "#!/bin/sh\n"
+            "set -eu\n"
+            "case \":$PATH:\" in *:/opt/homebrew/bin:*) ;; *) exit 2 ;; esac\n"
+            "test -z \"${GIT_DIR:-}\"\n",
+            encoding="utf-8",
+        )
+        run_checks.chmod(0o755)
+        bare_env = {"PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "GIT_DIR": str(self.root / ".git")}
+        res = subprocess.run([str(hook)], cwd=self.root, env={**bare_env, "PYTHON": sys.executable},
+                             capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        if Path("/opt/homebrew/bin/python3.12").exists():
+            res2 = subprocess.run([str(hook)], cwd=self.root, env=bare_env, capture_output=True, text=True)
+            self.assertEqual(res2.returncode, 0, res2.stderr)
 
 
 if __name__ == "__main__":
