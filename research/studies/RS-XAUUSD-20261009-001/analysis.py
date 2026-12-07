@@ -862,7 +862,7 @@ def render_readme(r: dict) -> str:
         "  context measures captures, or an unusually bad run of a strategy that has not changed.",
         "- That S1 has stopped working. Thirty-one trades is one window; the next one decides more than this one.",
         "- Anything about how the account executed S1. Actual fills are a separate record",
-        "  (RS-XAUUSD-20261009-002 and the 2026-10-09 reconciliation).",
+        "  (the 2026-10-09 reconciliation).",
         "- The Strategy Tester is a model of the strategy, but not a loose one here: every one of the 39 live",
         "  Telegram signals since 2026-08-16 (S1 and S2) matched a tester trade in the 2026-10-09 reconciliation",
         "  (the 2026-10-09 reconciliation record).",
