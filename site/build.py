@@ -1797,7 +1797,8 @@ def glossary_page() -> str:
 
 
 LOCKED_PAGES = [
-    ("channel/log/", "頻道工作紀錄", "頻道的製作紀錄。"),
+    ("channel/log/", "頻道成長儀表板", "訂閱、時數、影片紅綠燈與每週決策。"),
+    ("channel/log/work/", "頻道工作紀錄", "頻道的製作紀錄。"),
     ("research/locked/", "帳戶研究", "以帳戶自己的交易紀錄做的研究。"),
     ("research/locked/overview/", "研究總覽完整版", "包含帳戶與部位、執行與主觀判斷兩類結論與證據。"),
 ]
