@@ -58,6 +58,15 @@ def weekly_weeks() -> list[str]:
     return weeks
 
 
+def weekly_adhoc_weeks() -> list[str]:
+    """Weeks that have a published weekday AdHoc summary beside the Sunday edition."""
+    return sorted(p.parents[1].name for p in (ROOT / "xauusd/weekly").glob("*/adhoc/summary.json"))
+
+
+def has_weekly_adhoc(week: str) -> bool:
+    return (ROOT / "xauusd/weekly" / week / "adhoc/summary.json").is_file()
+
+
 def weekly_perspectives(week: str) -> list[dict]:
     """Load only exporter-created producer views; private reports never enter this tree."""
     directory = ROOT / "xauusd/weekly" / week / "perspectives"
@@ -250,6 +259,7 @@ def routes() -> list[str]:
         *(["youtube"] if has_youtube() else []),
         *(["strategies/performance"] if has_performance() else []),
         *(f"xauusd/weekly/{w}" for w in weekly_weeks()),
+        *(f"xauusd/weekly/{w}/adhoc" for w in weekly_adhoc_weeks()),
         *(f"xauusd/weekly/{w}/perspectives/{p['producer']}"
           for w in weekly_weeks() for p in weekly_perspectives(w)),
         "overview",
@@ -1033,11 +1043,16 @@ def weekly_index_page() -> str:
     for w in weeks:
         d = load_json(ROOT / "xauusd/weekly" / w / "summary.json")
         film = long_by_week.get(w)
-        film_link = (f'<a class="muted" href="{attr(video_url(film))}">看影片 ↗</a>' if film else "")
+        links = []
+        if has_weekly_adhoc(w):
+            links.append(f'<a href="{attr(w)}/adhoc/">週間版（參考價） →</a>')
+        if film:
+            links.append(f'<a class="muted" href="{attr(video_url(film))}">看影片 ↗</a>')
+        extra_links = "　".join(links)
         items.append(
             f'<li class="week-item"><a class="week-title" href="{attr(w)}/">{esc(w)} 週報'
             f' <span class="muted">{esc(week_dates_label(w))}</span></a>'
-            f'<p>{esc(weekly_plain_summary(d))}</p>{film_link}</li>')
+            f'<p>{esc(weekly_plain_summary(d))}</p>{extra_links}</li>')
     body = f"""
 <h1>黃金週報</h1>
 <p class="lede">每個週末一份：上週金價怎麼走、這週看哪幾個價位、有哪些重要數據公布。最新的在最上面。</p>
@@ -1157,11 +1172,24 @@ def _price_band(low: float, high: float) -> str:
     return f"{low:,.2f}" if abs(high - low) < 0.005 else f"{low:,.2f}–{high:,.2f}"
 
 
-def weekly_reader_page(week: str, s: dict, full: bool = False) -> str:
+def _weekly_edition_link(week: str, adhoc: bool) -> str:
+    if adhoc:
+        if (ROOT / "xauusd/weekly" / week / "summary.json").is_file():
+            return '\n<p class="more"><a href="../">← 看本週週日版</a></p>'
+        return ""
+    if has_weekly_adhoc(week):
+        adhoc_cutoff = load_json(ROOT / "xauusd/weekly" / week / "adhoc/summary.json").get("data_cutoff", "")
+        cutoff_note = f"（資料截止：{esc(adhoc_cutoff)}）" if adhoc_cutoff else ""
+        return f'\n<p class="more"><a href="adhoc/">看本週週間版（參考價） →</a>{cutoff_note}</p>'
+    return ""
+
+
+def weekly_reader_page(week: str, s: dict, full: bool = False, adhoc: bool = False) -> str:
     """Reader format (decided 2026-10-10: 「字太多」). One page to read — conclusion, the
     key-level chart, scenarios, what to watch, S1/S2, events, last week — and every derivation,
     comparison and limitation one click away under 展開看細節. Editions before the format keep
     weekly_report_page's layout unchanged."""
+    prefix = "../" * (4 if adhoc else 3)
     r = s["reader"]
     single = s["publication_mode"] != "multi_source"
     badge = '<span class="tag">單一來源</span>' if single else '<span class="tag">多來源彙整</span>'
@@ -1219,7 +1247,7 @@ def weekly_reader_page(week: str, s: dict, full: bool = False) -> str:
             '<section class="block-section reading-rail"><h2>CFTC</h2>'
             f'<p class="prose">{esc(r.get("cftc_zh") or ev["note"])}</p>'
             '<p class="evidence-takeaway">持倉反映的是建立它的那一週，不能預測下一週；'
-            '<a href="../../../overview/#K-CFTC-001">看研究結論 →</a></p>'
+            f'<a href="{prefix}overview/#K-CFTC-001">看研究結論 →</a></p>'
             + (f'<figure class="chart-figure levels-figure"><img src="{attr(s["cftc_roles_chart"]["file"])}" '
                f'alt="CFTC 各角色持倉 年初至 {attr(ev["report_date"])}" loading="lazy">'
                '<figcaption>各角色年初至今的多單（藍）與空單（橙），灰底是金價 '
@@ -1275,7 +1303,7 @@ def weekly_reader_page(week: str, s: dict, full: bool = False) -> str:
                             ("最大回撤", True), ("夏普", True), ("今年", True)], perf_rows)
             + render_table([("策略", False), *((esc(m), True) for m in months)], month_rows)
             + f'<p class="evidence-takeaway">{esc(sp["note_zh"])} 距上次匯出 {sp["days_since_export"]} 天。'
-            '<a href="../../../strategies/performance/">完整績效頁 →</a></p></details>\n'
+            f'<a href="{prefix}strategies/performance/">完整績效頁 →</a></p></details>\n'
         )
 
     news = ""
@@ -1367,12 +1395,24 @@ def weekly_reader_page(week: str, s: dict, full: bool = False) -> str:
     turn = (s.get("recommendation") or {}).get("invalidation") or s.get("invalidation") or ""
     plan = (f'<section class="block-section"><h2>S1／S2</h2>{render_table([("策略", False), ("立場", False), ("條件", False)], sp_rows)}</section>\n'
             if full else "")
+    if full:
+        adhoc_part = " · 週間版（參考價）" if adhoc else ""
+        eyebrow = (f"<p class='eyebrow'>{esc(s['forecast_week'])}（{esc(week_dates_label(s['forecast_week']))}）"
+                   f"· 完整版{adhoc_part} · {esc(s['edition'])} · 信心 {esc(s['confidence'])} {badge}</p>")
+        heading = f"{esc(s['market'])} {esc(s['forecast_week'])} 週報" + (" 週間版（參考價）" if adhoc else "")
+    elif adhoc:
+        eyebrow = f"<p class='eyebrow'>{esc(week_dates_label(s['forecast_week']))} 這一週 · <span class=\"tag\">週間版（參考價）</span></p>"
+        heading = f"黃金週報 {esc(s['forecast_week'])} 週間版（參考價）"
+    else:
+        eyebrow = f"<p class='eyebrow'>{esc(week_dates_label(s['forecast_week']))} 這一週</p>"
+        heading = f"黃金週報 {esc(s['forecast_week'])}"
+    edition_link = _weekly_edition_link(week, adhoc)
     body = f"""
 <div class="reading-rail weekly-intro">
-{f"<p class='eyebrow'>{esc(s['forecast_week'])}（{esc(week_dates_label(s['forecast_week']))}）· 完整版 · {esc(s['edition'])} · 信心 {esc(s['confidence'])} {badge}</p>" if full else f"<p class='eyebrow'>{esc(week_dates_label(s['forecast_week']))} 這一週</p>"}
-<h1>{esc(s['market']) + " " + esc(s['forecast_week']) + " 週報" if full else "黃金週報 " + esc(s['forecast_week'])}</h1>
+{eyebrow}
+<h1>{heading}</h1>
 <p class="lede recommendation">{esc(r['headline_zh'])}</p>
-{action}<p class="data-cutoff">資料截止：{esc(s['data_cutoff'])}</p>
+{action}<p class="data-cutoff">資料截止：{esc(s['data_cutoff'])}</p>{edition_link}
 </div>
 {next_week}<section class="block-section"><h2>關鍵價位</h2>
 <figure class="chart-figure levels-figure"><img src="{attr(s['levels_chart']['file'])}" alt="{attr(s['forecast_week'])} 關鍵價位圖" loading="lazy">
@@ -1396,27 +1436,35 @@ def weekly_reader_page(week: str, s: dict, full: bool = False) -> str:
 </details>
 <section class="block-section reading-rail"><p class="disclaimer">{esc(s['disclaimer'] if full else DISCLAIMER)}</p></section>
 """
-    return weekly_document(week, s, r["headline_zh"], body, full)
+    return weekly_document(week, s, r["headline_zh"], body, full, adhoc=adhoc)
 
 
-def weekly_document(week: str, s: dict, description: str, body: str, full: bool) -> str:
-    """The public edition at /xauusd/weekly/<week>/, or the full edition rendered for its
+def weekly_document(week: str, s: dict, description: str, body: str, full: bool, adhoc: bool = False) -> str:
+    """The public edition at /xauusd/weekly/<week>/ (or .../adhoc/), or the full edition rendered for its
     password page: same relative links (through <base>), kept out of search engines."""
+    depth = 4 if adhoc else 3
     if not full:
-        return document(f"{s['market']} {s['forecast_week']} 週報", description, 3, body, wide=True)
-    perspectives = "".join(
+        title = (f"{s['market']} {s['forecast_week']} 週間版（參考價）" if adhoc
+                 else f"{s['market']} {s['forecast_week']} 週報")
+        return document(title, description, depth, body, wide=True)
+    perspectives = "" if adhoc else "".join(
         f'<section class="block-section"><h2>個別觀點：{esc(view.get("producer_name", view["producer"].capitalize()))}</h2>'
         f'{_perspective_body(week, view, full=True)}</section>'
         for view in weekly_perspectives(week))
-    return document(f"{s['market']} {s['forecast_week']} 週報完整版", description, 3, body + perspectives, wide=True,
-                    noindex=True, base=f"../../../../xauusd/weekly/{week}/")
+    title = (f"{s['market']} {s['forecast_week']} 週間版完整版" if adhoc
+             else f"{s['market']} {s['forecast_week']} 週報完整版")
+    base = f"../../../../../xauusd/weekly/{week}/adhoc/" if adhoc else f"../../../../xauusd/weekly/{week}/"
+    return document(title, description, depth, body + perspectives, wide=True, noindex=True, base=base)
 
 
-def weekly_report_page(week: str, full: bool = False, summary: dict | None = None) -> str:
+def weekly_report_page(week: str, full: bool = False, summary: dict | None = None, adhoc: bool = False) -> str:
     """`summary` is the complete private summary of a `market_only` edition, for its full edition."""
-    s = summary or load_json(ROOT / "xauusd/weekly" / week / "summary.json")
+    summary_path = (ROOT / "xauusd/weekly" / week / "adhoc/summary.json" if adhoc
+                    else ROOT / "xauusd/weekly" / week / "summary.json")
+    s = summary or load_json(summary_path)
     if s.get("reader"):
-        return weekly_reader_page(week, s, full)
+        return weekly_reader_page(week, s, full, adhoc=adhoc)
+    prefix = "../" * (4 if adhoc else 3)
 
     # CFTC positioning evidence, when the edition published one. The image lets a reader
     # verify the figures quoted in the market summary rather than trust the transcription.
@@ -1533,7 +1581,7 @@ def weekly_report_page(week: str, full: bool = False, summary: dict | None = Non
         return "".join(f"<li>{esc(x)}</li>" for x in (items if full else market_only(items)))
 
     agreements_heading = "共識" if s["publication_mode"] == "multi_source" else "可驗證事項"
-    perspectives = weekly_perspectives(week)
+    perspectives = [] if adhoc else weekly_perspectives(week)
     perspective_links = ""
     if perspectives:
         rows = []
@@ -1561,15 +1609,26 @@ def weekly_report_page(week: str, full: bool = False, summary: dict | None = Non
             '<p class="prose">歷史 Hurst R/S 研究得到 0.5502；同一批報酬打散後為 0.5491，差距僅 0.0011，'
             '且落在對照組範圍內。這是歷史研究值，不是本週讀數'
             + ('；它不作為 Entry、濾網、部位大小或劇本機率依據。' if full else '。') +
-            '<a href="../../../research/studies/RS-XAUUSD-20260901-003/">閱讀完整研究 →</a></p></section>'
+            f'<a href="{prefix}research/studies/RS-XAUUSD-20260901-003/">閱讀完整研究 →</a></p></section>'
         )
 
+    turn = (s.get("recommendation") or {}).get("invalidation") or s.get("invalidation") or ""
+    turn_html = f'<p class="invalidation-note"><strong>轉折條件：</strong>{esc(turn)}</p>' if turn else ""
+    eyebrow = (
+        f"<p class=\"eyebrow\">{esc(s['forecast_week'])} · <span class=\"tag\">週間版（參考價）</span>"
+        f" · {esc(s['publication_mode'])} · confidence {esc(s['confidence'])}</p>"
+        if adhoc else
+        f"<p class=\"eyebrow\">{esc(s['forecast_week'])} · {esc(s['edition'])} · {esc(s['publication_mode'])} · confidence {esc(s['confidence'])}</p>"
+    )
+    heading = (f"{esc(s['market'])} {esc(s['forecast_week'])} 週間版（參考價）" if adhoc
+               else f"{esc(s['market'])} {esc(s['forecast_week'])} 週報")
+    edition_link = _weekly_edition_link(week, adhoc)
     body = f"""
 <div class="reading-rail weekly-intro">
-<p class="eyebrow">{esc(s['forecast_week'])} · {esc(s['edition'])} · {esc(s['publication_mode'])} · confidence {esc(s['confidence'])}</p>
-<h1>{esc(s['market'])} {esc(s['forecast_week'])} 週報</h1>
-{f"<p class='lede recommendation'>{esc(s['recommendation']['summary'])}</p>" if full else ""}
-<p class="invalidation-note"><strong>轉折條件：</strong>{esc(s['recommendation']['invalidation'])}</p>
+{eyebrow}
+<h1>{heading}</h1>{edition_link}
+{f"<p class='lede recommendation'>{esc(s['recommendation']['summary'])}</p>" if full and s.get('recommendation') else ""}
+{turn_html}
 <section class="block-section"><h2>市場摘要</h2><p class="prose">{esc(s['market_summary'])}</p>
 <p class="data-cutoff">資料截止：{esc(s['data_cutoff'])}</p></section>
 </div>
@@ -1588,7 +1647,7 @@ def weekly_report_page(week: str, full: bool = False, summary: dict | None = Non
 <section class="block-section reading-rail"><h2>未解決問題與證據限制</h2><ul class="limitations-list">{bullets(s['evidence_limits'])}</ul></section>
 <section class="block-section reading-rail"><p class="disclaimer">{esc(s['disclaimer'] if full else DISCLAIMER)}</p></section>
 """
-    return weekly_document(week, s, s["market_summary"][:150], body, full)
+    return weekly_document(week, s, s["market_summary"][:150], body, full, adhoc=adhoc)
 
 
 def _perspective_body(week: str, view: dict, full: bool) -> str:
@@ -2608,6 +2667,8 @@ def generated_pages() -> dict[str, str]:
         for perspective in weekly_perspectives(week):
             producer = perspective["producer"]
             pages[f"xauusd/weekly/{week}/perspectives/{producer}/index.html"] = weekly_perspective_page(week, producer)
+    for week in weekly_adhoc_weeks():
+        pages[f"xauusd/weekly/{week}/adhoc/index.html"] = weekly_report_page(week, adhoc=True)
     for sid in PUBLISHED_STUDIES:
         pages[f"research/studies/{sid}/index.html"] = study_page(sid)
     return pages

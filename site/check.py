@@ -25,7 +25,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import (PUBLISHED_STUDIES, QUEUED_STUDIES, SUPERSEDED_STUDIES, UNLISTED_ROUTES, routes,  # noqa: E402
-                   weekly_weeks, weekly_perspectives)
+                   weekly_adhoc_weeks, weekly_weeks, weekly_perspectives)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -99,6 +99,10 @@ def check_routes(errors: list[str]) -> None:
         page = ROOT / "xauusd/weekly" / week / "index.html"
         if not page.is_file():
             errors.append(f"published Weekly edition {week} has no archive page (breaks its receipt URL)")
+    for week in weekly_adhoc_weeks():
+        page = ROOT / "xauusd/weekly" / week / "adhoc/index.html"
+        if not page.is_file():
+            errors.append(f"published AdHoc Weekly edition {week} has no page at xauusd/weekly/{week}/adhoc/index.html")
 
 
 def check_retired(errors: list[str]) -> None:
@@ -258,33 +262,54 @@ def check_reader_edition(week: str, page: Path, text: str, summary: dict, errors
         errors.append(f"{week} reader edition body is {len(visible)} characters; the limit is {READER_BODY_LIMIT}")
 
 
+def _check_weekly_page(label: str, where: str, page: Path, summary: dict, errors: list[str],
+                       adhoc: bool = False) -> str:
+    required = ["市場摘要", "劇本與機率", "關鍵價位", "事件風險", "分歧"]
+    text = page.read_text(encoding="utf-8")
+    check_public_weekly_words(where, text, errors)
+    if adhoc:
+        if "週間版（參考價）" not in text:
+            errors.append(f"{label}: AdHoc page is missing 週間版（參考價） header marker")
+        cutoff = str(summary.get("data_cutoff") or "")
+        if cutoff and cutoff not in text:
+            errors.append(f"{label}: AdHoc page is missing data_cutoff {cutoff!r}")
+    if summary.get("reader"):
+        check_reader_edition(label, page, text, summary, errors)
+        return text
+    if "S1／S2 計畫" in text:
+        errors.append(f"{label} public edition shows the S1／S2 計畫 section")
+    mode_heading = "共識" if summary.get("publication_mode") == "multi_source" else "可驗證事項"
+    for section in required:
+        if section not in text:
+            errors.append(f"{label} report is missing required section: {section}")
+    if mode_heading not in text:
+        errors.append(f"{label} report is missing required section: {mode_heading}")
+    # four_week_overview became mandatory for editions published after the contract
+    # change; older finalised artifacts are not retroactively invalidated.
+    if summary.get("four_week_overview") and "四週回顧" not in text:
+        errors.append(f"{label} has four_week_overview data but the page does not render it")
+    if summary.get("market_regime_panel") and "多週期市場狀態" not in text:
+        errors.append(f"{label} has market_regime_panel data but the page does not render it")
+    return text
+
+
 def check_weekly_sections(errors: list[str]) -> None:
     """A Weekly report must actually contain its required reader-facing sections."""
-    required = ["市場摘要", "劇本與機率", "關鍵價位", "事件風險", "分歧"]
+    adhoc_set = set(weekly_adhoc_weeks())
+    weekly_index = (ROOT / "xauusd/weekly/index.html").read_text(encoding="utf-8") if (ROOT / "xauusd/weekly/index.html").is_file() else ""
     for week in weekly_weeks():
         page = ROOT / "xauusd/weekly" / week / "index.html"
         if not page.is_file():
             continue
-        text = page.read_text(encoding="utf-8")
         summary = json.loads((page.parent / "summary.json").read_text(encoding="utf-8"))
-        check_public_weekly_words(f"xauusd/weekly/{week}", text, errors)
+        text = _check_weekly_page(week, f"xauusd/weekly/{week}", page, summary, errors)
+        if week in adhoc_set:
+            if 'href="adhoc/"' not in text:
+                errors.append(f"{week}: Sunday page does not link to its AdHoc edition (adhoc/)")
+            if f'href="{week}/adhoc/"' not in weekly_index:
+                errors.append(f"xauusd/weekly/ index does not link to {week}/adhoc/")
         if summary.get("reader"):
-            check_reader_edition(week, page, text, summary, errors)
             continue
-        if "S1／S2 計畫" in text:
-            errors.append(f"{week} public edition shows the S1／S2 計畫 section")
-        mode_heading = "共識" if summary.get("publication_mode") == "multi_source" else "可驗證事項"
-        for section in required:
-            if section not in text:
-                errors.append(f"{week} report is missing required section: {section}")
-        if mode_heading not in text:
-            errors.append(f"{week} report is missing required section: {mode_heading}")
-        # four_week_overview became mandatory for editions published after the contract
-        # change; older finalised artifacts are not retroactively invalidated.
-        if summary.get("four_week_overview") and "四週回顧" not in text:
-            errors.append(f"{week} has four_week_overview data but the page does not render it")
-        if summary.get("market_regime_panel") and "多週期市場狀態" not in text:
-            errors.append(f"{week} has market_regime_panel data but the page does not render it")
         for perspective in weekly_perspectives(week):
             producer = perspective.get("producer", "?")
             path = ROOT / "xauusd/weekly" / week / "perspectives" / f"{producer}.json"
@@ -297,6 +322,12 @@ def check_weekly_sections(errors: list[str]) -> None:
             view_page = ROOT / "xauusd/weekly" / week / "perspectives" / producer / "index.html"
             if view_page.is_file():
                 check_public_weekly_words(f"{week}/perspectives/{producer}", view_page.read_text(encoding="utf-8"), errors)
+    for week in weekly_adhoc_weeks():
+        page = ROOT / "xauusd/weekly" / week / "adhoc/index.html"
+        if not page.is_file():
+            continue
+        summary = json.loads((page.parent / "summary.json").read_text(encoding="utf-8"))
+        _check_weekly_page(f"{week}/adhoc", f"xauusd/weekly/{week}/adhoc", page, summary, errors, adhoc=True)
 
 
 # Password pages are sealed by the approved publisher, never generated here; each
@@ -365,6 +396,15 @@ def check_locked_pages(errors: list[str]) -> None:
             errors.append(f"{week} full edition (password page) is missing its {PLAN_HEADING} section")
         if '<meta name="robots" content="noindex, nofollow">' not in full:
             errors.append(f"{week} full edition is not marked noindex")
+    for week in weekly_adhoc_weeks():
+        rel = f"xauusd/weekly/{week}/adhoc/summary.json"
+        summary = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+        shape = summary.get("public_shape")
+        if shape != gen.PUBLIC_SHAPE:
+            errors.append(f"{week}/adhoc: public_shape must be {gen.PUBLIC_SHAPE!r}, not {shape!r}")
+            continue
+        for problem in gen.market_only_problems(summary):
+            errors.append(f"{week}/adhoc {gen.PUBLIC_SHAPE} public summary {problem}")
 
 
 def check_new_pages(errors: list[str]) -> None:
@@ -439,8 +479,10 @@ def check_release_times(errors: list[str]) -> None:
     US Eastern time (daylight saving included) and compared with site/us_release_times.json,
     so a time that is internally consistent but wrong does not pass."""
     eastern, local = ZoneInfo(RELEASE_TIMES["timezone"]), ZoneInfo(RELEASE_TIMES["report_timezone"])
-    for week in weekly_weeks():
-        path = ROOT / "xauusd/weekly" / week / "summary.json"
+    targets = [(week, ROOT / "xauusd/weekly" / week / "summary.json") for week in weekly_weeks()] + [
+        (f"{week}/adhoc", ROOT / "xauusd/weekly" / week / "adhoc/summary.json") for week in weekly_adhoc_weeks()
+    ]
+    for week, path in targets:
         if not path.is_file():
             continue
         summary = json.loads(path.read_text(encoding="utf-8"))
@@ -853,6 +895,7 @@ def main() -> int:
     print(json.dumps({
         "routes checked": len(GENERATED_PAGES),
         "weekly editions": len(weekly_weeks()),
+        "weekly adhoc editions": len(weekly_adhoc_weeks()),
         "backlog items": len(
             json.loads((ROOT / "research/backlog/backlog.json").read_text(encoding="utf-8"))["items"]
         ),
