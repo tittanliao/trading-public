@@ -1,0 +1,554 @@
+{
+  "schema_version": "1.0",
+  "market": "XAUUSD",
+  "forecast_week": "2026-W50",
+  "edition": "AdHoc",
+  "published_at": "2026-12-09T09:45:51+08:00",
+  "publication_mode": "single_source",
+  "confidence": "medium",
+  "source_count": 1,
+  "source_producers": [
+    "claude"
+  ],
+  "source_fingerprint": "703b6234ce1c8991c9f78ddd795046edf327dc6904fdc1bf252fddcae229ecd8",
+  "data_cutoff": "2026-12-09T00:00:00+00:00",
+  "market_summary": "週間版（參考價，Twelve Data 自動資料）：週一 12/7 08:30 盤中到 3823.65（本週最高），進入上方缺口 3805.05–3840.90，但以 TradingView 切法重組的 4h 收 3773.67，沒有收上 3805.05；之後兩天 12 根完成的 4h 收盤都在 3759.29–3786.57。本週最低 3747.70（12/8 01:30）。台北 12/9 08:00 盤中約 3752.86，在週五非農缺口 3735.52–3765.70 內，距下緣 17.34 點（約 0.61 根 4h ATR 28.45）。週日的三個劇本都沒有出界，區間劇本成立中。週四 03:00 FOMC、21:30 CPI 同一天。",
+  "four_week_overview": [
+    {
+      "week": "2026-W47",
+      "open": 3879.4,
+      "high": 3901.23,
+      "low": 3502.93,
+      "close": 3537.83,
+      "change_pct": -8.8,
+      "change": "-8.80%",
+      "range_points": 398.3,
+      "note": "（週日 v2 的 TradingView 數字，本版沿用；與本次 Twelve Data 封存週線不同來源）五天連跌；對前週收 −8.91%"
+    },
+    {
+      "week": "2026-W48",
+      "open": 3531.8,
+      "high": 3689.67,
+      "low": 3426.72,
+      "close": 3653.5,
+      "change_pct": 3.45,
+      "change": "+3.45%",
+      "range_points": 262.95,
+      "note": "（週日 v2 的 TradingView 數字，本版沿用；與本次 Twelve Data 封存週線不同來源）週日 v2 匯出的週線（含週五）；PCE 夜盤中 3426.72、週五收回；對前週收 +3.27%"
+    },
+    {
+      "week": "2026-W49",
+      "open": 3653.5,
+      "high": 3794.89,
+      "low": 3570.88,
+      "close": 3794.89,
+      "change_pct": 3.87,
+      "change": "+3.87%",
+      "range_points": 224.01,
+      "note": "（週日 v2 的 TradingView 數字，本版沿用；與本次 Twelve Data 封存週線不同來源）週收＝匯出週線最高；30m 高低 3796.73／3570.10；週五非農前跌到 3630.10 後收高"
+    },
+    {
+      "week": "2026-W50",
+      "open": 3793.53,
+      "high": 3823.65,
+      "low": 3747.7,
+      "close": 3753.52,
+      "change_pct": -1.05,
+      "change": "-1.05%",
+      "range_points": 75.95,
+      "note": "本週到目前（未收週，Twelve Data 週線，最後一根 30m 台北 12/9 08:00 未收）；前週收以本次 run 週線 3793.51 計，與週日 v2 的 TradingView 週收 3794.89 不同來源"
+    }
+  ],
+  "scenario_comparison": [
+    {
+      "producer": "claude",
+      "scenarios": [
+        {
+          "direction": "bullish",
+          "probability": 30
+        },
+        {
+          "direction": "bearish",
+          "probability": 35
+        },
+        {
+          "direction": "range",
+          "probability": 35
+        }
+      ]
+    }
+  ],
+  "adopted_scenarios": [
+    {
+      "direction": "bullish",
+      "probability": 30,
+      "conditions": "（價位沿用週日 v2，參考價）4h 收盤站上 3805.05（11/18 缺口下緣，也在上一週（W49）最高 3796.73 之上；本週一盤中已到 3823.65，但 4h 沒有收上）。",
+      "invalidation": "觸發後 4h 收盤跌回 3765.70（週五非農缺口上緣）之下。",
+      "targets": "第一目標 3840.90（缺口上緣；週日 TradingView 的 4h EMA200 3835.04 在缺口內；本次 Twelve Data 計算值 3819.86）；第二目標 3887.35–3901.23（11/16–11/17 高點帶）。",
+      "summary_zh": "4h 收上 3805，看 3841，再看 3887–3901（週一試過未站上）",
+      "trigger_price": 3805.05
+    },
+    {
+      "direction": "bearish",
+      "probability": 35,
+      "conditions": "（價位沿用週日 v2，參考價）4h 收盤跌破 3735.52（週五非農缺口下緣）。",
+      "invalidation": "觸發後 4h 收盤站回 3765.70（週五非農缺口上緣）之上。",
+      "targets": "第一目標 3630.10–3650.26（週五盤中低點帶）；第二目標 3570.10–3587.11（本週低點帶）。",
+      "summary_zh": "4h 收破 3736，看 3630–3650，再看 3570–3587",
+      "trigger_price": 3735.52
+    },
+    {
+      "direction": "range",
+      "probability": 35,
+      "conditions": "（價位沿用週日 v2，參考價）價格在週五非農缺口 3735.52–3765.70 與上方缺口下緣 3805.05 之間往復，沒有 4h 收盤站上 3805.05，也沒有 4h 收盤跌破 3735.52。",
+      "invalidation": "4h 收盤站上 3805.05，或 4h 收盤跌破 3735.52。",
+      "targets": "區間內往復：上看 3805.05（本週一盤中到 3823.65 後被打回），下看 3735.52–3765.70（本週最低 3747.70）。",
+      "summary_zh": "3736–3805 之間來回，兩邊都沒有 4h 收出去",
+      "trigger_price": null
+    }
+  ],
+  "agreements": [
+    "單一來源，不構成跨模型共識。本預測週的週間版只有 Claude 一份報告，故本次為 single_source。",
+    "本頁是週間版 v2：與 v1 同一封存輸入集；v2 依另一家模型（Grok）的固定提問覆核修正 7 處（沿用週日的舊均線、舊最高價與一個算錯的上影線等）。價位、觸發價、劇本機率與策略等級在 v1→v2 之間未變。",
+    "週日的劇本機率 40／35／25（站上／跌破／整理）在週間版調為 30／35／35：唯一一次往上在缺口內被打回；兩天沒有 4h 收出 3735.52–3805.05。機率是判斷，不是統計結果。"
+  ],
+  "disagreements": [],
+  "key_levels": [
+    {
+      "label": "週五非農缺口",
+      "value": "3735.52–3765.70",
+      "basis": "價位沿用週日 v2（TradingView FX_IDC:XAUUSD，W49 收盤為止，可能已過時）；距離與回補以 Twelve Data 計算。實際成交價：4h 向上缺口，以三根 4h 判定——12/4 19:00 那根的最高 3735.52（30m 在 22:30 那根）與 12/5 03:00 那根的最低 3765.70 之間；中間的 23:00 那根在 3711.40–3773.36 之間成交，所以這一段「03:00 那根沒有回到這裡」，不是「沒有成交過」。（週日 v2 寫時：缺口在最後一根 4h 才成形，當時沒有 K 棒可檢查回補；本週回補見右欄。） 本週 4h 收盤都在帶上緣附近與其上：最低收盤 3759.29（12/7 23:00 那根，重組）。帶內被回補到 3747.70（12/8 01:30），剩 3735.52–3747.70 未回補。現價 3752.86 在帶內、距下緣 17.34 點（約 0.61 根 4h ATR 28.45，本次 Twelve Data 計算值）；本次 30m 布林中軌 3766.54、30m EMA200 3741.49 都在帶內。（以下為週日 v2 的舊值，W49 收盤時）帶寬 30.18 點，約 0.62 根 4h ATR（當時 49.02）。這是週五非農公布之後上漲加速的位置（只是時間先後，不是因果判定）：23:00 那根收 3767.16，第一次收在帶上緣之上，03:00 那根收在週收 3794.89。當時 30m 布林中軌 3741.21、1d 布林中軌 3771.54。守住代表週五晚盤的漲勢仍在；4h 收破下緣代表週五 3630.10→3794.89 的漲幅（164.79 點）回吐約三分之一以上（59.37 點，36%），收破 3712.50 才是回吐一半。",
+      "low": 3735.52,
+      "high": 3765.7,
+      "role": "pivot"
+    },
+    {
+      "label": "上方缺口",
+      "value": "3805.05–3840.90",
+      "basis": "價位沿用週日 v2（TradingView FX_IDC:XAUUSD，W49 收盤為止，可能已過時）；距離與回補以 Twelve Data 計算。實際成交價：4h 向下缺口——11/18 03:00 那根最低 3840.90 與 11/18 11:00 那根最高 3805.05 之間（中間 07:00 那根由 3852.66 跌到 3791.75）；（週日 v2 寫時：之後所有 4h 的最高都沒有進入缺口，W49 最高 3796.73；本週已改變，見右欄。） 週一 12/7 08:30 那根 30m 最高 3823.65 進入缺口，缺口回補到 3823.65、剩 3823.65–3840.90；重組 4h 收 3773.67，沒有收上 3805.05。本次 Twelve Data 計算的 4h EMA200 3819.86、4h 布林上軌 3842.53。帶寬 35.85 點，約 1.26 根本次 4h ATR（28.45）。（以下為週日 v2 的舊值）缺口下緣在 W49 週收上方 10.16 點、在 W49 最高上方 8.32 點；當時 4h EMA200 3835.04 與 30m 布林上軌 3836.77 都在缺口內。11/18 那天就是從這一帶跌下去的；到週日 v2 為止價格沒有回到這裡，本週一已回到。",
+      "low": 3805.05,
+      "high": 3840.9,
+      "role": "resistance"
+    },
+    {
+      "label": "11/16 高點帶",
+      "value": "3887.35–3901.23",
+      "basis": "價位沿用週日 v2（TradingView FX_IDC:XAUUSD，W49 收盤為止，可能已過時）；距離與回補以 Twelve Data 計算。實際成交價：11/16 07:00 那根 4h 最高 3901.23（W47 週高）；11/17 11:00 那根最高 3887.35；11/17 23:00 那根最高 3890.98。 帶寬 13.88 點，約 0.28 根 4h ATR。這是 11/18 下跌前兩天反彈的三次高點，三根都沒有收在 3887.35 之上（收 3874.49、3870.99、3855.11）。W46 週收 3883.94 在帶下緣之下 3.41 點。上緣距週收 106.34 點，約 2.17 根 4h ATR，屬本週較遠的目標。",
+      "low": 3887.35,
+      "high": 3901.23,
+      "role": "resistance"
+    },
+    {
+      "label": "週五低點帶",
+      "value": "3630.10–3650.26",
+      "basis": "價位沿用週日 v2（TradingView FX_IDC:XAUUSD，W49 收盤為止，可能已過時）；距離與回補以 Twelve Data 計算。實際成交價：12/4 15:00 那根 4h 最低 3630.10（30m 在 15:30 那根，週五最低）、最高 3650.26；11:00 那根最低 3641.79；19:00 那根最低 3630.77（30m 21:00 那根，非農公布前最後一根）。 帶寬 20.16 點，約 0.41 根 4h ATR。週五兩次跌到 3630 一帶（3630.10、3630.77）都沒有再往下；帶上緣 3650.26 就是 4h 向上缺口 3650.26–3711.40（12/4 15:00 與 23:00 兩根之間，未回補）的下緣。計算值 30m 布林下軌 3645.65 在帶內；4h EMA50 3674.76 在帶上緣上方 24.50 點。上週的決策帶 3615.85–3636.95 與本帶下段重疊。",
+      "low": 3630.1,
+      "high": 3650.26,
+      "role": "support"
+    },
+    {
+      "label": "本週低點帶",
+      "value": "3570.10–3587.11",
+      "basis": "價位沿用週日 v2（TradingView FX_IDC:XAUUSD，W49 收盤為止，可能已過時）；距離與回補以 Twelve Data 計算。實際成交價：12/2 11:00 那根 4h 最低 3570.10（全週最低，30m 同值；匯出日線記 3570.88，相差 0.78 點，兩個都列出）；12/2 07:00 那根最低 3570.70；12/1 07:00 那根最低 3587.11。 帶寬 17.01 點，約 0.35 根 4h ATR。週三先跌破週二低點 3587.11、到 3570.10 後，11:00 那根收 3608.07，收回 3587.11 之上。計算值 1wk 布林下軌 3581.11（20 根週收盤平均加減兩倍母體標準差）在帶內；4h 布林下軌 3559.06 在帶下緣之下 11.04 點；下方緊接舊缺口的未回補部分 3568.43–3570.10。",
+      "low": 3570.1,
+      "high": 3587.11,
+      "role": "support"
+    }
+  ],
+  "event_risk": [
+    {
+      "name": "Fed 行事曆：本週 FOMC 12/8–9 會議（另列）；靜默期到 12/10 結束；12/10 公開理事會議、12/11 Waller 座談、Cook 演說（另列）；沒有作證",
+      "scheduled_at": "2026-12-07T13:00:00+08:00"
+    },
+    {
+      "name": "美國 10 月貿易收支（BEA／Census）",
+      "scheduled_at": "2026-12-08T21:30:00+08:00"
+    },
+    {
+      "name": "FOMC 利率決議與聲明（12 月 8–9 日會議，附經濟預測）",
+      "scheduled_at": "2026-12-10T03:00:00+08:00"
+    },
+    {
+      "name": "美國 11 月 CPI（消費者物價指數）",
+      "scheduled_at": "2026-12-10T21:30:00+08:00"
+    },
+    {
+      "name": "Fed 公開理事會議（Open Board Meeting）",
+      "scheduled_at": "2026-12-10T23:00:00+08:00"
+    },
+    {
+      "name": "FOMC 靜默期結束（11/28 起，12/10 午夜止）",
+      "scheduled_at": "2026-12-11T13:00:00+08:00"
+    },
+    {
+      "name": "Fed 理事 Waller 座談（Payments，Atlantic Council 2026 Transatlantic Forum on GeoEconomics）",
+      "scheduled_at": "2026-12-12T03:00:00+08:00"
+    },
+    {
+      "name": "Fed 理事 Cook 演說（Continuous Improvement in Financial Stability Analysis）",
+      "scheduled_at": "2026-12-12T03:15:00+08:00"
+    },
+    {
+      "name": "CFTC 持倉報告（12/8 那期）",
+      "scheduled_at": "2026-12-12T04:30:00+08:00"
+    }
+  ],
+  "evidence_limits": [
+    "本期週間版僅一份報告，為單一來源；方向判斷沒有交叉檢驗。",
+    "週間版用 Twelve Data 自動資料計算，所有價位都是參考價；價位帶沿用週日版（TradingView 人工匯出）。實際下單前必須以 live TradingView 重新確認。",
+    "劇本以 4h 收盤確認（執行者選定，未經核准）。為了和週日版一致，本週 4h 由 30m 依 TradingView 切法重組；Twelve Data 自己的 4h（台北 04:00 開始那根）收 3809.94、高於 3805.05，兩種切法結果不同，本頁以重組結果判定「未觸發」。",
+    "週間版不更新 CFTC；最新仍是 12/1 那期，12/8 那期在台北 12/12（六）04:30 公布。",
+    "事件行事曆於 2026-12-09 重新查閱 Fed 與 BEA，未存頁面快照：已查閱、未存證。BLS 頁面拒絕自動存取，CPI 時間依 11/28 查閱與設定檔，本次未重新證實。",
+    "覆核由另一家模型（Grok）以固定題目做，只比對契約與封存資料，不判斷機率權重是否合理。"
+  ],
+  "disclaimer": "研究分享，不是投資建議。",
+  "reader": {
+    "headline_zh": "週四 03:00 FOMC、21:30 CPI 前，金價週一衝到 3823.65 未站穩，4h 收盤仍在 3759–3787；現約 3753（參考價）。",
+    "watch_zh": [
+      "3735.52：4h 收破轉劇本二（在現價下方約 17 點）",
+      "3805.05：週一盤中過、收盤沒站上，收上才算劇本一",
+      "週四 03:00 FOMC、21:30 CPI；23:00 Fed 理事會議"
+    ],
+    "last_week_zh": [
+      "劇本一：週一盤中到 3823.65，4h 收 3773.67，未觸發（TradingView 切法）",
+      "劇本二：最低 3747.70（12/8 01:30），沒有 4h 收破 3735.52",
+      "劇本三成立中：兩天 12 根 4h 收盤都在 3759–3787"
+    ],
+    "cftc_zh": "12/1 期（12/5 04:30 公布，週間版不更新）：大戶淨多 9.23 萬、連三期減少；空單 2.85 萬為 5/19 以來最高。",
+    "next_week": [
+      {
+        "date": "2026-12-10",
+        "time_zh": "03:00",
+        "event_zh": "FOMC 利率決議（記者會 03:30）"
+      },
+      {
+        "date": "2026-12-10",
+        "time_zh": "21:30",
+        "event_zh": "美國 11 月 CPI"
+      },
+      {
+        "date": "2026-12-10",
+        "time_zh": "23:00",
+        "event_zh": "Fed 公開理事會議"
+      },
+      {
+        "date": "2026-12-12",
+        "time_zh": "03:00／03:15",
+        "event_zh": "Waller 座談、Cook 演說"
+      },
+      {
+        "date": "2026-12-12",
+        "time_zh": "04:30",
+        "event_zh": "CFTC 12/8 期"
+      }
+    ]
+  },
+  "levels_chart": {
+    "file": "levels.png"
+  },
+  "news_digest": {
+    "window_start": "2026-12-02",
+    "window_end": "2026-12-08",
+    "items": [
+      {
+        "id": "N-20261204-01",
+        "date": "2026-12-04",
+        "category": "fed_macro",
+        "summary_zh": "11 月非農 −6,000 人、預期 +8.5 萬；失業率 4.0%（前月 4.1%），時薪月增 0.2%、年增 3%。",
+        "reaction_zh": "Investrade：12 月升息 1 碼仍被定價、2027 年續升押注減少；10 月下修到 +14.4 萬",
+        "confirmed": false,
+        "sources": [
+          {
+            "publisher": "Investrade",
+            "url": "https://investrade.com/market-review-december-04-2026/"
+          }
+        ]
+      },
+      {
+        "id": "N-20261204-03",
+        "date": "2026-12-04",
+        "category": "us_equity_ai",
+        "summary_zh": "WSJ 報導 OpenAI 年化營收停在 500 億美元、低於內部預估近兩成；Semafor 稱輝達將延後申報季報。",
+        "reaction_zh": "Nasdaq −2.37% 收 24,187、S&P 500 −1.47% 收 7,297（Investrade）",
+        "confirmed": false,
+        "sources": [
+          {
+            "publisher": "Investrade",
+            "url": "https://investrade.com/market-review-december-04-2026/"
+          }
+        ]
+      },
+      {
+        "id": "N-20261207-01",
+        "date": "2026-12-07",
+        "category": "us_equity_ai",
+        "summary_zh": "輝達延後申報季報、揭露內控重大缺失，跌 5.76%；Nasdaq 跌 1.49% 收 23,826。",
+        "reaction_zh": "S&P 500 跌 1.03%、道瓊跌 0.67%；同文稱黃金漲 0.54% 到 3,803.90",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "The Motley Fool（12/7 收盤）",
+            "url": "https://www.fool.com/coverage/stock-market-today/2026/12/07/stock-market-today-dec-7-nasdaq-tumbles-as-nvidia-s-ceo-controversy-and-anthropic-s-ai-slowdown-warning-rattle-wall-street/"
+          }
+        ]
+      },
+      {
+        "id": "N-20261207-02",
+        "date": "2026-12-07",
+        "category": "taiwan",
+        "summary_zh": "加權指數跌 2,077.18 點（−5.07%）收 38,886.28；外資及陸資賣超 107.07 億元。",
+        "reaction_zh": "三大法人合計賣超 206.77 億元（證交所）",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "臺灣證券交易所（市場成交資訊）",
+            "url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261207&response=json"
+          },
+          {
+            "publisher": "臺灣證券交易所（三大法人 12/7）",
+            "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=day&dayDate=20261207&response=json"
+          }
+        ]
+      },
+      {
+        "id": "N-20261208-01",
+        "date": "2026-12-08",
+        "category": "fed_macro",
+        "summary_zh": "FOMC 決議前 FedWatch 升 1 碼機率近 95%；市場另押 2027 年 1、4 月各再升 1 碼。",
+        "reaction_zh": "11 月 CPI 市場預期年增維持 3.7%、核心由 2.6% 升到 2.9%（FXStreet 引述）",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "FXStreet（2026-12-08 18:12 GMT）",
+            "url": "https://www.fxstreet.com/news/gold-price-slips-below-3-800-as-feds-2027-rate-path-looms-202612081812"
+          },
+          {
+            "publisher": "FXStreet（2026-12-08 23:19 GMT）",
+            "url": "https://www.fxstreet.com/news/gold-loses-momentum-to-near-3-750-ahead-of-fed-rate-decision-202612082319"
+          }
+        ]
+      },
+      {
+        "id": "N-20261208-02",
+        "date": "2026-12-08",
+        "category": "gold",
+        "summary_zh": "金價測 3,800 未過、回落到 3,776；台北週三早盤再退到約 3,750（FXStreet 報價）。",
+        "reaction_zh": "報導把回落歸於 FOMC 與 CPI 前的觀望；本報告計價以 Twelve Data 為準",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "FXStreet（2026-12-08 18:12 GMT）",
+            "url": "https://www.fxstreet.com/news/gold-price-slips-below-3-800-as-feds-2027-rate-path-looms-202612081812"
+          },
+          {
+            "publisher": "FXStreet（2026-12-08 23:19 GMT）",
+            "url": "https://www.fxstreet.com/news/gold-loses-momentum-to-near-3-750-ahead-of-fed-rate-decision-202612082319"
+          }
+        ]
+      },
+      {
+        "id": "N-20261208-03",
+        "date": "2026-12-08",
+        "category": "geopolitics_oil",
+        "summary_zh": "報導稱荷莫茲附近攻擊幾乎每天發生，油價仍跌：WTI 收 81.46、Brent 收 89.67。",
+        "reaction_zh": "彭博說法經 Finimize 轉述、未見獨立證實；頁面未標日期，依內文判為 12/8",
+        "confirmed": false,
+        "sources": [
+          {
+            "publisher": "Finimize（未標日期）",
+            "url": "https://finimize.com/content/oil-slipped-even-as-hormuz-shipping-attacks-intensified"
+          }
+        ]
+      },
+      {
+        "id": "N-20261208-04",
+        "date": "2026-12-08",
+        "category": "taiwan",
+        "summary_zh": "加權指數漲 90.53 點收 38,976.81；外資及陸資賣超 249.46 億元。",
+        "reaction_zh": "三大法人合計賣超 282.13 億元（證交所）",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "臺灣證券交易所（市場成交資訊）",
+            "url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261208&response=json"
+          },
+          {
+            "publisher": "臺灣證券交易所（三大法人 12/8）",
+            "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=day&dayDate=20261208&response=json"
+          }
+        ]
+      }
+    ],
+    "timeline_3m": [
+      {
+        "id": "N-20261123-01",
+        "date": "2026-11-23",
+        "category": "us_equity_ai",
+        "summary_zh": "Nvidia 董事會讓黃仁勳回任執行長，股價收漲逾 31%；S&P 500 +4.74%、Nasdaq +6.51%。"
+      },
+      {
+        "id": "N-20261124-01",
+        "date": "2026-11-24",
+        "category": "gold",
+        "summary_zh": "12 月期金跌 2.45% 收 3,561.90、白銀跌 5.54% 收 40.78，回吐前一天大半漲幅。"
+      },
+      {
+        "id": "N-20261124-04",
+        "date": "2026-11-24",
+        "category": "taiwan",
+        "summary_zh": "台股兩天漲 4,089.06 點收 40,122.35；11/24 單日 +3,310.46 點（+8.99%）。"
+      },
+      {
+        "id": "N-20261125-01",
+        "date": "2026-11-25",
+        "category": "fed_macro",
+        "summary_zh": "10 月 PCE 年增 3.8%、核心 3.3%（月增皆 0.3%）；第三季 GDP 二估上修到年化 4.3%。"
+      },
+      {
+        "id": "N-20261125-02",
+        "date": "2026-11-25",
+        "category": "gold",
+        "summary_zh": "現貨金 PCE 公布後急跌到約 3,426，15 個月低點，隨即收回；白銀低點約 38.2。"
+      },
+      {
+        "id": "N-20261125-03",
+        "date": "2026-11-25",
+        "category": "taiwan",
+        "summary_zh": "加權指數跌 1,926.92 點（−4.80%）收 38,195.43；外資單日賣超 1,236.55 億元。"
+      },
+      {
+        "id": "N-20261126-01",
+        "date": "2026-11-26",
+        "category": "geopolitics_oil",
+        "summary_zh": "胡塞稱襲擊沙烏地 Ras Tanura，伊朗稱兩艘油輪在荷姆茲附近觸雷；Brent 收 96.57。"
+      },
+      {
+        "id": "N-20261127-01",
+        "date": "2026-11-27",
+        "category": "us_equity_ai",
+        "summary_zh": "美股反彈：S&P 500 收 7,297.49、Nasdaq 收 24,129.50；S&P 一週漲約 5.6%。"
+      }
+    ],
+    "themes_6m": [
+      {
+        "id": "T-IRAN-OIL",
+        "title_zh": "伊朗衝突與油價",
+        "since": "2026-02-28",
+        "status_zh": "荷莫茲攻擊報導未停，但 12/8 Brent −0.2% 收 89.67、WTI 81.46（Finimize 轉述，未獨立證實）。",
+        "as_of": "2026-12-08"
+      },
+      {
+        "id": "T-FED-HIKE",
+        "title_zh": "Fed 重回升息與高殖利率",
+        "since": "2026-06-17",
+        "status_zh": "12/8 FedWatch 升 1 碼機率近 95%，另押 2027 年 1、4 月再升；決議台北 12/10 03:00（FXStreet）。",
+        "as_of": "2026-12-08"
+      },
+      {
+        "id": "T-AI-CAPEX",
+        "title_zh": "AI 支出與回收疑慮",
+        "since": "2026-06-05",
+        "status_zh": "12/7 輝達延後申報季報、揭露內控重大缺失，跌 5.76%；Nasdaq −1.49%（Motley Fool）。",
+        "as_of": "2026-12-08"
+      },
+      {
+        "id": "T-GOLD-DOWN",
+        "title_zh": "黃金從 1 月高點回落",
+        "since": "2026-01-29",
+        "status_zh": "現貨金（Twelve Data）週一盤中 3,823.65 後回落，12/9 08:00 約 3,752.86；週日的三個劇本都未出界（本報告計算）。",
+        "as_of": "2026-12-08"
+      },
+      {
+        "id": "T-TW-OUTFLOW",
+        "title_zh": "外資賣台股、台幣走貶",
+        "since": "2026-10-06",
+        "status_zh": "12/7 加權指數 −5.07% 收 38,886.28、外資賣超 107.07 億；12/8 +90.53 點、外資再賣 249.46 億（證交所）。",
+        "as_of": "2026-12-08"
+      }
+    ],
+    "weekly_change": [
+      {
+        "asset_zh": "黃金（COMEX 期貨）",
+        "symbol": "GC=F",
+        "close": 3778.3999,
+        "close_date": "2026-12-08",
+        "change": 4.15,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "S&P 500",
+        "symbol": "^GSPC",
+        "close": 7257.0801,
+        "close_date": "2026-12-08",
+        "change": -1.99,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "Nasdaq",
+        "symbol": "^IXIC",
+        "close": 24026.1055,
+        "close_date": "2026-12-08",
+        "change": -3.12,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "加權指數",
+        "symbol": "^TWII",
+        "close": 38886.2812,
+        "close_date": "2026-12-07",
+        "change": -6.39,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "Brent 原油",
+        "symbol": "BZ=F",
+        "close": 90.67,
+        "close_date": "2026-12-08",
+        "change": -4.35,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "美 10 年期殖利率",
+        "symbol": "^TNX",
+        "close": 5.004,
+        "close_date": "2026-12-08",
+        "change": -5.0,
+        "unit": "bp"
+      },
+      {
+        "asset_zh": "美元指數",
+        "symbol": "DX-Y.NYB",
+        "close": 104.753,
+        "close_date": "2026-12-08",
+        "change": 0.03,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "美元／台幣",
+        "symbol": "TWD=X",
+        "close": 32.9648,
+        "close_date": "2026-12-08",
+        "change": 0.28,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "VIX",
+        "symbol": "^VIX",
+        "close": 21.83,
+        "close_date": "2026-12-08",
+        "change": 13.34,
+        "unit": "pct"
+      }
+    ],
+    "weekly_change_provider": "Yahoo Finance 日收盤（yfinance）",
+    "sentiment": "risk_off",
+    "sentiment_zh": "輝達財報風波拖累科技股、台股單日跌 5%；市場等 FOMC 升息",
+    "top_zh": [
+      "12/7 輝達延後申報季報、揭露內控缺失，跌 5.76%；Nasdaq −1.49%",
+      "12/7 台股跌 2,077 點（−5.07%），外資兩天賣超約 356 億元",
+      "FOMC 前 FedWatch 升 1 碼機率近 95%；週四 CPI 預期年增 3.7%"
+    ]
+  },
+  "invalidation": "4h 收盤站上 3805.05，或 4h 收盤跌破 3735.52——任一發生即脫離整理區間，屆時以 live 結構重新評估。",
+  "public_shape": "market_only"
+}
