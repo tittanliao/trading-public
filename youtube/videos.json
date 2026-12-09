@@ -583,7 +583,7 @@
   {
    "id": "8Ng5x4ADJ-4",
    "kind": "long",
-   "title": "黃金一週跌 8.9%，印度金飾加價卻翻倍！本週（11/23–11/27）盯 PCE 與 2 個價位｜2026W48 黃金週報",
+   "title": "央行買滿還不停手，金價為何照樣大跌？｜黃金筆記",
    "published": "2026-11-23 07:30",
    "study": null,
    "week": "2026-W48",
@@ -653,6 +653,37 @@
    "public_no": "26W49"
   },
   {
+   "id": "Ff_e4CLahKU",
+   "kind": "long",
+   "title": "非農夜黃金急跌33美元、4小時收回，接下來3週卻跌一成｜黃金筆記",
+   "published": "2026-12-03 20:00",
+   "study": "RS-XAUUSD-20261102-001",
+   "week": null,
+   "series": "event",
+   "public_no": "SP03",
+   "next_research": "非農公布後沒幾天聯準會就開會：黃金在非農那天的動，和決議那天的動，是同一個方向，還是互相抵銷"
+  },
+  {
+   "id": "S7mhMlMJ82o",
+   "kind": "short",
+   "title": "11/6 非農那晚黃金 4 小時就收回，接下來 3 週跌了一成 #黃金 #shorts",
+   "published": "2026-12-03 20:30",
+   "study": "RS-XAUUSD-20261102-001",
+   "week": null,
+   "series": "event",
+   "public_no": "SP03"
+  },
+  {
+   "id": "SP4CFc6N4RY",
+   "kind": "short",
+   "title": "12/4 非農夜，黃金半小時動多少才算大？ #黃金 #shorts",
+   "published": "2026-12-04 07:30",
+   "study": "RS-XAUUSD-20261102-001",
+   "week": null,
+   "series": "event",
+   "public_no": "SP03"
+  },
+  {
    "id": "gP4Ni6A9LP8",
    "kind": "short",
    "title": "金價週二晚上跌破 3,616！黃金週報週間追蹤：站回 3,637，還是跌破 3,546？ #黃金 #shorts",
@@ -661,6 +692,47 @@
    "week": "2026-W49",
    "series": "weekly",
    "public_no": "26W49"
+  },
+  {
+   "id": "PKnUB4oreEw",
+   "kind": "long",
+   "title": "非農不如預期，金價從下午低點大漲 165 美元！本週（12/7–12/11）利率決議、CPI 擠同一天｜2026W50 黃金週報",
+   "published": "2026-12-06 20:30",
+   "study": null,
+   "week": "2026-W50",
+   "series": "weekly",
+   "public_no": "26W50",
+   "next_research": "以前利率決議和物價數字擠在同一週的時候，金價一週裡最高到最低，都差多少"
+  },
+  {
+   "id": "OSJQytC9hAU",
+   "kind": "short",
+   "title": "非農不如預期，金價從下午低點大漲 165 美元",
+   "published": "2026-12-06 21:00",
+   "study": null,
+   "week": "2026-W50",
+   "series": "weekly",
+   "public_no": "26W50"
+  },
+  {
+   "id": "4aH0iZiPRmo",
+   "kind": "short",
+   "title": "這週四金價一天過兩關：利率決議＋CPI，只隔 18.5 小時",
+   "published": "2026-12-07 07:30",
+   "study": null,
+   "week": "2026-W50",
+   "series": "weekly",
+   "public_no": "26W50"
+  },
+  {
+   "id": "UgNOVUINDC4",
+   "kind": "short",
+   "title": "黃金週報週間追蹤｜金價週一衝到 3,824 沒站住：截至週二收盤，週五前只看 3,805 和 3,736 #黃金 #shorts",
+   "published": "2026-12-09 20:00",
+   "study": null,
+   "week": "2026-W50",
+   "series": "weekly",
+   "public_no": "26W50"
   }
  ]
 }
