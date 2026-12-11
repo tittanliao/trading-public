@@ -1,0 +1,48 @@
+{
+  "study_id": "RS-XAUUSD-20261211-001",
+  "note": "Where each input this script reads comes from. Stage a file with the matching sha256 at the given path before running analysis.py.",
+  "inputs": {
+    "local-inputs/original-xau30.json": {
+      "original_filename": "XAUUSD_30min.raw.json",
+      "sha256": "87fa1e719df9708ecf38837a5632ea44eab397715e6b66ff06145349cda0928e",
+      "size_bytes": 45946,
+      "role": "xau_30m"
+    },
+    "local-inputs/original-xau4h.json": {
+      "original_filename": "XAUUSD_4h.raw.json",
+      "sha256": "aae60d82047842d554f58d64d6c123443de22b90ecd927831674fbcf11530111",
+      "size_bytes": 13889,
+      "role": "xau_4h"
+    },
+    "local-inputs/original-eur30.json": {
+      "original_filename": "EURUSD_30min.raw.json",
+      "sha256": "030977e4d4c2a53d12c99ae22fd068fd03f21b9d0fec11b9fd3018a2a9583fee",
+      "size_bytes": 41185,
+      "role": "eurusd_30m"
+    },
+    "local-inputs/original-jpy30.json": {
+      "original_filename": "USDJPY_30min.raw.json",
+      "sha256": "dd343001825329b0d47a8c9f62658b5956a75e5e39a98a775509a0ff0a6730ba",
+      "size_bytes": 44361,
+      "role": "usdjpy_30m"
+    },
+    "local-inputs/event-facts.json": {
+      "original_filename": "external_facts.json",
+      "sha256": "3e66782ad5273fe13c932e439c9a4165678107db6d27b880efb6105708368028",
+      "size_bytes": 6384,
+      "role": "external_facts"
+    },
+    "local-inputs/snapshot-xau30.json": {
+      "original_filename": "XAUUSD_30min.raw.json",
+      "sha256": "80a172866dd5658a4e647b9699f11a9e706d01fe18258343c891116b944d7b4a",
+      "size_bytes": 45953,
+      "role": "snapshot_1700_xau30"
+    },
+    "local-inputs/snapshot-eur30.json": {
+      "original_filename": "EURUSD_30min.raw.json",
+      "sha256": "ee09e7d065027f692d66cf57e8f47bfcd833e7cca20a2b080809c249a12b436d",
+      "size_bytes": 41183,
+      "role": "snapshot_1700_eur30"
+    }
+  }
+}

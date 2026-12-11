@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "id": "RS-XAUUSD-20261211-001",
+  "revision": 1,
+  "title": "XAU/USD 2026-12-10: where in time the drop happened — around the FOMC statement or after the November CPI release (descriptive, single event)",
+  "market": "XAUUSD",
+  "strategy": "none — descriptive single-event study on 30-minute bars",
+  "status": "confirmed",
+  "created_on": "2026-12-11",
+  "question": "Was the 2026-12-10 gold drop concentrated after the CPI release (13:30 UTC), around the FOMC statement (2026-12-09 19:00 UTC), or neither?",
+  "hypothesis": "The temporal alignment of the drop with CPI is descriptive, not evidence of causation.",
+  "headline": {
+    "net_drop_from_post_fomc_peak": -154.97131,
+    "down_bars_after_cpi": "13/14",
+    "eurusd_after_cpi_pct": -0.8839,
+    "share_after_cpi_pct_from_peak": 68.33,
+    "share_after_cpi_pct_from_pre_fomc_close": 120.49
+  },
+  "findings": [
+    {
+      "tone": "info",
+      "title": "Net drop mostly after the CPI release (anchor-sensitive)",
+      "detail": "From the post-FOMC peak: before CPI 31.67%, first 2 h after 35.64%, the next ~5 h 32.69%. From the pre-FOMC close the pre-CPI part is a net gain. A net-change split by time, not a causal share.",
+      "title_zh": "淨跌多半發生在 CPI 公布之後，起算點會影響占比",
+      "detail_zh": "從 FOMC 後高點到 12/11（五）04:30 收盤淨跌 154.97；公布前 31.67%、公布後兩小時 35.64%、再之後約五小時 32.69%。改用 FOMC 前收盤起算時，公布前是淨漲。這是按時間切的淨變動，不是因果貢獻率。"
+    },
+    {
+      "tone": "warn",
+      "title": "CPI was not a hot surprise",
+      "detail": "All four CPI figures matched the FactSet consensus (via FatTail); no evidence that a hotter-than-expected print drove the drop.",
+      "title_zh": "CPI 並非偏熱意外",
+      "detail_zh": "四項 CPI 都符合 FatTail 轉述的 FactSet 共識；未見偏熱意外，但符合預期也不能排除 CPI 影響。"
+    },
+    {
+      "tone": "warn",
+      "title": "Single event, confounded",
+      "detail": "Same-day Fed hike and higher dots, dollar strength; cannot attribute cause.",
+      "title_zh": "一次事件，分不開多個解釋",
+      "detail_zh": "同日凌晨還有升息與點陣圖上修，匯率同步變化；無法把下跌歸因於 CPI。殖利率指標、時點與數字不足，方向 unknown。"
+    }
+  ],
+  "policy_impacts": [],
+  "theme": "market_structure",
+  "card_summary": "The drop aligns in time with the CPI release; a single event cannot establish causation. Includes a 17:00 Taipei snapshot.",
+  "title_zh": "12/10 金價下跌，跟 CPI 有沒有關？（描述性事件研究）",
+  "question_zh": "12/10 金價下跌主要發生在 FOMC 聲明附近，還是 CPI 公布之後？僅比較時間分布，不判定因果。",
+  "card_summary_zh": "時間點對得上 CPI 之後，沒有證據是 CPI 本身造成。單一事件；原研究截至 12/11（五）04:30，另附 17:00 台北快照。",
+  "limitations_zh": [
+    "單一事件、描述性比較，不能推論因果，也不是下一次事件的預測。",
+    "Twelve Data 報價；30 分 K 時間戳是 UTC 開盤，台北為 UTC+8。高點的精確分鐘及棒內先後 unknown。",
+    "來源含有未獨立核實的週末 K；排名並列含週末與排除週末，樣本只有約八天。",
+    "共識為 FatTail 轉述 FactSet；殖利率說法指標與時點不同且沒有數字，方向 unknown。",
+    "原分析截至 12/11（五）04:30；17:00 為新增快照，兩個截止點不可混用。"
+  ],
+  "interpretation_zh": "只描述時間先後：時間點對得上 CPI 之後，沒有證據是 CPI 本身造成。不改任何交易規則。17:00 快照：FOMC 後高點 3,852.46 到收盤 3,712.58，淨跌 139.88；CPI 後淨跌 90.81；EUR/USD −0.26%；12:00 那根低點 3,642.59 之後反彈 69.99。12:00 是該半小時的開盤時間，無法確定棒內最低點的精確分鐘。",
+  "presentation": [
+    {
+      "type": "findings",
+      "source": "findings"
+    },
+    {
+      "type": "metric_table",
+      "source": "headline",
+      "title": "原研究：截至 12/11（五）04:30 台北",
+      "keys": [
+        "net_drop_from_post_fomc_peak",
+        "down_bars_after_cpi",
+        "eurusd_after_cpi_pct",
+        "share_after_cpi_pct_from_peak",
+        "share_after_cpi_pct_from_pre_fomc_close"
+      ]
+    },
+    {
+      "type": "metric_table",
+      "source": "snapshot_1700",
+      "title": "新增快照：截至 12/11（五）17:00 台北",
+      "keys": [
+        "as_of_taipei",
+        "end",
+        "peak",
+        "peak_to_end_change",
+        "cpi_to_end",
+        "eurusd_cpi_to_end",
+        "intraday_low"
+      ]
+    },
+    {
+      "type": "interpretation",
+      "source": "interpretation_zh"
+    },
+    {
+      "type": "limitations",
+      "source": "limitations_zh"
+    },
+    {
+      "type": "evidence_links"
+    }
+  ],
+  "public_release": {
+    "status": "reviewed",
+    "raw_csv_included": false,
+    "private_conversation_included": false,
+    "aggregate_results_included": true,
+    "method_included": true,
+    "charts_included": false
+  }
+}

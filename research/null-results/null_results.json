@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T08:43:26+08:00",
+  "generated_at": "2026-12-11T18:11:03+08:00",
   "purpose": "A machine-readable map of what has been ruled out and how tightly, so a session can ask what is already closed before spending effort reopening it.",
   "how_to_read": {
     "verdicts": {
@@ -15,7 +15,7 @@
     "extending": "Add a hypothesis to a sweep runner, or add a study. This file is derived and regenerated; editing it by hand would make it drift from the evidence."
   },
   "totals": {
-    "studies": 86,
+    "studies": 87,
     "sweep_studies": [
       "RS-XAUUSD-20260824-001",
       "RS-XAUUSD-20260824-002",
@@ -6000,6 +6000,19 @@
       "reason": "None (descriptive, research only). TAIEX up 1.5-3% on thin trading value (value ratio in the bottom 20% of the past year) versus the same rallies on normal value, discovery 1998-07-14..2015-05-29 (25 vs 117 events) against validation 2015-06-01..2026-11-23 (26 vs 64): the 1-day, 5-day excess return and the 20-day give-back share differ in discovery (-1.01, -2.04, +28.0 points; Holm pass) but not in validation (+0.12, +1.63, -7.0 points; one-sided p 0.60, 0.87, 0.70), so not separable; the 20-day excess return is not separable (-0.62 points, smallest resolvable about 3). The two groups are not the same kind of day (24 of 25 discovery thin events followed a falling 5 days). Secondary results are not conclusions.",
       "status": "confirmed",
       "created_on": "2026-12-02"
+    },
+    {
+      "entry_id": "RS-XAUUSD-20261211-001",
+      "study_id": "RS-XAUUSD-20261211-001",
+      "kind": "study",
+      "family": "none — descriptive single-event study",
+      "origin": "programme",
+      "claim": "XAU/USD 2026-12-10: where in time the drop happened — around the FOMC statement or after the November CPI release (descriptive, single event)",
+      "null_tested_against": null,
+      "verdict": "study_level",
+      "reason": "None (research only)",
+      "status": "confirmed",
+      "created_on": "2026-12-11"
     }
   ],
   "generated_by": "trading-private research pipeline"

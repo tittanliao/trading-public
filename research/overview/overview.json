@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T20:44:20+08:00",
+  "generated_at": "2026-12-11T18:12:10+08:00",
   "kinds": {
     "rule": {
       "label_zh": "已成規則",
@@ -171,7 +171,7 @@
         "反向單前瞻檢驗（PREREG-20261202-001）",
         "請分析的部位狀態"
       ],
-      "last_date": "2026-12-02"
+      "last_date": "2026-12-09"
     },
     {
       "id": "xau_30m_long",
@@ -194,7 +194,7 @@
         "CFTC 長期研究的價格",
         "週報"
       ],
-      "last_date": "2026-11-27"
+      "last_date": "2026-12-04"
     },
     {
       "id": "weekly_manual_set",
@@ -204,7 +204,7 @@
       "blocks_zh": [
         "週報"
       ],
-      "last_date": "2026-11-28"
+      "last_date": "2026-12-06"
     },
     {
       "id": "cftc_transcription",
@@ -214,7 +214,7 @@
       "blocks_zh": [
         "週報 CFTC 段落"
       ],
-      "last_date": "2026-11-17"
+      "last_date": "2026-12-01"
     },
     {
       "id": "cftc_archive",
@@ -2246,6 +2246,28 @@
           "says_zh": "探索段隔天 −1.01、5 天 −2.04、全部吐回 +28.0 個百分點（25 對 117 次）；驗證段 +0.12、+1.63、−7.0（26 對 64 次）都不過；20 天 −0.62，分不出（約 ±3）"
         }
       ]
+    },
+    {
+      "id": "K-MAC-005",
+      "topic": "macro",
+      "kind": "reference",
+      "strength": "weak",
+      "statement_zh": "2026-12-10 金價下跌：淨跌多半發生在 CPI 公布之後，但 CPI 四項都符合共識、同日凌晨還有升息，沒有證據把下跌歸因於 CPI 本身（單一事件、描述性）",
+      "detail_zh": "FOMC 後高點 3,852.46 到 12/11 04:30 收盤 3,697.49，淨跌 154.97（−4.02%）；按時間切，CPI 後 7 小時約占 68%（改用 FOMC 前收盤起算則 CPI 前是淨漲，占比隨起算點變很多）。CPI 後 14 根 30 分 K 有 13 根收黑；同段歐元、日圓都轉弱（−0.88%、約 −0.34%）。 修訂 1c 另附 12/11（五）17:00 台北快照：高點起算淨跌 139.88、CPI 後淨跌 90.81、歐元兌美幣 −0.26%；12:00 那根低點 3,642.59 後反彈 69.99。兩個截止點分開，結論不變。",
+      "how_to_use_zh": "講事件時說「時間點對得上 CPI 之後」，不要說「因為 CPI」；占比要寫起算點。",
+      "policy_ref": null,
+      "prereg_ref": null,
+      "backlog_ref": null,
+      "supersedes": null,
+      "since": "2026-12-11",
+      "reviewed_on": "2026-12-11",
+      "preliminary": null,
+      "evidence": [
+        {
+          "study_id": "RS-XAUUSD-20261211-001",
+          "says_zh": "淨跌 −4.02%；CPI 後約 68%（高點起算）；CPI 四項符合 FactSet 共識（FatTail 轉述）；歐元、日圓同時轉弱"
+        }
+      ]
     }
   ],
   "locked_entries": [
@@ -2602,10 +2624,10 @@
       "theme": "market_structure",
       "title": "TAIEX: days up 1.5-3% on thin trading value (bottom 20% of the past year's weekday value ratios) versus the same rallies on normal value — excess return 1, 5 and 20 sessions later and the give-back share (1998-2026, discovery/validation split at 2015-06-01; pre-registered)",
       "title_zh": "台股成交很少的大漲（漲 1.5%–3%），之後怎麼走（事先登記）",
-      "summary_zh": null,
+      "summary_zh": "加權指數一天漲 1.5%–3%：1998–2015 年，成交很少的 25 次裡有 17 次（68%）在 20 個交易日內全部吐回，成交正常的 117 次裡 48 次（41%）；2015 年之後，成交很少的 25 次裡 10 次（40%），成交正常的 63 次裡 28 次（44%）。早期的差距在 2015 年之後的資料裡沒有看到，所以不算分得出。",
       "superseded_by": null,
-      "visibility": "private",
-      "url": null,
+      "visibility": "public",
+      "url": "research/studies/RS-TX-20261202-001/",
       "claims": [
         "K-TX-010"
       ]
@@ -3735,6 +3757,22 @@
       "url": "research/studies/RS-XAUUSD-20261116-001/",
       "claims": [
         "K-MKT-004"
+      ]
+    },
+    {
+      "id": "RS-XAUUSD-20261211-001",
+      "market": "XAUUSD",
+      "status": "confirmed",
+      "revision": 1,
+      "theme": "market_structure",
+      "title": "XAU/USD 2026-12-10: where in time the drop happened — around the FOMC statement or after the November CPI release (descriptive, single event)",
+      "title_zh": "12/10 金價下跌，跟 CPI 有沒有關？（描述性事件研究）",
+      "summary_zh": "時間點對得上 CPI 之後，沒有證據是 CPI 本身造成。單一事件；原研究截至 12/11（五）04:30，另附 17:00 台北快照。",
+      "superseded_by": null,
+      "visibility": "public",
+      "url": "research/studies/RS-XAUUSD-20261211-001/",
+      "claims": [
+        "K-MAC-005"
       ]
     }
   ]

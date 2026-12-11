@@ -1,0 +1,365 @@
+{
+  "windows": {
+    "FOMC_30m": {
+      "start": 3785.38216,
+      "end": 3734.02623,
+      "change": -51.35593,
+      "change_pct": -1.3567,
+      "high": 3792.25047,
+      "high_bar_taipei": "12-10 03:00",
+      "low": 3720.33084,
+      "low_bar_taipei": "12-10 03:00",
+      "bars": 1
+    },
+    "FOMC_60m": {
+      "start": 3785.38216,
+      "end": 3788.76642,
+      "change": 3.38426,
+      "change_pct": 0.0894,
+      "high": 3797.08384,
+      "high_bar_taipei": "12-10 03:30",
+      "low": 3720.33084,
+      "low_bar_taipei": "12-10 03:00",
+      "bars": 2
+    },
+    "FOMC_120m": {
+      "start": 3785.38216,
+      "end": 3849.06178,
+      "change": 63.67962,
+      "change_pct": 1.6823,
+      "high": 3850.01048,
+      "high_bar_taipei": "12-10 04:30",
+      "low": 3720.33084,
+      "low_bar_taipei": "12-10 03:00",
+      "bars": 4
+    },
+    "CPI_30m": {
+      "start": 3803.38983,
+      "end": 3790.37766,
+      "change": -13.01217,
+      "change_pct": -0.3421,
+      "high": 3816.35691,
+      "high_bar_taipei": "12-10 21:30",
+      "low": 3760.9213,
+      "low_bar_taipei": "12-10 21:30",
+      "bars": 1
+    },
+    "CPI_60m": {
+      "start": 3803.38983,
+      "end": 3786.46606,
+      "change": -16.92377,
+      "change_pct": -0.445,
+      "high": 3816.35691,
+      "high_bar_taipei": "12-10 21:30",
+      "low": 3760.9213,
+      "low_bar_taipei": "12-10 21:30",
+      "bars": 2
+    },
+    "CPI_120m": {
+      "start": 3803.38983,
+      "end": 3748.1566,
+      "change": -55.23323,
+      "change_pct": -1.4522,
+      "high": 3816.35691,
+      "high_bar_taipei": "12-10 21:30",
+      "low": 3744.95002,
+      "low_bar_taipei": "12-10 23:00",
+      "bars": 4
+    },
+    "FOMC_to_preCPI": {
+      "start": 3785.38216,
+      "end": 3803.38983,
+      "change": 18.00767,
+      "change_pct": 0.4757,
+      "high": 3852.46272,
+      "high_bar_taipei": "12-10 05:00",
+      "low": 3720.33084,
+      "low_bar_taipei": "12-10 03:00",
+      "bars": 37
+    },
+    "CPI_to_last": {
+      "start": 3803.38983,
+      "end": 3697.49141,
+      "change": -105.89842,
+      "change_pct": -2.7843,
+      "high": 3816.35691,
+      "high_bar_taipei": "12-10 21:30",
+      "low": 3695.4915,
+      "low_bar_taipei": "12-11 03:30",
+      "bars": 14
+    },
+    "preFOMC_to_last": {
+      "start": 3785.38216,
+      "end": 3697.49141,
+      "change": -87.89075,
+      "change_pct": -2.3218,
+      "high": 3852.46272,
+      "high_bar_taipei": "12-10 05:00",
+      "low": 3695.4915,
+      "low_bar_taipei": "12-11 03:30",
+      "bars": 51
+    }
+  },
+  "schema_version": 1,
+  "study_id": "RS-XAUUSD-20261211-001",
+  "generated_at": "2026-12-11T10:04:01+00:00",
+  "revision": 1,
+  "assumptions": {
+    "timestamps": "UTC, bar OPEN (verified: 4h open == 30m open at the same time, 48 checks)",
+    "taipei": "UTC+8",
+    "last_complete_bar": "12-11 04:00 Taipei open (closes 12-11 04:30)",
+    "events_utc": {
+      "FOMC": "2026-12-09T19:00:00",
+      "CPI": "2026-12-10T13:30:00"
+    }
+  },
+  "peak": {
+    "bar_taipei": "12-10 05:00",
+    "high": 3852.46272,
+    "minutes_after_FOMC": 120
+  },
+  "end": {
+    "bar_taipei_open": "12-11 04:00",
+    "close": 3697.49141
+  },
+  "net_drop_decomposition": {
+    "primary": {
+      "anchor": "post-FOMC peak high, bar 12-10 05:00 Taipei",
+      "start_price": 3852.46272,
+      "end_price": 3697.49141,
+      "total_change": -154.97131,
+      "total_pct": -4.0227,
+      "segments": [
+        {
+          "segment": "A_start_to_preCPI",
+          "end_bar_taipei_close_of": "12-10 21:00",
+          "end_price": 3803.38983,
+          "change": -49.07289,
+          "share_of_net_pct": 31.67
+        },
+        {
+          "segment": "B_CPI_0_120m",
+          "end_bar_taipei_close_of": "12-10 23:00",
+          "end_price": 3748.1566,
+          "change": -55.23323,
+          "share_of_net_pct": 35.64
+        },
+        {
+          "segment": "C_after_120m_to_last",
+          "end_bar_taipei_close_of": "12-11 04:00",
+          "end_price": 3697.49141,
+          "change": -50.66519,
+          "share_of_net_pct": 32.69
+        }
+      ]
+    },
+    "sensitivity_pre_FOMC_close": {
+      "anchor": "pre-FOMC close, bar 12-10 02:30 Taipei",
+      "start_price": 3785.38216,
+      "end_price": 3697.49141,
+      "total_change": -87.89075,
+      "total_pct": -2.3218,
+      "segments": [
+        {
+          "segment": "A_start_to_preCPI",
+          "end_bar_taipei_close_of": "12-10 21:00",
+          "end_price": 3803.38983,
+          "change": 18.00767,
+          "share_of_net_pct": -20.49
+        },
+        {
+          "segment": "B_CPI_0_120m",
+          "end_bar_taipei_close_of": "12-10 23:00",
+          "end_price": 3748.1566,
+          "change": -55.23323,
+          "share_of_net_pct": 62.84
+        },
+        {
+          "segment": "C_after_120m_to_last",
+          "end_bar_taipei_close_of": "12-11 04:00",
+          "end_price": 3697.49141,
+          "change": -50.66519,
+          "share_of_net_pct": 57.65
+        }
+      ]
+    },
+    "note": "net change split by time; rebounds offset drops; not a causal share"
+  },
+  "event_bar_ranges": {
+    "FOMC": {
+      "bar_taipei": "12-10 03:00",
+      "range": 71.91963,
+      "close_minus_open": -50.75236,
+      "vs_all_bars_before_FOMC": {
+        "n": 348,
+        "below": 347,
+        "percentile": 99.7,
+        "rank_from_top": 2
+      },
+      "vs_weekday_bars_before_FOMC": {
+        "n": 252,
+        "below": 251,
+        "percentile": 99.6,
+        "rank_from_top": 2
+      },
+      "vs_all_bars_before_this_event": {
+        "n": 348,
+        "below": 347,
+        "percentile": 99.7,
+        "rank_from_top": 2
+      },
+      "vs_same_half_hour_prior_weekdays": {
+        "n": 5,
+        "below": 5,
+        "percentile": 100.0,
+        "rank_from_top": 1,
+        "values": [
+          4.85,
+          6.93,
+          22.79,
+          10.44,
+          11.37
+        ]
+      },
+      "pool_notes": "pools start at the file's first bar 2026-12-02 13:00 UTC; weekday = UTC open weekday Mon-Fri; the FOMC-bar pool excludes the FOMC bar itself; the 'before this event' pool for CPI includes the FOMC bars"
+    },
+    "CPI": {
+      "bar_taipei": "12-10 21:30",
+      "range": 55.43561,
+      "close_minus_open": -13.22096,
+      "vs_all_bars_before_FOMC": {
+        "n": 348,
+        "below": 347,
+        "percentile": 99.7,
+        "rank_from_top": 2
+      },
+      "vs_weekday_bars_before_FOMC": {
+        "n": 252,
+        "below": 251,
+        "percentile": 99.6,
+        "rank_from_top": 2
+      },
+      "vs_all_bars_before_this_event": {
+        "n": 385,
+        "below": 380,
+        "percentile": 98.7,
+        "rank_from_top": 6
+      },
+      "vs_same_half_hour_prior_weekdays": {
+        "n": 6,
+        "below": 5,
+        "percentile": 83.3,
+        "rank_from_top": 2,
+        "values": [
+          8.62,
+          15.85,
+          22.79,
+          77.23,
+          24.6,
+          32.14
+        ]
+      },
+      "pool_notes": "pools start at the file's first bar 2026-12-02 13:00 UTC; weekday = UTC open weekday Mon-Fri; the FOMC-bar pool excludes the FOMC bar itself; the 'before this event' pool for CPI includes the FOMC bars"
+    }
+  },
+  "dollar_proxies": {
+    "CPI_to_last": {
+      "EURUSD": {
+        "start": 1.08612,
+        "end": 1.07652,
+        "change_pct": -0.8839
+      },
+      "USDJPY": {
+        "start": 161.14977,
+        "end": 161.69389,
+        "change_pct": 0.3376
+      },
+      "note": "EUR/USD down or USD/JPY up = dollar stronger; peak_to_preCPI uses the peak bar's CLOSE (intrabar timing unknown)"
+    },
+    "FOMC_to_preCPI": {
+      "EURUSD": {
+        "start": 1.0873,
+        "end": 1.08612,
+        "change_pct": -0.1085
+      },
+      "USDJPY": {
+        "start": 161.2698,
+        "end": 161.14977,
+        "change_pct": -0.0744
+      },
+      "note": "EUR/USD down or USD/JPY up = dollar stronger; peak_to_preCPI uses the peak bar's CLOSE (intrabar timing unknown)"
+    },
+    "peak_to_preCPI": {
+      "EURUSD": {
+        "start": 1.08933,
+        "end": 1.08612,
+        "change_pct": -0.2947
+      },
+      "USDJPY": {
+        "start": 161.11274,
+        "end": 161.14977,
+        "change_pct": 0.023
+      },
+      "note": "EUR/USD down or USD/JPY up = dollar stronger; peak_to_preCPI uses the peak bar's CLOSE (intrabar timing unknown)"
+    },
+    "FOMC_120m": {
+      "EURUSD": {
+        "start": 1.0873,
+        "end": 1.08912,
+        "change_pct": 0.1674
+      },
+      "USDJPY": {
+        "start": 161.2698,
+        "end": 161.07636,
+        "change_pct": -0.1199
+      },
+      "note": "EUR/USD down or USD/JPY up = dollar stronger; peak_to_preCPI uses the peak bar's CLOSE (intrabar timing unknown)"
+    },
+    "CPI_120m": {
+      "EURUSD": {
+        "start": 1.08612,
+        "end": 1.08026,
+        "change_pct": -0.5395
+      },
+      "USDJPY": {
+        "start": 161.14977,
+        "end": 161.55531,
+        "change_pct": 0.2517
+      },
+      "note": "EUR/USD down or USD/JPY up = dollar stronger; peak_to_preCPI uses the peak bar's CLOSE (intrabar timing unknown)"
+    }
+  },
+  "snapshot_1700": {
+    "as_of_taipei": "2026-12-11T17:00:00+08:00",
+    "bar_timestamp_convention": "UTC bar open; exclude the incomplete 09:00 UTC bar",
+    "input_sha256": {
+      "xau30": "80a172866dd5658a4e647b9699f11a9e706d01fe18258343c891116b944d7b4a",
+      "eur30": "ee09e7d065027f692d66cf57e8f47bfcd833e7cca20a2b080809c249a12b436d"
+    },
+    "end": {
+      "bar_taipei_open": "12-11 16:30",
+      "bar_taipei_close": "12-11 17:00",
+      "close": 3712.57852
+    },
+    "peak": {
+      "bar_taipei_open": "12-10 05:00",
+      "high": 3852.46272
+    },
+    "peak_to_end_change": -139.8842,
+    "cpi_to_end": {
+      "start": 3803.38983,
+      "change": -90.81131
+    },
+    "eurusd_cpi_to_end": {
+      "start": 1.08612,
+      "end": 1.08333,
+      "change_pct": -0.2569
+    },
+    "intraday_low": {
+      "bar_taipei_open": "12-11 12:00",
+      "low": 3642.58915,
+      "rebound_to_end": 69.98937
+    },
+    "note": "descriptive time alignment only; not evidence of CPI causation"
+  }
+}

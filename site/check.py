@@ -724,7 +724,7 @@ KNOWN_STDLIB_AND_THIRD_PARTY = {
     "__future__", "argparse", "base64", "bisect", "collections", "csv", "dataclasses",
     "datetime", "hashlib", "itertools", "json", "math", "matplotlib", "numpy", "os",
     "pandas", "pathlib", "random", "re", "shutil", "sqlite3", "statistics", "sys", "typing",
-    "zoneinfo",
+    "zoneinfo", "decimal",  # exact arithmetic in descriptive event studies
 }
 
 
