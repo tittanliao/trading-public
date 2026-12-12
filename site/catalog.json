@@ -25,6 +25,7 @@
     "/xauusd/weekly/2026-W48/",
     "/xauusd/weekly/2026-W49/",
     "/xauusd/weekly/2026-W50/",
+    "/xauusd/weekly/2026-W51/",
     "/xauusd/weekly/2026-W50/adhoc/",
     "/xauusd/weekly/2026-W37/perspectives/claude/",
     "/xauusd/weekly/2026-W37/perspectives/codex/",
@@ -114,6 +115,7 @@
     "/research/studies/RS-XAUUSD-20260727-001/"
   ],
   "weekly_editions": [
+    "2026-W51",
     "2026-W50",
     "2026-W49",
     "2026-W48",
