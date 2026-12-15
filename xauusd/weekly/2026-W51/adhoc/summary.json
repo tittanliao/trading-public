@@ -1,0 +1,643 @@
+{
+  "schema_version": "1.0",
+  "market": "XAUUSD",
+  "forecast_week": "2026-W51",
+  "edition": "AdHoc",
+  "published_at": "2026-12-15T17:47:13+00:00",
+  "publication_mode": "single_source",
+  "confidence": "medium",
+  "source_count": 1,
+  "source_producers": [
+    "codex"
+  ],
+  "source_fingerprint": "3334238463ba1fe3269c44730e2f6cd22e91ba0128b7f2a3d6c6fa469e718934",
+  "data_cutoff": "2026-12-15T17:12:18+00:00",
+  "market_summary": "週間版（provisional_reference_only，Twelve Data XAU/USD 暫定參考價，不取代週日版）。判斷：中性偏空，先觀望。盤中3703.38；完整4h收3699.08低於EMA50 3713.94及EMA200 3795.76。本週開盤4h曾收3737.83，下一根收3703.05；週一低點後的新反彈尚未收過3716.78。開盤對後來上蓋的比較是事後相照，不是事前命中。\n\n今晚零售銷售後半小時接 Bowman 貨幣政策演說。12/15 PPI 總指數月減、核心續升，新聞只作背景。DXY 同 run 盤中 105.813004，高於其 4h EMA50 105.234638；此 4h 尚未收盤，不能當確認訊號。MGC 盤中 3722.30 是期貨報價，不能直接替代現貨。\n\n最新仍為 2026/12/8 官方期貨單獨持倉，非即時部位。基金 Managed Money 多 124,338、空 25,487、跨期 31,380，淨多 98,851（多減空），本期多增 3,514、空減 3,043，淨多增 6,557。生產商／貿易商多 12,946、空 12,425，淨多 521（本期增 1,066）；交換交易商多 23,887、空 205,671、跨期 13,282，淨空 181,784（本期擴大 10,739）。其他可報告者多 85,720、空 24,311、跨期 19,922，淨多 61,409（本期增 2,465）；不可報告者多 41,050、空 20,047，淨多 21,003（本期增 651）。不可報告者常作散戶代理，但不是純散戶名冊；交換交易商也不能等同銀行自營押空。未平倉 352,525，本期增 2,792。判斷：基金仍保留淨多配置，商業對手主要淨空承接，這是角色定位。僅列本次最新一期與其自帶變動，不列前幾週舊數、不放 cftc_evidence；僅作持倉背景，不調整機率。",
+  "four_week_overview": [
+    {
+      "week": "W48",
+      "open": 3532.8,
+      "high": 3689.08,
+      "low": 3426.48,
+      "close": 3654.56,
+      "change": "+3.45%（自動週線）"
+    },
+    {
+      "week": "W49",
+      "open": 3654.58,
+      "high": 3793.7,
+      "low": 3571.3,
+      "close": 3793.51,
+      "change": "+3.80%（自動週線）"
+    },
+    {
+      "week": "W50",
+      "open": 3793.53,
+      "high": 3852.46,
+      "low": 3642.59,
+      "close": 3729.04,
+      "change": "-1.70%（自動週線）"
+    },
+    {
+      "week": "W51（進行中）",
+      "open": 3729.0,
+      "high": 3749.85,
+      "low": 3654.13,
+      "close": 3703.38,
+      "change": "-0.69%（盤中，非週收）"
+    }
+  ],
+  "scenario_comparison": [
+    {
+      "producer": "codex",
+      "scenarios": [
+        {
+          "direction": "bullish",
+          "probability": 30
+        },
+        {
+          "direction": "bearish",
+          "probability": 40
+        },
+        {
+          "direction": "neutral",
+          "probability": 30
+        }
+      ]
+    }
+  ],
+  "adopted_scenarios": [
+    {
+      "direction": "bullish",
+      "probability": 30,
+      "conditions": "完整4h收盤高於3716.78（反彈上蓋上緣）；僅碰到不算。",
+      "invalidation": "觸發後完整4h收盤跌回3692.22下方。",
+      "targets": "3739.52–3749.85；延伸3852.46。",
+      "summary_zh": "4h收上3716.78，先看3739.52–3749.85",
+      "trigger_price": 3716.78
+    },
+    {
+      "direction": "bearish",
+      "probability": 40,
+      "conditions": "完整4h收盤低於3692.22（反彈決策帶下緣）。",
+      "invalidation": "觸發後完整4h收盤高於3716.78。",
+      "targets": "3642.59–3654.13；延伸3571.30。",
+      "summary_zh": "4h收破3692.22，先看3642.59–3654.13",
+      "trigger_price": 3692.22
+    },
+    {
+      "direction": "range",
+      "probability": 30,
+      "conditions": "截至本週剩餘交易時段，完整4h未確認站上3716.78或跌破3692.22。",
+      "invalidation": "任一完整4h收出3692.22–3716.78。",
+      "targets": "區間內先看3692.22–3699.08與3712.23–3716.78。",
+      "summary_zh": "完整4h留在3692.22–3716.78，先觀望",
+      "trigger_price": null
+    }
+  ],
+  "agreements": [
+    "單一來源，不構成跨模型共識；本次僅採 Codex W51 週間版 v2，沒有第二條判斷路徑。",
+    "這是週間版；價位為 provisional_reference_only，不取代週日版。"
+  ],
+  "disagreements": [],
+  "key_levels": [
+    {
+      "label": "反彈決策帶",
+      "value": "3692.22–3699.08",
+      "basis": "v2沿用本次Codex v1同一run推導，無新價位。下緣實際成交價3692.22391，台北12/15 12:00那根4h最低；上緣3699.08243，是台北12/15 20:00那根4h收盤。兩根均在抓取前完整收盤，不沿用週日版。 寬6.86點，是本次把反彈守住與否畫成一小帶的判斷；最近完整30m EMA50 3693.51也落在帶內。EMA50由完整30m收盤按2/51權重逐棒更新。這不是正式策略參數。",
+      "low": 3692.22,
+      "high": 3699.08,
+      "role": "pivot"
+    },
+    {
+      "label": "反彈上蓋",
+      "value": "3712.23–3716.78",
+      "basis": "v2沿用本次Codex v1同一run推導，無新價位。實際成交價：3712.22808為台北12/15 20:00那根4h最高；3716.78127為12/14 12:00那根4h最高。不沿用週日版，兩根來源是本run自動4h。 兩個反彈高點相距4.55點，先當同一層上蓋（判斷）。完整4h EMA50 3713.94在帶內；完整30m布林上軌3715.35＝20根平均3698.82750＋2×母體標準差8.26027。高點與動態線擠在一起，值得看能否完整收過。",
+      "low": 3712.23,
+      "high": 3716.78,
+      "role": "resistance"
+    },
+    {
+      "label": "兩次反彈高點",
+      "value": "3739.52–3749.85",
+      "basis": "v2沿用本次Codex v1同一run推導，無新價位。實際成交價：3739.51962是台北12/11 16:00那根4h最高；3749.84553是台北12/14 08:00那根4h最高。週日曾用3740.15，但本次不沿用，改用本run的實際高點。 寬10.33點；前週五及本週一都走到這附近後回落，因此合併觀察（判斷）。完整4h布林上軌3748.71＝最近20根4h收盤平均3697.99554＋2×母體標準差25.35556，也在帶內。",
+      "low": 3739.52,
+      "high": 3749.85,
+      "role": "resistance"
+    },
+    {
+      "label": "前週與本週低點",
+      "value": "3642.59–3654.13",
+      "basis": "v2沿用本次Codex v1同一run推導，無新價位。實際成交價：3642.58915是台北12/11 12:00那根4h最低，也是自動前週低；3654.13173是台北12/15 00:00那根4h最低，為本週截至抓取的最低。不沿用週日3630.10–3650.26。 兩個不同交易日低點相距11.54點，因此以低點之間作支撐觀察帶（判斷）。完整4h布林下軌3647.28＝3697.99554−2×25.35556，在帶內；觸及只代表進觀察區。",
+      "low": 3642.59,
+      "high": 3654.13,
+      "role": "support"
+    },
+    {
+      "label": "遠端週低點",
+      "value": "3571.30",
+      "basis": "v2沿用本次Codex v1同一run推導，無新價位。實際成交價3571.30102，來自本run UTC 11/30開始的週K最低，該週已完成。未沿用週日3570.10；兩來源不同不可平均。 這是較遠的單一週低點，不假造另一個邊界。只有完整4h收破3642.59後才觀察它（判斷）。",
+      "low": 3571.3,
+      "high": 3571.3,
+      "role": "support"
+    },
+    {
+      "label": "前週最高",
+      "value": "3852.46",
+      "basis": "v2沿用本次Codex v1同一run推導，無新價位。實際成交價3852.46272，來自本run UTC12/7開始的已完成週K最高。週日TradingView3854.27不沿用；差異保留。 這是前週完整價格上界，與目前短線上蓋相距很遠；僅作反彈延續的遠端目標（判斷），不是宣稱本週必到。",
+      "low": 3852.46,
+      "high": 3852.46,
+      "role": "resistance"
+    }
+  ],
+  "event_risk": [
+    {
+      "name": "Bowman 預錄開場演說 FSB Modernisation",
+      "scheduled_at": "2026-12-15T20:00:00+08:00"
+    },
+    {
+      "name": "美國11月PPI",
+      "scheduled_at": "2026-12-15T21:30:00+08:00"
+    },
+    {
+      "name": "Bowman 參院作證 Oversight of Prudential Regulators",
+      "scheduled_at": "2026-12-15T23:00:00+08:00"
+    },
+    {
+      "name": "美國11月零售銷售",
+      "scheduled_at": "2026-12-16T21:30:00+08:00"
+    },
+    {
+      "name": "Jabil FY2027 Q1 財報相關法說",
+      "scheduled_at": "2026-12-16T21:30:00+08:00"
+    },
+    {
+      "name": "Bowman 演說 Monetary Policy and Supervision and Regulation",
+      "scheduled_at": "2026-12-16T22:00:00+08:00"
+    },
+    {
+      "name": "Fed G17 工業生產與產能利用率",
+      "scheduled_at": "2026-12-16T22:15:00+08:00"
+    },
+    {
+      "name": "Census製造與貿易存貨；BLS雇主薪酬成本與高中畢業生升學",
+      "scheduled_at": "2026-12-16T23:00:00+08:00"
+    },
+    {
+      "name": "CFTC新增週三發布，對應12/14持倉",
+      "scheduled_at": "2026-12-17T04:30:00+08:00"
+    },
+    {
+      "name": "Accenture FY2027 Q1 財報相關法說",
+      "scheduled_at": "2026-12-17T21:00:00+08:00"
+    },
+    {
+      "name": "Census建照與開工；BLS進出口價格",
+      "scheduled_at": "2026-12-17T21:30:00+08:00"
+    },
+    {
+      "name": "Fed SCOOS 經銷商融資條件調查",
+      "scheduled_at": "2026-12-18T03:00:00+08:00"
+    },
+    {
+      "name": "Nike FY2027 Q2 財報發布",
+      "scheduled_at": "2026-12-18T05:15:00+08:00"
+    },
+    {
+      "name": "Micron FY2027 Q1 財報相關法說",
+      "scheduled_at": "2026-12-18T05:30:00+08:00"
+    },
+    {
+      "name": "Darden FY2027 Q2 財報相關法說",
+      "scheduled_at": "2026-12-18T21:30:00+08:00"
+    },
+    {
+      "name": "BEA國際交易與投資部位",
+      "scheduled_at": "2026-12-18T21:30:00+08:00"
+    },
+    {
+      "name": "BEA各州季度消費；BLS各州就業及年度工作經驗",
+      "scheduled_at": "2026-12-18T23:00:00+08:00"
+    },
+    {
+      "name": "Carnival Q4財報相關法說",
+      "scheduled_at": "2026-12-18T23:00:00+08:00"
+    },
+    {
+      "name": "CFTC週五發布，對應12/16持倉",
+      "scheduled_at": "2026-12-19T04:30:00+08:00"
+    },
+    {
+      "name": "Paychex FY2027 Q2 財報相關法說 下週",
+      "scheduled_at": "2026-12-22T22:30:00+08:00"
+    },
+    {
+      "name": "BEA Q3 GDP終值 下週",
+      "scheduled_at": "2026-12-23T21:30:00+08:00"
+    },
+    {
+      "name": "美國11月PCE與個人所得 下週",
+      "scheduled_at": "2026-12-23T21:30:00+08:00"
+    },
+    {
+      "name": "Census新屋銷售 下週",
+      "scheduled_at": "2026-12-23T23:00:00+08:00"
+    },
+    {
+      "name": "CFTC假期週三發布 下週",
+      "scheduled_at": "2026-12-24T04:30:00+08:00"
+    },
+    {
+      "name": "Fed本週行程與覆蓋範圍",
+      "scheduled_at": "unknown"
+    },
+    {
+      "name": "Lennar Q4財報發布與法說",
+      "scheduled_at": "unknown"
+    },
+    {
+      "name": "Fed聖誕節與例行統計範圍",
+      "scheduled_at": "unknown"
+    },
+    {
+      "name": "FedEx 12/14–12/25 財報排程 unknown",
+      "scheduled_at": "unknown"
+    }
+  ],
+  "evidence_limits": [
+    "單一 Codex 週間判斷；沒有第二條判斷路徑。本次不是跨家獨立覆核。",
+    "近八個完成週（W44–W51）均含 review，未全數 similar，程式評級 degraded；並無來源升格。",
+    "行情最後 30m 開始於台北 12/16 01:00，抓取 01:12 時尚未收盤；圖與 snapshot 含未完成 K 棒。本文另以 calculations.json 重算已收盤棒，不把週中週線／日線／4h 當已完成。",
+    "v2逐項沿用v1同一輸入六個價位、三劇本及機率，只修規則與說明；不是沿用週日Claude的價位或機率。自動4h按UTC 00／04／08／12／16／20切棒，週日TradingView切棒不同，不能硬湊相同極值。",
+    "三劇本機率是主觀判斷，不是歷史發生率；本次未建立量化加權或校準模型，加分與扣分是理由，不是可相加算回機率的分數。完整4h收盤確認是本次情境定義，不是正式策略參數；新聞、財報、CFTC均不進機率。",
+    "四週表最後一列W51是尚未結束的週K，欄位「收」為本次盤中截點3703.38，非正式週收；漲跌以W50自動週收3729.03905為分母，計算(3703.37612/3729.03905−1)×100。",
+    "行情表標籤修正：行情截點於台北12/16 01:12:51抓取，當時美東12/15 12:12，交易日未結束。表格「收盤」是Yahoo日線當時截點，「收盤日」只是日線日期標籤；至少12/15美股、VIX不能當最終日收盤。數字、日期與原始行情截點完全保留，不刷新、不改原檔。",
+    "BLS、部分公司 IR 的下載被擋，標已查閱、未存證。財報僅為市場背景，對黃金的方向影響 unknown，不進機率。",
+    "最新仍為 2026/12/8 官方期貨單獨持倉，非即時部位。僅列本次最新一期與其自帶變動，不列前幾週舊數。",
+    "TradingView 回測匯出（固定部位、不複利）；只在重新匯出時更新，不是訊號。"
+  ],
+  "disclaimer": "研究分享，不是投資建議。",
+  "reader": {
+    "headline_zh": "PPI 總數降、核心仍升；今晚零售接 Bowman。金價盤中 3703，反彈仍卡在 3712–3717 下方。",
+    "watch_zh": [
+      "今晚21:30零售、22:00 Bowman",
+      "3717上方收穩，才看3740–3750"
+    ],
+    "last_week_zh": [
+      "週日版偏空方向可對照本週先跌後彈；不宣稱精準命中。",
+      "週日3714.13下破條件須用原TradingView切棒驗證，本次自動棒無法同口徑驗收。"
+    ],
+    "cftc_zh": "最新仍12/8：基金淨多98,851、本期加6,557；交換交易商淨空181,784。基金仍保留淨多配置，商業對手主要淨空承接。",
+    "next_week": [
+      {
+        "date": "2026-12-16",
+        "time_zh": "21:30／22:00",
+        "event_zh": "零售銷售／Bowman演說"
+      },
+      {
+        "date": "2026-12-17",
+        "time_zh": "04:30",
+        "event_zh": "CFTC週三新增發布"
+      },
+      {
+        "date": "2026-12-17",
+        "time_zh": "21:00",
+        "event_zh": "Accenture法說"
+      },
+      {
+        "date": "2026-12-18",
+        "time_zh": "05:15／05:30",
+        "event_zh": "Nike發布／Micron法說"
+      },
+      {
+        "date": "2026-12-19",
+        "time_zh": "04:30",
+        "event_zh": "CFTC週五發布"
+      }
+    ]
+  },
+  "levels_chart": {
+    "file": "levels.png"
+  },
+  "news_digest": {
+    "window_start": "2026-12-09",
+    "window_end": "2026-12-15",
+    "items": [
+      {
+        "id": "N-20261209-01",
+        "date": "2026-12-09",
+        "category": "fed_macro",
+        "summary_zh": "FOMC 以 12-0 升息 1 碼至 4.00–4.25%；點陣圖 2027 中位數由 4.1% 升至 4.6%。",
+        "reaction_zh": "18 人中 9 人估 2027 升 2 碼、8 人估升 3 碼；Warsh 未交個人點且稱通膨仍偏高",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "Federal Reserve（FOMC 聲明 12-09）",
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+          },
+          {
+            "publisher": "Federal Reserve（SEP 2026-12-09）",
+            "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+          },
+          {
+            "publisher": "Federal Reserve（記者會逐字稿 12-09）",
+            "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf"
+          }
+        ]
+      },
+      {
+        "id": "N-20261210-01",
+        "date": "2026-12-10",
+        "category": "fed_macro",
+        "summary_zh": "美國 11 月 CPI 月減 0.1%、年增 3.7%，核心月增 0.2%、年增 2.9%，四項均符預期。",
+        "reaction_zh": "汽油月跌 8.6% 抵銷食品 +0.5%；CME FedWatch 1 月再升息機率升至 76%（CNN）",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "FXStreet（2026-12-10）",
+            "url": "https://www.fxstreet.com/news/us-cpi-set-to-cool-as-markets-look-beyond-feds-december-rate-hike-202612100930"
+          },
+          {
+            "publisher": "The Nation（2026-12-11）",
+            "url": "https://www.nationthailand.com/business/trading-investment/40074540"
+          },
+          {
+            "publisher": "CNN Business（2026-12-10）",
+            "url": "https://edition.cnn.com/2026/12/10/investing/wall-street-faces-rate-hike-reality"
+          }
+        ]
+      },
+      {
+        "id": "N-20261210-04",
+        "date": "2026-12-10",
+        "category": "us_equity_ai",
+        "summary_zh": "輝達持股的 Nscale 因專案融資暫停西維州 Anthropic 資料中心施工，美股同步重挫。",
+        "reaction_zh": "道瓊挫 1,587 點（−3.1%）、S&P −2.9%、Nasdaq −3.0%；輝達 −5.5%、CAT 近 −8%",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "CNN Business（2026-12-10）",
+            "url": "https://edition.cnn.com/2026/12/10/investing/wall-street-faces-rate-hike-reality"
+          },
+          {
+            "publisher": "The Guardian（2026-12-10）",
+            "url": "https://www.theguardian.com/business/2026/dec/10/uk-nscale-halts-work-anthropic-datacentre-financing"
+          }
+        ]
+      },
+      {
+        "id": "N-20261210-05",
+        "date": "2026-12-10",
+        "category": "geopolitics_oil",
+        "summary_zh": "美眾院 213–208 通過限縮美軍介入伊朗戰事決議；以國會批准 Eisenkot 接替納坦雅胡出任總理。",
+        "reaction_zh": "白宮反對該決議並稱無法律約束力；分析師指以國新政府單獨打擊伊朗機率較低",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "The Nation（2026-12-11）",
+            "url": "https://www.nationthailand.com/news/world/40074539"
+          }
+        ]
+      },
+      {
+        "id": "N-20261211-01",
+        "date": "2026-12-11",
+        "category": "geopolitics_oil",
+        "summary_zh": "Brent 挫 6% 收 84.77、WTI 跌 5.75% 收 77.20（8 月來低點）；伊朗元旦禁泊以港船過海峽。",
+        "reaction_zh": "兩油單週分跌 7.49%、7.16%；UKMTO 當週確認 8 起襲擊，海峽通行量仍較戰前少約 80%",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "The Nation（2026-12-11）",
+            "url": "https://www.nationthailand.com/news/world/40074539"
+          },
+          {
+            "publisher": "The Maritime Executive（12-11）",
+            "url": "https://maritime-executive.com/article/iran-escalates-hormuz-threat-to-include-ships-calling-at-israeli-ports"
+          }
+        ]
+      },
+      {
+        "id": "N-20261211-04",
+        "date": "2026-12-11",
+        "category": "taiwan",
+        "summary_zh": "加權指數重挫 2,065.73 點（−5.31%）收 36,814.39；外資及陸資單日賣超 501.88 億元。",
+        "reaction_zh": "全週跌 4,149.07 點（−10.13%）；外資週賣超 1,298.69 億、三大法人週賣超 1,618.95 億",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "臺灣證券交易所（市場成交資訊）",
+            "url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261211&response=json"
+          },
+          {
+            "publisher": "臺灣證券交易所（三大法人 12/11）",
+            "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=day&dayDate=20261211&response=json"
+          },
+          {
+            "publisher": "臺灣證券交易所（三大法人週報 12/7–12/11）",
+            "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=week&weekDate=20261211&response=json"
+          }
+        ]
+      },
+      {
+        "id": "N-20261214-01",
+        "date": "2026-12-14",
+        "category": "gold",
+        "summary_zh": "路透：油價反彈、升息疑慮延續，現貨金於 10:52 GMT 跌 1.2% 至 3,684.62。",
+        "reaction_zh": "報導為盤中截點，並非收盤；對金價壓力的解釋屬受訪分析師判斷。",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "Reuters／MarketScreener",
+            "url": "https://www.marketscreener.com/news/gold-falls-as-rising-oil-prices-stoke-rate-hike-fears-ce7850d9d18ff421"
+          }
+        ]
+      },
+      {
+        "id": "N-20261215-01",
+        "date": "2026-12-15",
+        "category": "fed_macro",
+        "summary_zh": "美國 11 月 PPI 月減 0.1%、年增 5.7%；扣除食品能源月增 0.4%、年增 4.9%。",
+        "reaction_zh": "總指數下降與核心續升並存；截至觀察時美股尚未收盤，不填當日收盤反應。",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "BLS 11 月 PPI 官方新聞稿",
+            "url": "https://www.bls.gov/news.release/ppi.nr0.htm"
+          }
+        ]
+      }
+    ],
+    "timeline_3m": [
+      {
+        "id": "N-20261125-02",
+        "date": "2026-11-25",
+        "category": "gold",
+        "summary_zh": "現貨金 PCE 公布後急跌到約 3,426，15 個月低點，隨即收回；白銀低點約 38.2。"
+      },
+      {
+        "id": "N-20261125-03",
+        "date": "2026-11-25",
+        "category": "taiwan",
+        "summary_zh": "加權指數跌 1,926.92 點（−4.80%）收 38,195.43；外資單日賣超 1,236.55 億元。"
+      },
+      {
+        "id": "N-20261126-01",
+        "date": "2026-11-26",
+        "category": "geopolitics_oil",
+        "summary_zh": "胡塞稱襲擊沙烏地 Ras Tanura，伊朗稱兩艘油輪在荷姆茲附近觸雷；Brent 收 96.57。"
+      },
+      {
+        "id": "N-20261127-01",
+        "date": "2026-11-27",
+        "category": "us_equity_ai",
+        "summary_zh": "美股反彈：S&P 500 收 7,297.49、Nasdaq 收 24,129.50；S&P 一週漲約 5.6%。"
+      },
+      {
+        "id": "N-20261204-01",
+        "date": "2026-12-04",
+        "category": "fed_macro",
+        "summary_zh": "11 月非農 −6,000 人、預期 +8.5 萬；失業率 4.0%（前月 4.1%），時薪月增 0.2%、年增 3%。"
+      },
+      {
+        "id": "N-20261204-03",
+        "date": "2026-12-04",
+        "category": "us_equity_ai",
+        "summary_zh": "WSJ 報導 OpenAI 年化營收停在 500 億美元、低於內部預估近兩成；Semafor 稱輝達將延後申報季報。"
+      },
+      {
+        "id": "N-20261207-01",
+        "date": "2026-12-07",
+        "category": "us_equity_ai",
+        "summary_zh": "輝達延後申報季報、揭露內控重大缺失，跌 5.76%；Nasdaq 跌 1.49% 收 23,826。"
+      },
+      {
+        "id": "N-20261207-02",
+        "date": "2026-12-07",
+        "category": "taiwan",
+        "summary_zh": "加權指數跌 2,077.18 點（−5.07%）收 38,886.28；外資及陸資賣超 107.07 億元。"
+      }
+    ],
+    "themes_6m": [
+      {
+        "id": "T-IRAN-OIL",
+        "title_zh": "伊朗衝突與油價",
+        "since": "2026-02-28",
+        "status_zh": "12/14 路透報導胡塞攻擊消息後油價反彈；本次未更新油價日收盤，前次 12/11 收盤口徑沿用原紀錄。",
+        "as_of": "2026-12-15"
+      },
+      {
+        "id": "T-FED-HIKE",
+        "title_zh": "Fed 重回升息與高殖利率",
+        "since": "2026-06-17",
+        "status_zh": "12/15 BLS：11 月 PPI 月減 0.1%、年增 5.7%；扣除食品能源月增 0.4%、年增 4.9%。",
+        "as_of": "2026-12-15"
+      },
+      {
+        "id": "T-AI-CAPEX",
+        "title_zh": "AI 支出與回收疑慮",
+        "since": "2026-06-05",
+        "status_zh": "截至 12/15 本次未新增已核實 AI 財報結果；保留 12/11 狀態，待 Micron 等官方財報。",
+        "as_of": "2026-12-15"
+      },
+      {
+        "id": "T-GOLD-DOWN",
+        "title_zh": "黃金從 1 月高點回落",
+        "since": "2026-01-29",
+        "status_zh": "12/14 路透盤中現貨金 3,684.62、跌 1.2%；這是 10:52 GMT 截點，並非當日收盤。",
+        "as_of": "2026-12-15"
+      },
+      {
+        "id": "T-TW-OUTFLOW",
+        "title_zh": "外資賣台股、台幣走貶",
+        "since": "2026-10-06",
+        "status_zh": "截至 12/15 本次未新增證交所資金流資料；12/11 數字仍是舊觀察，不當成最新台股狀態。",
+        "as_of": "2026-12-15"
+      }
+    ],
+    "weekly_change": [
+      {
+        "asset_zh": "黃金（COMEX 期貨）",
+        "symbol": "GC=F",
+        "close": 3724.5,
+        "close_date": "2026-12-15",
+        "change": -1.91,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "S&P 500",
+        "symbol": "^GSPC",
+        "close": 6947.4902,
+        "close_date": "2026-12-15",
+        "change": -4.27,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "Nasdaq",
+        "symbol": "^IXIC",
+        "close": 23337.2734,
+        "close_date": "2026-12-15",
+        "change": -2.87,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "加權指數",
+        "symbol": "^TWII",
+        "close": 37028.1719,
+        "close_date": "2026-12-14",
+        "change": -5.0,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "Brent 原油",
+        "symbol": "BZ=F",
+        "close": 81.63,
+        "close_date": "2026-12-15",
+        "change": -10.05,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "美 10 年期殖利率",
+        "symbol": "^TNX",
+        "close": 4.851,
+        "close_date": "2026-12-15",
+        "change": -15.3,
+        "unit": "bp"
+      },
+      {
+        "asset_zh": "美元指數",
+        "symbol": "DX-Y.NYB",
+        "close": 105.813,
+        "close_date": "2026-12-15",
+        "change": 1.02,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "美元／台幣",
+        "symbol": "TWD=X",
+        "close": 33.088,
+        "close_date": "2026-12-15",
+        "change": 0.37,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "VIX",
+        "symbol": "^VIX",
+        "close": 24.68,
+        "close_date": "2026-12-15",
+        "change": 13.06,
+        "unit": "pct"
+      }
+    ],
+    "weekly_change_provider": "Yahoo Finance日線當時截點（yfinance）；表格「收盤」欄並非最終收盤，12/15美股交易尚未結束；日期只是日線標籤。原始數字未改。",
+    "sentiment": "neutral",
+    "sentiment_zh": "判斷中性；行情表12/15美股是盤中截點",
+    "top_zh": [
+      "12/15 PPI月減0.1%，扣除食品能源月增0.4%",
+      "12/14路透盤中金價跌1.2%，油價反彈與升息疑慮並存",
+      "12/9 FOMC升息1碼至4.00–4.25%，資料沿用已存時間軸"
+    ]
+  },
+  "invalidation": "任一完整4h收出3692.22–3716.78。",
+  "public_shape": "market_only"
+}
