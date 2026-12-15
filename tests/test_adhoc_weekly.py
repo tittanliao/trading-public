@@ -65,7 +65,8 @@ class AdHocWeeklyPageTests(unittest.TestCase):
             self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
             report = json.loads(check.stdout[check.stdout.index("{"):])
             self.assertEqual(report["failures"], 0, report["errors"])
-            self.assertEqual(report["weekly adhoc editions"], 1)
+            expected_adhoc = len(list((site_root / "xauusd/weekly").glob("*/adhoc/summary.json")))
+            self.assertEqual(report["weekly adhoc editions"], expected_adhoc)
 
             adhoc_html = (adhoc_dir / "index.html").read_text(encoding="utf-8")
             self.assertIn("週間版（參考價）", adhoc_html)
