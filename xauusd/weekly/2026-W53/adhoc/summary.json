@@ -1,0 +1,535 @@
+{
+  "schema_version": "1.0",
+  "market": "XAUUSD",
+  "forecast_week": "2026-W53",
+  "edition": "AdHoc",
+  "published_at": "2026-12-30T03:27:57+00:00",
+  "publication_mode": "single_source",
+  "confidence": "medium",
+  "source_count": 1,
+  "source_producers": [
+    "claude"
+  ],
+  "source_fingerprint": "b9f3b1c4426da5aba91a35c5731d836a889dcb299ca852c2dbeecd467f74ec6e",
+  "data_cutoff": "2026-12-29T23:30:00+00:00",
+  "market_summary": "判斷：偏空、等支撐反應。最新完整 30m 收 3541.42，本週自動週線開 3632.83（台北 12/28 04:00 第一筆報價；07:00 那根 30m 開 3639.36）、最高 3642.91、最低 3537.44（12/30 03:30 那根）。週日版下跌劇本已觸發並走完兩個目標；價格在 4h EMA50 3621.36、1d EMA50 3788.72 之下，正貼著 3529.73–3537.44 支撐帶。 DXY 同 run 1h 最後完整收 106.772（台北 12/30 07:00 那根）；新聞快照記美元指數一週 +0.62%、10 年期殖利率 +5.3 個基點（Yahoo，12/22→12/29）。MGC 同時段 3552.90 是期貨報價，不能直接替代現貨。只作背景。",
+  "four_week_overview": [
+    {
+      "week": "W50",
+      "open": 3794.21,
+      "high": 3854.64,
+      "low": 3641.45,
+      "close": 3730.74,
+      "change": "-1.58%（對前一週自動週線收盤）"
+    },
+    {
+      "week": "W51",
+      "open": 3733.23,
+      "high": 3747.74,
+      "low": 3613.89,
+      "close": 3654.02,
+      "change": "-2.06%（對前一週自動週線收盤）"
+    },
+    {
+      "week": "W52",
+      "open": 3653.98,
+      "high": 3687.86,
+      "low": 3567.61,
+      "close": 3632.9,
+      "change": "-0.58%（對前一週自動週線收盤）"
+    },
+    {
+      "week": "W53（進行中）",
+      "open": 3632.83,
+      "high": 3642.91,
+      "low": 3537.44,
+      "close": 3541.42,
+      "change": "-2.52%（對前一週自動週線收盤；盤中，非週收）"
+    }
+  ],
+  "scenario_comparison": [
+    {
+      "producer": "claude",
+      "scenarios": [
+        {
+          "direction": "bullish",
+          "probability": 20
+        },
+        {
+          "direction": "bearish",
+          "probability": 35
+        },
+        {
+          "direction": "range",
+          "probability": 45
+        }
+      ]
+    }
+  ],
+  "adopted_scenarios": [
+    {
+      "direction": "bullish",
+      "probability": 20,
+      "conditions": "完整 4h 收盤高於 3568.75（舊雙低點帶上緣）；只碰到不算。",
+      "invalidation": "觸發後完整 4h 收盤跌回 3547.99（破位缺口下緣）之下。",
+      "targets": "第一目標 3611.76–3623.32（12/29 反彈高點帶；4h EMA50 3621.36 在帶內）；第二目標 3626.96–3642.91（週日版決策帶下緣到本週最高）。",
+      "summary_zh": "4h 收上 3568.75，先看 3611.76–3623.32",
+      "trigger_price": 3568.75
+    },
+    {
+      "direction": "bearish",
+      "probability": 35,
+      "conditions": "完整 4h 收盤低於 3529.73（支撐帶下緣）。",
+      "invalidation": "觸發後完整 4h 收盤站回 3547.99（破位缺口下緣）之上。",
+      "targets": "第一目標 3502.85–3504.02（11/20–21 低點帶）；第二目標 3426.48–3444.33（11/25 低點帶）。",
+      "summary_zh": "4h 收破 3529.73，看 3502.85–3504.02",
+      "trigger_price": 3529.73
+    },
+    {
+      "direction": "range",
+      "probability": 45,
+      "conditions": "沒有 4h 收盤站上 3568.75，也沒有 4h 收盤跌破 3529.73。",
+      "invalidation": "4h 收盤站上 3568.75，或 4h 收盤跌破 3529.73。",
+      "targets": "區間內往復：上看 3547.99–3560.37 破位缺口的反應，下看 3529.73–3537.44。",
+      "summary_zh": "3530–3569 之間來回，兩邊都沒有 4h 收出去",
+      "trigger_price": null
+    }
+  ],
+  "agreements": [
+    "單一來源，不構成跨模型共識；本次僅採 Claude W53 週間版 v2，沒有第二條判斷路徑。",
+    "本報告為 v2：與 v1 同一凍結輸入；v2 依 Grok 跨家唯讀覆核修正事件表與說明文字 7 處，關鍵價位、觸發價、劇本機率與策略等級未變。"
+  ],
+  "disagreements": [],
+  "key_levels": [
+    {
+      "label": "12/29 反彈高點帶",
+      "value": "3611.76–3623.32",
+      "basis": "下緣 3611.76 是台北 12/29 12:00 那根 4h 的收盤（本週反彈最高的 4h 收盤）；上緣 3623.32 是 12/29 16:00 那根 4h 的最高（12/29 日線最高同值）。兩根都在抓取前收完。 寬 11.56 點。4h EMA50 3621.36 在帶內（2/51 權重逐棒更新）；週日版決策帶下緣 3626.96 在上緣之上 3.64 點。",
+      "low": 3611.76,
+      "high": 3623.32,
+      "role": "resistance"
+    },
+    {
+      "label": "舊雙低點帶",
+      "value": "3566.84–3568.75",
+      "basis": "上緣 3568.75 是自動日線 12/23 最低；12/22 日線最低 3567.61 在帶內；下緣 3566.84 是台北 12/30 00:00 那根 4h 的最高，也就是跌破這一帶那根的反彈上限。沿用 W53 週日版 Claude v2 同名價位的位置概念，但數字由本次自動 run 重算；週日版用 TradingView 切棒，與自動 4h（台北 08／12／16／20／00／04 開始）不同口徑。 週日版的雙低點帶在 12/29 20:00 那根 4h 被跌破（最低 3560.37、收 3562.62）；跌破後的舊支撐常被當成壓力看（判斷）。",
+      "low": 3566.84,
+      "high": 3568.75,
+      "role": "resistance"
+    },
+    {
+      "label": "破位缺口",
+      "value": "3547.99–3560.37",
+      "basis": "三根 4h 判定的空方缺口：12/29 20:00 那根最低 3560.37 與 12/30 04:00 那根最高 3547.99 之間沒有成交（中間是 12/30 00:00 那根）。到抓取時沒有回補。 最新收 3541.42 在下緣之下 6.57 點；30m 布林中軌 3551.50 在帶內。",
+      "low": 3547.99,
+      "high": 3560.37,
+      "role": "pivot"
+    },
+    {
+      "label": "週低與缺口殘段",
+      "value": "3529.73–3537.44",
+      "basis": "11/26 04:00 那根 4h 形成的多方缺口 3529.73–3547.24，本週被回補到 3537.44（台北 12/30 03:30 那根 30m 的最低、本週最低），剩 3529.73–3537.44。沿用 W53 週日版 Claude v2 同名價位的位置概念，但數字由本次自動 run 重算；週日版用 TradingView 切棒，與自動 4h（台北 08／12／16／20／00／04 開始）不同口徑。 1d 布林下軌 3532.92（20 根完整日線，母體標準差）與 11/20 日線收盤 3532.85 都在帶內。",
+      "low": 3529.73,
+      "high": 3537.44,
+      "role": "support"
+    },
+    {
+      "label": "11/20–21 低點帶",
+      "value": "3502.85–3504.02",
+      "basis": "11/20 自動日線最低 3502.85；11/21 00:00、04:00 兩根 4h 最低 3504.02、3503.98（取較高者為上緣）。 11 月兩天低點落在同一小帶，之後 11/23 日線反彈到 3689.80。",
+      "low": 3502.85,
+      "high": 3504.02,
+      "role": "support"
+    },
+    {
+      "label": "11/25 低點帶",
+      "value": "3426.48–3444.33",
+      "basis": "11/25 20:00 那根 4h 最低 3426.48（自動週線 W48 最低記 3426.73）；下一根 11/26 00:00 最低 3444.33。 自動日線 2025/8/29 之後的最低點；N-20261125-02 記現貨金當天急跌到約 3,426 後收回（未證實新聞，只作背景）。",
+      "low": 3426.48,
+      "high": 3444.33,
+      "role": "support"
+    }
+  ],
+  "event_risk": [
+    {
+      "name": "Fed 行事曆：12/30–1/3 沒有 FOMC 會議、不在靜默期；沒有主席或理事的演說、作證、討論列；紐約、克里夫蘭、費城聯儲官方頁沒有列出行程，明尼亞波利斯、達拉斯未核到",
+      "scheduled_at": "2026-12-30T13:00:00+08:00"
+    },
+    {
+      "name": "FOMC 會議紀要（12/8–9 會議）",
+      "scheduled_at": "2026-12-31T03:00:00+08:00"
+    },
+    {
+      "name": "CFTC 持倉報告（12/28 那期）",
+      "scheduled_at": "2026-12-31T04:30:00+08:00"
+    },
+    {
+      "name": "美國新年假日（1/1，五）",
+      "scheduled_at": "2027-01-01T13:00:00+08:00"
+    }
+  ],
+  "evidence_limits": [
+    "單一 Claude 週間判斷；沒有第二條判斷路徑。Grok 跨家唯讀覆核只比對規則與證據，不構成第二份獨立週報。",
+    "近八個有效週（W45–W51、W53）的自動來源比對都有 review，未全數 similar，程式評級 degraded；沒有來源升格。",
+    "行情抓取於台北 12/30 08:01，只用已收盤 K 棒；四週表 W53 一列是尚未結束的週 K，「收」為盤中截點 3541.42，非正式週收。",
+    "自動 4h 按台北 08／12／16／20／00／04 切棒（07:00 正式開盤前也有報價），與週日版 TradingView 切棒不同；對週日版劇本的檢驗是自動棒口徑。",
+    "本報告為 v2：與 v1 同一凍結輸入；v2 依 Grok 覆核修正事件表與說明文字，價位、觸發價、劇本機率與策略等級未變。",
+    "三劇本機率是主觀判斷，不是歷史發生率；以 4h 收盤確認是執行者選定的情境定義，不是正式策略參數。新聞與 CFTC 不進機率。",
+    "CME 金屬期貨 12/31–1/1 交易時間未能從 CME 官方確認；BLS、達拉斯聯儲頁下載被擋，明尼亞波利斯頁未核到。",
+    "CFTC 最新仍為 2026/12/21 那期官方期貨單獨持倉，只作背景描述。",
+    "TradingView 回測匯出（固定部位、不複利）；只在重新匯出時更新，不是訊號。"
+  ],
+  "disclaimer": "研究分享，不是投資建議。",
+  "reader": {
+    "headline_zh": "金價跌破週日版雙低點帶，12/30 早上到 3537.44；最新 3541.42，本週 -2.52%（盤中）。",
+    "watch_zh": [
+      "4h 收破 3529.73 看 3503；收上 3568.75 才轉強"
+    ],
+    "last_week_zh": [
+      "檢驗週日版：下跌劇本在本週第一根 4h（12/28 04:00）收 3624.75 觸發，自動棒口徑",
+      "兩個目標都到：12/29 20:00 那根低 3560.37 跌穿雙低點帶，未失效",
+      "突破劇本未觸發（本週最高 3642.91）；整理劇本第一根 4h 就失效"
+    ],
+    "cftc_zh": "12/21 期：基金淨多 105,651，本期 -1,259（報告自帶）；12/28 期 12/31 04:30 公布。只看角色。",
+    "next_week": [
+      {
+        "date": "2026-12-31",
+        "time_zh": "03:00",
+        "event_zh": "FOMC 會議紀要"
+      },
+      {
+        "date": "2026-12-31",
+        "time_zh": "04:30",
+        "event_zh": "CFTC 12/28 期"
+      }
+    ]
+  },
+  "levels_chart": {
+    "file": "levels.png"
+  },
+  "news_digest": {
+    "window_start": "2026-12-23",
+    "window_end": "2026-12-29",
+    "items": [
+      {
+        "id": "N-20261223-01",
+        "date": "2026-12-23",
+        "category": "fed_macro",
+        "summary_zh": "11月PCE物價年增3.8%、核心年增3.4%，月增各0.1%與0.2%；第3季GDP終值維持4.3%",
+        "reaction_zh": "Kitco：公布後現貨金轉跌至3,593.63美元；美股收高，S&P 500漲0.8%（AP）",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "BEA (official)",
+            "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
+          },
+          {
+            "publisher": "BEA (official)",
+            "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd"
+          },
+          {
+            "publisher": "Kitco News",
+            "url": "https://www.kitco.com/news/article/2026-12-23/spot-gold-slips-below-3600oz-us-core-pce-rises-02-november-final-gdp-rises"
+          },
+          {
+            "publisher": "AP via ABC News",
+            "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-wednesday-12232026-139154854"
+          }
+        ]
+      },
+      {
+        "id": "N-20261223-04",
+        "date": "2026-12-23",
+        "category": "us_equity_ai",
+        "summary_zh": "美中宣布貿易休戰延長6個月至2027年7月10日，雙方維持低關稅並放寬稀土出口限制",
+        "reaction_zh": "Reuters：12-24美股收高，S&P 500漲0.71%、週漲1.78%；費半週跌4.4%",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "AP via ABC News",
+            "url": "https://abcnews.com/US/wireStory/trump-administration-us-china-agreed-extend-trade-truce-139154848"
+          },
+          {
+            "publisher": "Reuters via Kitco",
+            "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains"
+          },
+          {
+            "publisher": "AP via WTOP",
+            "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-thursday-12-24-2026/"
+          }
+        ]
+      },
+      {
+        "id": "N-20261228-01",
+        "date": "2026-12-28",
+        "category": "geopolitics_oil",
+        "summary_zh": "美軍空襲古巴一處軍事設施；伊朗稱週末荷莫茲又有油輪起火、與美國沒有實質談判",
+        "reaction_zh": "Bloomberg：美元走強、節前量少，WTI 收 79.89、Brent 收 90.15",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "Bloomberg via Rigzone",
+            "url": "https://www.rigzone.com/news/wire/crude_falls_as_stronger_dollar_limits_gains-28-dec-2026-185416-article/"
+          },
+          {
+            "publisher": "Kitco News",
+            "url": "https://www.kitco.com/news/article/2026-12-28/gold-hold-below-3600-silver-loses-nearly-2-usd-strengthens-following"
+          }
+        ]
+      },
+      {
+        "id": "N-20261228-02",
+        "date": "2026-12-28",
+        "category": "us_equity_ai",
+        "summary_zh": "川普表示不簽晶片出口管制法案，但讓它不經簽署成為法律",
+        "reaction_zh": "Kitco：假期後首日美股收低，半導體走弱",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "CBS News",
+            "url": "https://www.cbsnews.com/news/trump-chip-export-bill-will-not-sign-allow-to-move-forward/"
+          },
+          {
+            "publisher": "Kitco News",
+            "url": "https://www.kitco.com/news/article/2026-12-28/gold-hold-below-3600-silver-loses-nearly-2-usd-strengthens-following"
+          }
+        ]
+      },
+      {
+        "id": "N-20261229-01",
+        "date": "2026-12-29",
+        "category": "gold",
+        "summary_zh": "12/29 現貨金跌 1.41% 至 3,542.20，低於 12/22 盤中低點 3,567.71",
+        "reaction_zh": "Kitco：美元指數約 106.69、超過今年收盤高點；1 月升息機率約 85%",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "Kitco News",
+            "url": "https://www.kitco.com/news/article/2026-12-29/gold-falls-toward-3540-silver-surrenders-gains-us-dollar-strengthens"
+          }
+        ]
+      },
+      {
+        "id": "N-20261229-03",
+        "date": "2026-12-29",
+        "category": "geopolitics_oil",
+        "summary_zh": "荷莫茲又傳油輪遇襲；伊朗稱條件未滿足前不與美國談判",
+        "reaction_zh": "Business Times：Brent 收 89.37（−0.87%）、WTI 78.93；盤中曾漲逾 1%",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "Business Times (Reuters)",
+            "url": "https://www.businesstimes.com.sg/companies-markets/energy-commodities/oil-prices-dip-despite-gulf-tanker-attacks"
+          }
+        ]
+      },
+      {
+        "id": "N-20261229-04",
+        "date": "2026-12-29",
+        "category": "us_equity_ai",
+        "summary_zh": "Google 稱駭客竊取兩款 Gemini AI 模型的程式碼",
+        "reaction_zh": "Business Times：Alphabet 跌 1.6%、美光跌 4.5%，標普 500 跌 0.3%",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "Business Times (Reuters)",
+            "url": "https://www.businesstimes.com.sg/companies-markets/capital-markets-currencies/us-equities-end-lower-ai-worries-rising-yields-stir-caution"
+          }
+        ]
+      },
+      {
+        "id": "N-20261229-05",
+        "date": "2026-12-29",
+        "category": "taiwan",
+        "summary_zh": "加權指數 12/29 漲 904.1 點（+2.39%）收 38,774.44；台幣收 33.025",
+        "reaction_zh": "中央社：三大法人同步買超，合計 378.41 億元",
+        "confirmed": true,
+        "sources": [
+          {
+            "publisher": "Focus Taiwan (CNA)",
+            "url": "https://focustaiwan.tw/business/202612290008"
+          },
+          {
+            "publisher": "Focus Taiwan (CNA)",
+            "url": "https://focustaiwan.tw/business/202612290013"
+          },
+          {
+            "publisher": "中央社",
+            "url": "https://www.cna.com.tw/news/afe/202612290171.aspx"
+          }
+        ]
+      }
+    ],
+    "timeline_3m": [
+      {
+        "id": "N-20261211-01",
+        "date": "2026-12-11",
+        "category": "geopolitics_oil",
+        "summary_zh": "Brent 挫 6% 收 84.77、WTI 跌 5.75% 收 77.20（8 月來低點）；伊朗元旦禁泊以港船過海峽。"
+      },
+      {
+        "id": "N-20261211-04",
+        "date": "2026-12-11",
+        "category": "taiwan",
+        "summary_zh": "加權指數重挫 2,065.73 點（−5.31%）收 36,814.39；外資及陸資單日賣超 501.88 億元。"
+      },
+      {
+        "id": "N-20261214-01",
+        "date": "2026-12-14",
+        "category": "gold",
+        "summary_zh": "路透：油價反彈、升息疑慮延續，現貨金於 10:52 GMT 跌 1.2% 至 3,684.62。"
+      },
+      {
+        "id": "N-20261215-01",
+        "date": "2026-12-15",
+        "category": "fed_macro",
+        "summary_zh": "美國 11 月 PPI 月減 0.1%、年增 5.7%；扣除食品能源月增 0.4%、年增 4.9%。"
+      },
+      {
+        "id": "N-20261218-01",
+        "date": "2026-12-18",
+        "category": "fed_macro",
+        "summary_zh": "日銀以7比2決議將政策利率由1.25%升至約1.5%，為1995年來最高，12月21日生效"
+      },
+      {
+        "id": "N-20261222-01",
+        "date": "2026-12-22",
+        "category": "us_equity_ai",
+        "summary_zh": "S&P將Nvidia長期信評由AA降至AA-、展望負向；國會同時通過AI晶片出口管制法案"
+      },
+      {
+        "id": "N-20261222-03",
+        "date": "2026-12-22",
+        "category": "geopolitics_oil",
+        "summary_zh": "伊朗聲稱荷莫茲海峽附近再有4艘油輪起火，船隻遇襲範圍延伸至阿曼、阿聯外海轉運區"
+      },
+      {
+        "id": "N-20261222-05",
+        "date": "2026-12-22",
+        "category": "geopolitics_oil",
+        "summary_zh": "川普與以色列新總理艾森柯特會談後表示，對伊朗新軍事行動「沒有立即計畫」"
+      }
+    ],
+    "themes_6m": [
+      {
+        "id": "T-IRAN-OIL",
+        "title_zh": "伊朗衝突與油價",
+        "since": "2026-02-28",
+        "status_zh": "12/28 美軍空襲古巴；荷莫茲續傳油輪起火、伊朗稱沒有實質談判；Brent 12/29 收 89.37，低於 12/24 的 90.80",
+        "as_of": "2026-12-29"
+      },
+      {
+        "id": "T-FED-HIKE",
+        "title_zh": "Fed 重回升息與高殖利率",
+        "since": "2026-06-17",
+        "status_zh": "10 年期殖利率 12/29 收 5.07%（財政部）；FedWatch 1 月升息機率約 85%；12/30 公布 12 月會議紀要",
+        "as_of": "2026-12-29"
+      },
+      {
+        "id": "T-AI-CAPEX",
+        "title_zh": "AI 支出與回收疑慮",
+        "since": "2026-06-05",
+        "status_zh": "川普讓晶片出口管制法案不經簽署成為法律；Google 稱 Gemini 程式碼遭竊，美光 12/29 跌 4.5%",
+        "as_of": "2026-12-29"
+      },
+      {
+        "id": "T-GOLD-DOWN",
+        "title_zh": "黃金從 1 月高點回落",
+        "since": "2026-01-29",
+        "status_zh": "現貨金 12/29 跌到約 3,542（Kitco），低於 12/22 低點 3,567.71；Kitco 稱第四季跌逾 13%",
+        "as_of": "2026-12-29"
+      },
+      {
+        "id": "T-TW-OUTFLOW",
+        "title_zh": "外資賣台股、台幣走貶",
+        "since": "2026-10-06",
+        "status_zh": "12/24–29 三大法人連三個交易日買超（中央社），與本主題相反；加權 12/29 收 38,774.44",
+        "as_of": "2026-12-29"
+      }
+    ],
+    "weekly_change": [
+      {
+        "asset_zh": "黃金（COMEX 期貨）",
+        "symbol": "GC=F",
+        "close": 3556.2,
+        "close_date": "2026-12-29",
+        "change": -1.42,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "S&P 500",
+        "symbol": "^GSPC",
+        "close": 7393.3999,
+        "close_date": "2026-12-29",
+        "change": 1.03,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "Nasdaq",
+        "symbol": "^IXIC",
+        "close": 24936.332,
+        "close_date": "2026-12-29",
+        "change": 0.77,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "加權指數",
+        "symbol": "^TWII",
+        "close": 37870.3398,
+        "close_date": "2026-12-28",
+        "change": -2.06,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "Brent 原油",
+        "symbol": "BZ=F",
+        "close": 86.89,
+        "close_date": "2026-12-29",
+        "change": -7.47,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "美 10 年期殖利率",
+        "symbol": "^TNX",
+        "close": 5.064,
+        "close_date": "2026-12-29",
+        "change": 5.3,
+        "unit": "bp"
+      },
+      {
+        "asset_zh": "美元指數",
+        "symbol": "DX-Y.NYB",
+        "close": 106.772,
+        "close_date": "2026-12-29",
+        "change": 0.62,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "美元／台幣",
+        "symbol": "TWD=X",
+        "close": 33.005,
+        "close_date": "2026-12-29",
+        "change": -0.03,
+        "unit": "pct"
+      },
+      {
+        "asset_zh": "VIX",
+        "symbol": "^VIX",
+        "close": 15.55,
+        "close_date": "2026-12-29",
+        "change": -10.37,
+        "unit": "pct"
+      }
+    ],
+    "weekly_change_provider": "Yahoo Finance 日收盤（yfinance）",
+    "sentiment": "neutral",
+    "sentiment_zh": "Kitco 稱美元走強、升息預期壓金價；美股小跌、VIX 降，沒有恐慌",
+    "top_zh": [
+      "現貨金 12/29 跌 1.41% 到約 3,542，低於 12/22 低點；美元近今年高點",
+      "10 年期殖利率 12/29 收 5.07%；1 月升息機率約 85%，12/31 看紀要",
+      "美軍空襲古巴、荷莫茲又有油輪遇襲，但 Brent 一週跌 7.5%"
+    ]
+  },
+  "invalidation": "4h 收盤站上 3568.75，或 4h 收盤跌破 3529.73。",
+  "public_shape": "market_only"
+}
