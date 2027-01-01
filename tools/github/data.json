@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "month": "2026-12",
- "checked_at": "2026-12-01T01:00:00+00:00",
+ "month": "2027-01",
+ "checked_at": "2027-01-01T01:00:00+00:00",
  "min_stars": 500,
  "pushed_within_days": 30,
  "first_run": false,
@@ -18,25 +18,9 @@
  ],
  "repos": [
   {
-   "name": "openbq-org/OpenBB",
-   "url": "https://github.com/openbq-org/OpenBB",
-   "stars": 75948,
-   "license": "NOASSERTION",
-   "created": "2020-12-20",
-   "topics": [
-    "量化金融"
-   ],
-   "zh": "給分析師的金融資料平台，整合股票、總經、加密等資料來源",
-   "description_en": null,
-   "status": "rejected",
-   "note": "組織改名，來源未確認",
-   "new": false,
-   "star_gain": 990
-  },
-  {
    "name": "ZhuLinsen/daily_stock_analysis",
    "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
-   "stars": 75509,
+   "stars": 79228,
    "license": "MIT",
    "created": "2026-01-10",
    "topics": [
@@ -47,12 +31,12 @@
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 8168
+   "star_gain": 3719
   },
   {
    "name": "freqtrade/freqtrade",
    "url": "https://github.com/freqtrade/freqtrade",
-   "stars": 57425,
+   "stars": 58603,
    "license": "GPL-3.0",
    "created": "2017-05-17",
    "topics": [
@@ -63,12 +47,12 @@
    "status": "execution",
    "note": null,
    "new": false,
-   "star_gain": 1202
+   "star_gain": 1178
   },
   {
    "name": "microsoft/qlib",
    "url": "https://github.com/microsoft/qlib",
-   "stars": 50727,
+   "stars": 51794,
    "license": "MIT",
    "created": "2020-08-14",
    "topics": [
@@ -80,12 +64,12 @@
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 852
+   "star_gain": 1067
   },
   {
    "name": "HKUDS/Vibe-Trading",
    "url": "https://github.com/HKUDS/Vibe-Trading",
-   "stars": 39385,
+   "stars": 45086,
    "license": "MIT",
    "created": "2026-04-01",
    "topics": [
@@ -98,12 +82,12 @@
    "status": "execution",
    "note": null,
    "new": false,
-   "star_gain": 2082
+   "star_gain": 5701
   },
   {
    "name": "Fincept-Corporation/FinceptTerminal",
    "url": "https://github.com/Fincept-Corporation/FinceptTerminal",
-   "stars": 34398,
+   "stars": 35282,
    "license": "AGPL-3.0",
    "created": "2024-08-29",
    "topics": [
@@ -115,12 +99,12 @@
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 1073
+   "star_gain": 884
   },
   {
    "name": "wilsonfreitas/awesome-quant",
    "url": "https://github.com/wilsonfreitas/awesome-quant",
-   "stars": 31012,
+   "stars": 31994,
    "license": null,
    "created": "2015-09-30",
    "topics": [
@@ -131,12 +115,12 @@
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 623
+   "star_gain": 982
   },
   {
    "name": "stefan-jansen/machine-learning-for-trading",
    "url": "https://github.com/stefan-jansen/machine-learning-for-trading",
-   "stars": 22153,
+   "stars": 22860,
    "license": "MIT",
    "created": "2018-05-09",
    "topics": [
@@ -149,12 +133,12 @@
    "status": "execution",
    "note": null,
    "new": false,
-   "star_gain": 499
+   "star_gain": 707
   },
   {
    "name": "hummingbot/hummingbot",
    "url": "https://github.com/hummingbot/hummingbot",
-   "stars": 21447,
+   "stars": 21947,
    "license": "Apache-2.0",
    "created": "2019-04-02",
    "topics": [
@@ -166,12 +150,12 @@
    "status": "execution",
    "note": null,
    "new": false,
-   "star_gain": 566
+   "star_gain": 500
   },
   {
    "name": "questdb/questdb",
    "url": "https://github.com/questdb/questdb",
-   "stars": 17562,
+   "stars": 17630,
    "license": "Apache-2.0",
    "created": "2014-04-28",
    "topics": [
@@ -182,12 +166,12 @@
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 70
+   "star_gain": 68
   },
   {
    "name": "AI4Finance-Foundation/FinRL",
    "url": "https://github.com/AI4Finance-Foundation/FinRL",
-   "stars": 17220,
+   "stars": 17436,
    "license": "MIT",
    "created": "2020-07-26",
    "topics": [
@@ -198,12 +182,12 @@
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 288
+   "star_gain": 216
   },
   {
    "name": "paperswithbacktest/awesome-systematic-trading",
    "url": "https://github.com/paperswithbacktest/awesome-systematic-trading",
-   "stars": 15979,
+   "stars": 16814,
    "license": null,
    "created": "2022-02-05",
    "topics": [
@@ -214,13 +198,13 @@
    "description_en": null,
    "status": null,
    "note": null,
-   "new": true,
-   "star_gain": null
+   "new": false,
+   "star_gain": 835
   },
   {
    "name": "OpenByteInc/QuantDinger",
    "url": "https://github.com/OpenByteInc/QuantDinger",
-   "stars": 14115,
+   "stars": 14775,
    "license": "Apache-2.0",
    "created": "2025-12-28",
    "topics": [
@@ -232,28 +216,12 @@
    "status": "execution",
    "note": null,
    "new": false,
-   "star_gain": 759
-  },
-  {
-   "name": "TA-Lib/ta-lib-python",
-   "url": "https://github.com/TA-Lib/ta-lib-python",
-   "stars": 12451,
-   "license": "BSD-2-Clause",
-   "created": "2012-03-23",
-   "topics": [
-    "量化金融"
-   ],
-   "zh": "最常用的技術指標函式庫（Python 版）",
-   "description_en": null,
-   "status": null,
-   "note": null,
-   "new": false,
-   "star_gain": 109
+   "star_gain": 660
   },
   {
    "name": "simonlin1212/a-stock-data",
    "url": "https://github.com/simonlin1212/a-stock-data",
-   "stars": 12141,
+   "stars": 12911,
    "license": "Apache-2.0",
    "created": "2026-05-11",
    "topics": [
@@ -264,12 +232,44 @@
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 819
+   "star_gain": 770
+  },
+  {
+   "name": "TA-Lib/ta-lib-python",
+   "url": "https://github.com/TA-Lib/ta-lib-python",
+   "stars": 12599,
+   "license": "BSD-2-Clause",
+   "created": "2012-03-23",
+   "topics": [
+    "量化金融"
+   ],
+   "zh": "最常用的技術指標函式庫（Python 版）",
+   "description_en": null,
+   "status": null,
+   "note": null,
+   "new": false,
+   "star_gain": 148
+  },
+  {
+   "name": "tradermonty/claude-trading-skills",
+   "url": "https://github.com/tradermonty/claude-trading-skills",
+   "stars": 11522,
+   "license": "MIT",
+   "created": "2025-10-19",
+   "topics": [
+    "回測"
+   ],
+   "zh": null,
+   "description_en": "Claude Code skills for equity investors and traders — market analysis, technical charting, economic calendars, screeners, and trading strategy development.",
+   "status": null,
+   "note": null,
+   "new": true,
+   "star_gain": null
   },
   {
    "name": "StockSharp/StockSharp",
    "url": "https://github.com/StockSharp/StockSharp",
-   "stars": 11178,
+   "stars": 11339,
    "license": "NOASSERTION",
    "created": "2014-12-08",
    "topics": [
@@ -282,12 +282,12 @@
    "status": "execution",
    "note": null,
    "new": false,
-   "star_gain": 146
+   "star_gain": 161
   },
   {
    "name": "polakowo/vectorbt",
    "url": "https://github.com/polakowo/vectorbt",
-   "stars": 9993,
+   "stars": 10391,
    "license": "NOASSERTION",
    "created": "2017-11-14",
    "topics": [
@@ -301,12 +301,28 @@
    "status": "rejected",
    "note": "與 PineTS 重複，有商用限制",
    "new": false,
-   "star_gain": 377
+   "star_gain": 398
+  },
+  {
+   "name": "shy3130/tick-stock-panel",
+   "url": "https://github.com/shy3130/tick-stock-panel",
+   "stars": 9463,
+   "license": "MIT",
+   "created": "2026-06-18",
+   "topics": [
+    "回測"
+   ],
+   "zh": "A 股自建策略、監控、回測工作台",
+   "description_en": null,
+   "status": null,
+   "note": null,
+   "new": false,
+   "star_gain": 967
   },
   {
    "name": "jesse-ai/jesse",
    "url": "https://github.com/jesse-ai/jesse",
-   "stars": 8854,
+   "stars": 8969,
    "license": "MIT",
    "created": "2018-11-09",
    "topics": [
@@ -318,45 +334,28 @@
    "status": "execution",
    "note": null,
    "new": false,
-   "star_gain": 109
+   "star_gain": 115
   },
   {
-   "name": "shy3130/tick-stock-panel",
-   "url": "https://github.com/shy3130/tick-stock-panel",
-   "stars": 8496,
+   "name": "Hithink-Tech-Org/Financial-API",
+   "url": "https://github.com/Hithink-Tech-Org/Financial-API",
+   "stars": 8365,
    "license": "MIT",
-   "created": "2026-06-18",
+   "created": "2026-06-09",
    "topics": [
-    "回測"
+    "量化金融"
    ],
-   "zh": "A 股自建策略、監控、回測工作台",
-   "description_en": null,
+   "zh": null,
+   "description_en": "同花顺官方 A股金融数据服务，提供股票实时行情、历史行情、财务报表、指数、板块、涨停等数据，适用于 AI Agent、量化研究和应用开发，支持 API、MCP、CLI 和 Python。Official Tonghuashun (HiThink) A-share financial data service provi",
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 1850
-  },
-  {
-   "name": "ranaroussi/quantstats",
-   "url": "https://github.com/ranaroussi/quantstats",
-   "stars": 7926,
-   "license": "Apache-2.0",
-   "created": "2019-05-01",
-   "topics": [
-    "量化交易",
-    "量化金融"
-   ],
-   "zh": "策略績效報告：夏普、回撤、月報酬",
-   "description_en": null,
-   "status": "adopted",
-   "note": "S1 績效報告",
-   "new": true,
-   "star_gain": null
+   "star_gain": 3625
   },
   {
    "name": "lballabio/QuantLib",
    "url": "https://github.com/lballabio/QuantLib",
-   "stars": 7818,
+   "stars": 7996,
    "license": "NOASSERTION",
    "created": "2015-12-17",
    "topics": [
@@ -367,45 +366,44 @@
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 87
+   "star_gain": 178
   },
   {
-   "name": "georgezouq/awesome-ai-in-finance",
-   "url": "https://github.com/georgezouq/awesome-ai-in-finance",
-   "stars": 6791,
-   "license": "CC0-1.0",
-   "created": "2018-08-29",
+   "name": "hugo2046/QuantsPlaybook",
+   "url": "https://github.com/hugo2046/QuantsPlaybook",
+   "stars": 7159,
+   "license": "NOASSERTION",
+   "created": "2020-07-06",
    "topics": [
     "量化金融"
    ],
-   "zh": null,
-   "description_en": "🔬 A curated list of awesome LLMs & deep learning strategies & tools in financial market.",
+   "zh": "重現中國券商量化研究報告的程式",
+   "description_en": null,
    "status": null,
    "note": null,
    "new": true,
    "star_gain": null
   },
   {
-   "name": "Mathieu2301/TradingView-API",
-   "url": "https://github.com/Mathieu2301/TradingView-API",
-   "stars": 5983,
-   "license": null,
+   "name": "Mathieu2301/TickWire",
+   "url": "https://github.com/Mathieu2301/TickWire",
+   "stars": 6200,
+   "license": "ISC",
    "created": "2021-03-05",
    "topics": [
-    "回測",
-    "TradingView"
+    "回測"
    ],
-   "zh": "非官方方式從 TradingView 抓即時行情",
-   "description_en": null,
+   "zh": null,
+   "description_en": "Open-source market data toolkit for TypeScript: official data sources, local indicators and backtests.",
    "status": null,
    "note": null,
-   "new": false,
-   "star_gain": 194
+   "new": true,
+   "star_gain": null
   },
   {
    "name": "Superalgos/Superalgos",
    "url": "https://github.com/Superalgos/Superalgos",
-   "stars": 5830,
+   "stars": 5887,
    "license": "Apache-2.0",
    "created": "2019-08-12",
    "topics": [
@@ -416,12 +414,12 @@
    "status": "execution",
    "note": null,
    "new": false,
-   "star_gain": 79
+   "star_gain": 57
   },
   {
    "name": "JerBouma/FinanceToolkit",
    "url": "https://github.com/JerBouma/FinanceToolkit",
-   "stars": 5578,
+   "stars": 5741,
    "license": "MIT",
    "created": "2019-04-08",
    "topics": [
@@ -434,12 +432,28 @@
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 95
+   "star_gain": 163
+  },
+  {
+   "name": "google/tf-quant-finance",
+   "url": "https://github.com/google/tf-quant-finance",
+   "stars": 5729,
+   "license": "Apache-2.0",
+   "created": "2019-07-24",
+   "topics": [
+    "量化金融"
+   ],
+   "zh": null,
+   "description_en": "High-performance TensorFlow library for quantitative finance.",
+   "status": null,
+   "note": null,
+   "new": true,
+   "star_gain": null
   },
   {
    "name": "wangzhe3224/awesome-systematic-trading",
    "url": "https://github.com/wangzhe3224/awesome-systematic-trading",
-   "stars": 5441,
+   "stars": 5599,
    "license": "MIT",
    "created": "2021-12-11",
    "topics": [
@@ -451,35 +465,19 @@
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 81
+   "star_gain": 158
   },
   {
-   "name": "atilaahmettaner/tradingview-mcp",
-   "url": "https://github.com/atilaahmettaner/tradingview-mcp",
-   "stars": 5359,
-   "license": "MIT",
-   "created": "2025-08-08",
+   "name": "RitOnchain/awesome-claude-trading",
+   "url": "https://github.com/RitOnchain/awesome-claude-trading",
+   "stars": 4890,
+   "license": "NOASSERTION",
+   "created": "2026-12-08",
    "topics": [
-    "TradingView"
-   ],
-   "zh": "讓 AI 助理查 TradingView 篩選器與技術分析",
-   "description_en": null,
-   "status": null,
-   "note": null,
-   "new": false,
-   "star_gain": 175
-  },
-  {
-   "name": "Hithink-Tech-Org/Financial-API",
-   "url": "https://github.com/Hithink-Tech-Org/Financial-API",
-   "stars": 4740,
-   "license": "MIT",
-   "created": "2026-06-09",
-   "topics": [
-    "量化金融"
+    "量化交易"
    ],
    "zh": null,
-   "description_en": "同花顺官方 A股金融数据服务，提供股票实时行情、历史行情、财务报表、指数、板块、涨停等数据，适用于 AI Agent、量化研究和应用开发，支持 API、MCP、CLI 和 Python。Official Tonghuashun (HiThink) A-share financial data service provi",
+   "description_en": "Curated list of awesome Claude trading resources.",
    "status": null,
    "note": null,
    "new": true,
@@ -488,7 +486,7 @@
   {
    "name": "dcajasn/Riskfolio-Lib",
    "url": "https://github.com/dcajasn/Riskfolio-Lib",
-   "stars": 4631,
+   "stars": 4740,
    "license": "BSD-3-Clause",
    "created": "2020-03-02",
    "topics": [
@@ -500,12 +498,45 @@
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 52
+   "star_gain": 109
+  },
+  {
+   "name": "simonlin1212/TradingAgents-astock",
+   "url": "https://github.com/simonlin1212/TradingAgents-astock",
+   "stars": 4295,
+   "license": "Apache-2.0",
+   "created": "2026-05-13",
+   "topics": [
+    "量化金融"
+   ],
+   "zh": "多個 AI 分析師辯論後做 A 股決策的框架",
+   "description_en": null,
+   "status": null,
+   "note": null,
+   "new": true,
+   "star_gain": null
+  },
+  {
+   "name": "51bodila/quant-trading-math",
+   "url": "https://github.com/51bodila/quant-trading-math",
+   "stars": 4225,
+   "license": "MIT",
+   "created": "2026-12-09",
+   "topics": [
+    "量化交易",
+    "量化金融"
+   ],
+   "zh": null,
+   "description_en": "The math behind quant trading bots: 10 levels, 50 formulas, 148 tested Python functions for any trading system. Interview questions included.",
+   "status": "execution",
+   "note": null,
+   "new": true,
+   "star_gain": null
   },
   {
    "name": "fasiondog/hikyuu",
    "url": "https://github.com/fasiondog/hikyuu",
-   "stars": 3798,
+   "stars": 3900,
    "license": "Apache-2.0",
    "created": "2012-07-18",
    "topics": [
@@ -516,12 +547,12 @@
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 125
+   "star_gain": 102
   },
   {
    "name": "edtechre/pybroker",
    "url": "https://github.com/edtechre/pybroker",
-   "stars": 3732,
+   "stars": 3762,
    "license": "NOASSERTION",
    "created": "2023-01-16",
    "topics": [
@@ -534,7 +565,23 @@
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 67
+   "star_gain": 30
+  },
+  {
+   "name": "Haehnchen/crypto-trading-bot",
+   "url": "https://github.com/Haehnchen/crypto-trading-bot",
+   "stars": 3557,
+   "license": "MIT",
+   "created": "2018-09-25",
+   "topics": [
+    "TradingView"
+   ],
+   "zh": null,
+   "description_en": "Cryptocurrency trading bot in javascript for Bitfinex, Bitmex, Binance, Bybit ... (public edition)",
+   "status": "execution",
+   "note": null,
+   "new": true,
+   "star_gain": null
   },
   {
    "name": "thrasher-corp/gocryptotrader",
@@ -550,12 +597,12 @@
    "status": "execution",
    "note": null,
    "new": false,
-   "star_gain": 3
+   "star_gain": 0
   },
   {
    "name": "tradytics/eiten",
    "url": "https://github.com/tradytics/eiten",
-   "stars": 3336,
+   "stars": 3350,
    "license": "GPL-3.0",
    "created": "2020-09-08",
    "topics": [
@@ -566,13 +613,13 @@
    "description_en": "Statistical and Algorithmic Investing Strategies for Everyone",
    "status": null,
    "note": null,
-   "new": true,
-   "star_gain": null
+   "new": false,
+   "star_gain": 14
   },
   {
    "name": "hello245m/free-stockdb",
    "url": "https://github.com/hello245m/free-stockdb",
-   "stars": 3219,
+   "stars": 3340,
    "license": "MIT",
    "created": "2026-05-08",
    "topics": [
@@ -585,12 +632,28 @@
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 125
+   "star_gain": 121
+  },
+  {
+   "name": "FinancePy-Org/FinancePy",
+   "url": "https://github.com/FinancePy-Org/FinancePy",
+   "stars": 3309,
+   "license": "GPL-3.0",
+   "created": "2019-10-27",
+   "topics": [
+    "量化金融"
+   ],
+   "zh": null,
+   "description_en": "A Python Finance Library that focuses on the pricing and risk-management of Financial Derivatives, including fixed-income, equity, FX and credit derivatives. ",
+   "status": null,
+   "note": null,
+   "new": true,
+   "star_gain": null
   },
   {
    "name": "marketcalls/openalgo",
    "url": "https://github.com/marketcalls/openalgo",
-   "stars": 3076,
+   "stars": 3259,
    "license": "AGPL-3.0",
    "created": "2024-02-19",
    "topics": [
@@ -602,12 +665,28 @@
    "status": "execution",
    "note": null,
    "new": false,
-   "star_gain": 133
+   "star_gain": 183
+  },
+  {
+   "name": "man-group/ArcticDB",
+   "url": "https://github.com/man-group/ArcticDB",
+   "stars": 3238,
+   "license": "NOASSERTION",
+   "created": "2022-11-11",
+   "topics": [
+    "量化金融"
+   ],
+   "zh": "Man Group 的大型時間序列 DataFrame 資料庫",
+   "description_en": null,
+   "status": null,
+   "note": null,
+   "new": false,
+   "star_gain": 563
   },
   {
    "name": "skfolio/skfolio",
    "url": "https://github.com/skfolio/skfolio",
-   "stars": 2685,
+   "stars": 2856,
    "license": "BSD-3-Clause",
    "created": "2023-12-14",
    "topics": [
@@ -620,46 +699,12 @@
    "status": "candidate",
    "note": "年終再平衡時算風險貢獻",
    "new": false,
-   "star_gain": 114
-  },
-  {
-   "name": "man-group/ArcticDB",
-   "url": "https://github.com/man-group/ArcticDB",
-   "stars": 2675,
-   "license": "NOASSERTION",
-   "created": "2022-11-11",
-   "topics": [
-    "量化金融"
-   ],
-   "zh": "Man Group 的大型時間序列 DataFrame 資料庫",
-   "description_en": null,
-   "status": null,
-   "note": null,
-   "new": false,
-   "star_gain": 86
-  },
-  {
-   "name": "coding-kitties/investing-algorithm-framework",
-   "url": "https://github.com/coding-kitties/investing-algorithm-framework",
-   "stars": 2279,
-   "license": "Apache-2.0",
-   "created": "2019-12-18",
-   "topics": [
-    "回測",
-    "量化交易",
-    "量化金融"
-   ],
-   "zh": "從回測到部署自動交易的框架",
-   "description_en": null,
-   "status": "execution",
-   "note": null,
-   "new": false,
-   "star_gain": 53
+   "star_gain": 171
   },
   {
    "name": "Lumiwealth/lumibot",
    "url": "https://github.com/Lumiwealth/lumibot",
-   "stars": 2264,
+   "stars": 2373,
    "license": "GPL-3.0",
    "created": "2020-09-10",
    "topics": [
@@ -672,12 +717,46 @@
    "status": "execution",
    "note": null,
    "new": false,
-   "star_gain": 73
+   "star_gain": 109
+  },
+  {
+   "name": "coding-kitties/investing-algorithm-framework",
+   "url": "https://github.com/coding-kitties/investing-algorithm-framework",
+   "stars": 2327,
+   "license": "Apache-2.0",
+   "created": "2019-12-18",
+   "topics": [
+    "回測",
+    "量化交易",
+    "量化金融"
+   ],
+   "zh": "從回測到部署自動交易的框架",
+   "description_en": null,
+   "status": "execution",
+   "note": null,
+   "new": false,
+   "star_gain": 48
+  },
+  {
+   "name": "ranaroussi/qtpylib",
+   "url": "https://github.com/ranaroussi/qtpylib",
+   "stars": 2268,
+   "license": "Apache-2.0",
+   "created": "2016-08-18",
+   "topics": [
+    "量化交易"
+   ],
+   "zh": null,
+   "description_en": "QTPyLib, Pythonic Algorithmic Trading ",
+   "status": null,
+   "note": null,
+   "new": true,
+   "star_gain": null
   },
   {
    "name": "enarjord/passivbot",
    "url": "https://github.com/enarjord/passivbot",
-   "stars": 2195,
+   "stars": 2226,
    "license": "Unlicense",
    "created": "2020-12-11",
    "topics": [
@@ -688,44 +767,29 @@
    "status": "execution",
    "note": null,
    "new": false,
-   "star_gain": 45
+   "star_gain": 31
   },
   {
-   "name": "jundizhou/easy-stock",
-   "url": "https://github.com/jundizhou/easy-stock",
-   "stars": 2105,
-   "license": "NOASSERTION",
-   "created": "2026-08-07",
+   "name": "qusong0627/QuantMind",
+   "url": "https://github.com/qusong0627/QuantMind",
+   "stars": 2154,
+   "license": "AGPL-3.0",
+   "created": "2026-04-15",
    "topics": [
-    "量化金融"
+    "回測",
+    "量化交易"
    ],
    "zh": null,
-   "description_en": "A股 AI 投研",
+   "description_en": "开源企业级 AI 量化投研与模拟交易平台，支持 Qlib/Pandas 双引擎、自动因子挖掘、13 种模型、QuantBot 与 MCP。 | Open-source, enterprise-grade, self-hosted AI quantitative research and paper trading pl",
    "status": null,
    "note": null,
    "new": true,
    "star_gain": null
   },
   {
-   "name": "chengzuopeng/stock-sdk",
-   "url": "https://github.com/chengzuopeng/stock-sdk",
-   "stars": 2016,
-   "license": "ISC",
-   "created": "2025-12-12",
-   "topics": [
-    "量化金融"
-   ],
-   "zh": "前端 JavaScript 抓股票資料的工具",
-   "description_en": null,
-   "status": null,
-   "note": null,
-   "new": false,
-   "star_gain": 21
-  },
-  {
    "name": "pAulseperformance/awesome-pinescript",
    "url": "https://github.com/pAulseperformance/awesome-pinescript",
-   "stars": 2007,
+   "stars": 2026,
    "license": "MIT",
    "created": "2020-08-18",
    "topics": [
@@ -737,45 +801,13 @@
    "description_en": "A Comprehensive Collection of Everything Related to Tradingview Pine Script. ",
    "status": null,
    "note": null,
-   "new": true,
-   "star_gain": null
-  },
-  {
-   "name": "tradingview/charting-library-examples",
-   "url": "https://github.com/tradingview/charting-library-examples",
-   "stars": 1942,
-   "license": "MIT",
-   "created": "2018-02-14",
-   "topics": [
-    "TradingView"
-   ],
-   "zh": null,
-   "description_en": "Examples of Charting Library integrations with other libraries, frameworks and data transports",
-   "status": null,
-   "note": null,
-   "new": true,
-   "star_gain": null
-  },
-  {
-   "name": "fabston/TradingView-Webhook-Bot",
-   "url": "https://github.com/fabston/TradingView-Webhook-Bot",
-   "stars": 1921,
-   "license": "MIT",
-   "created": "2020-04-21",
-   "topics": [
-    "TradingView"
-   ],
-   "zh": "把 TradingView 警報轉發到 Telegram／Discord",
-   "description_en": null,
-   "status": null,
-   "note": null,
    "new": false,
-   "star_gain": 31
+   "star_gain": 19
   },
   {
    "name": "asavinov/intelligent-trading-bot",
    "url": "https://github.com/asavinov/intelligent-trading-bot",
-   "stars": 1908,
+   "stars": 1930,
    "license": "MIT",
    "created": "2021-10-24",
    "topics": [
@@ -785,13 +817,13 @@
    "description_en": "Intelligent Trading Bot: Automatically generating signals and trading based on machine learning and feature engineering",
    "status": "execution",
    "note": null,
-   "new": true,
-   "star_gain": null
+   "new": false,
+   "star_gain": 22
   },
   {
    "name": "TA-Lib/ta-lib",
    "url": "https://github.com/TA-Lib/ta-lib",
-   "stars": 1752,
+   "stars": 1802,
    "license": "BSD-3-Clause",
    "created": "2016-08-20",
    "topics": [
@@ -803,12 +835,60 @@
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 37
+   "star_gain": 50
+  },
+  {
+   "name": "khscience/OSkhQuant",
+   "url": "https://github.com/khscience/OSkhQuant",
+   "stars": 1777,
+   "license": "NOASSERTION",
+   "created": "2025-01-08",
+   "topics": [
+    "回測"
+   ],
+   "zh": "A 股量化回測桌面軟體",
+   "description_en": null,
+   "status": null,
+   "note": null,
+   "new": true,
+   "star_gain": null
+  },
+  {
+   "name": "enzoampil/fastquant",
+   "url": "https://github.com/enzoampil/fastquant",
+   "stars": 1768,
+   "license": "MIT",
+   "created": "2019-06-26",
+   "topics": [
+    "回測"
+   ],
+   "zh": null,
+   "description_en": "fastquant — Backtest and optimize your ML trading strategies with only 3 lines of code!",
+   "status": null,
+   "note": null,
+   "new": true,
+   "star_gain": null
+  },
+  {
+   "name": "ccxt/node-binance-api",
+   "url": "https://github.com/ccxt/node-binance-api",
+   "stars": 1668,
+   "license": "MIT",
+   "created": "2017-10-05",
+   "topics": [
+    "量化交易"
+   ],
+   "zh": "幣安交易所 API 的 Node.js 套件",
+   "description_en": null,
+   "status": "execution",
+   "note": null,
+   "new": true,
+   "star_gain": null
   },
   {
    "name": "alpacahq/alpaca-py",
    "url": "https://github.com/alpacahq/alpaca-py",
-   "stars": 1616,
+   "stars": 1662,
    "license": "Apache-2.0",
    "created": "2022-02-19",
    "topics": [
@@ -819,94 +899,44 @@
    "status": "execution",
    "note": null,
    "new": false,
-   "star_gain": 42
+   "star_gain": 46
   },
   {
    "name": "goldspanlabs/optopsy",
    "url": "https://github.com/goldspanlabs/optopsy",
-   "stars": 1531,
+   "stars": 1561,
    "license": "AGPL-3.0",
    "created": "2017-09-17",
    "topics": [
-    "回測",
-    "量化交易"
+    "回測"
    ],
    "zh": null,
    "description_en": "A nimble options research and backtesting library for Python",
+   "status": null,
+   "note": null,
+   "new": false,
+   "star_gain": 30
+  },
+  {
+   "name": "margbug01/OpenBar",
+   "url": "https://github.com/margbug01/OpenBar",
+   "stars": 1341,
+   "license": "MIT",
+   "created": "2026-10-26",
+   "topics": [
+    "TradingView"
+   ],
+   "zh": null,
+   "description_en": "OpenBar — The best open-source native TradingView alternative for Windows & macOS. Built with Go + MyGo (no Electron, login, or API key): crypto, CME futures, f",
    "status": null,
    "note": null,
    "new": true,
    "star_gain": null
   },
   {
-   "name": "shner-elmo/TradingView-Screener",
-   "url": "https://github.com/shner-elmo/TradingView-Screener",
-   "stars": 1381,
-   "license": "MIT",
-   "created": "2022-05-30",
-   "topics": [
-    "TradingView"
-   ],
-   "zh": "用 Python 建立 TradingView 篩選器",
-   "description_en": null,
-   "status": null,
-   "note": null,
-   "new": false,
-   "star_gain": 40
-  },
-  {
-   "name": "gnzsnz/ib-gateway-docker",
-   "url": "https://github.com/gnzsnz/ib-gateway-docker",
-   "stars": 1325,
-   "license": "MIT",
-   "created": "2023-08-06",
-   "topics": [
-    "量化交易"
-   ],
-   "zh": "把 IBKR 下單閘道包成 Docker",
-   "description_en": null,
-   "status": "execution",
-   "note": null,
-   "new": false,
-   "star_gain": 36
-  },
-  {
-   "name": "facioquo/stock-indicators-dotnet",
-   "url": "https://github.com/facioquo/stock-indicators-dotnet",
-   "stars": 1259,
-   "license": "Apache-2.0",
-   "created": "2019-12-29",
-   "topics": [
-    "回測",
-    "量化交易"
-   ],
-   "zh": "C# 技術指標套件",
-   "description_en": null,
-   "status": null,
-   "note": null,
-   "new": false,
-   "star_gain": 9
-  },
-  {
-   "name": "mars-tw/anti-gambling-trader-tw",
-   "url": "https://github.com/mars-tw/anti-gambling-trader-tw",
-   "stars": 1188,
-   "license": "MIT",
-   "created": "2026-06-26",
-   "topics": [
-    "量化交易"
-   ],
-   "zh": "台灣作者的反詐騙、交易統計與自動交易工具",
-   "description_en": null,
-   "status": "execution",
-   "note": null,
-   "new": false,
-   "star_gain": 31
-  },
-  {
    "name": "rootSunc/CNEquity",
    "url": "https://github.com/rootSunc/CNEquity",
-   "stars": 1113,
+   "stars": 1289,
    "license": "Apache-2.0",
    "created": "2026-06-28",
    "topics": [
@@ -917,28 +947,60 @@
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 203
+   "star_gain": 176
   },
   {
-   "name": "Superior-Trade/trading-terminal",
-   "url": "https://github.com/Superior-Trade/trading-terminal",
-   "stars": 1108,
+   "name": "facioquo/stock-indicators-dotnet",
+   "url": "https://github.com/facioquo/stock-indicators-dotnet",
+   "stars": 1268,
    "license": "Apache-2.0",
-   "created": "2026-08-21",
+   "created": "2019-12-29",
    "topics": [
-    "TradingView"
+    "回測"
    ],
-   "zh": "自架的 AI 加密貨幣交易終端",
+   "zh": "C# 技術指標套件",
    "description_en": null,
-   "status": "execution",
+   "status": null,
    "note": null,
    "new": false,
-   "star_gain": 100
+   "star_gain": 9
+  },
+  {
+   "name": "51bodila/awesome-chatgpt-trading",
+   "url": "https://github.com/51bodila/awesome-chatgpt-trading",
+   "stars": 1259,
+   "license": "NOASSERTION",
+   "created": "2026-12-11",
+   "topics": [
+    "回測"
+   ],
+   "zh": null,
+   "description_en": "Two paths in one repo: learn quant trading from zero, or trade now with a team of AI trading agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) and GPT-6.3",
+   "status": null,
+   "note": null,
+   "new": true,
+   "star_gain": null
+  },
+  {
+   "name": "komako-workshop/digital-oracle",
+   "url": "https://github.com/komako-workshop/digital-oracle",
+   "stars": 1177,
+   "license": "MIT",
+   "created": "2026-03-11",
+   "topics": [
+    "總經資料"
+   ],
+   "zh": null,
+   "description_en": "Don't read news. Read market prices. Open-source macro & real-world price atlas + zero-dep MCP server for AI agents — 34 keyless live feeds (Polymarket, Kalshi,",
+   "status": null,
+   "note": null,
+   "new": true,
+   "star_gain": null
   },
   {
    "name": "LuxAlgo/PineTS",
    "url": "https://github.com/LuxAlgo/PineTS",
-   "stars": 1002,
+   "stars": 1143,
    "license": "AGPL-3.0",
    "created": "2025-01-30",
    "topics": [
@@ -951,13 +1013,45 @@
    "status": "adopted",
    "note": "重跑 S1 研究，逐筆與 TradingView 一致",
    "new": false,
-   "star_gain": 87
+   "star_gain": 141
+  },
+  {
+   "name": "Superior-Trade/trading-terminal",
+   "url": "https://github.com/Superior-Trade/trading-terminal",
+   "stars": 1123,
+   "license": "Apache-2.0",
+   "created": "2026-08-21",
+   "topics": [
+    "TradingView"
+   ],
+   "zh": "自架的 AI 加密貨幣交易終端",
+   "description_en": null,
+   "status": "execution",
+   "note": null,
+   "new": false,
+   "star_gain": 15
+  },
+  {
+   "name": "BYTEX-TRADE/bytex",
+   "url": "https://github.com/BYTEX-TRADE/bytex",
+   "stars": 1093,
+   "license": "Apache-2.0",
+   "created": "2026-10-02",
+   "topics": [
+    "回測"
+   ],
+   "zh": null,
+   "description_en": "Event-driven algorithmic trading engine for .NET. Write a strategy once and run it unchanged in backtest, paper and live trading, deterministic, with fixed-poin",
+   "status": "execution",
+   "note": null,
+   "new": true,
+   "star_gain": null
   },
   {
    "name": "Leo4815162342/dukascopy-node",
    "url": "https://github.com/Leo4815162342/dukascopy-node",
-   "stars": 998,
-   "license": "MIT",
+   "stars": 1054,
+   "license": "NOASSERTION",
    "created": "2019-06-08",
    "topics": [
     "回測"
@@ -967,12 +1061,45 @@
    "status": null,
    "note": null,
    "new": false,
-   "star_gain": 53
+   "star_gain": 56
+  },
+  {
+   "name": "TreborNamor/strategy-workbench-ml",
+   "url": "https://github.com/TreborNamor/strategy-workbench-ml",
+   "stars": 1033,
+   "license": "MIT",
+   "created": "2021-01-27",
+   "topics": [
+    "回測"
+   ],
+   "zh": null,
+   "description_en": "HyperView is an offline command-line toolkit for backtesting Python strategies and optimizing parameters with local candle CSVs.",
+   "status": null,
+   "note": null,
+   "new": true,
+   "star_gain": null
+  },
+  {
+   "name": "everget/tradingview-pinescript-indicators",
+   "url": "https://github.com/everget/tradingview-pinescript-indicators",
+   "stars": 1001,
+   "license": "GPL-3.0",
+   "created": "2018-09-07",
+   "topics": [
+    "Pine Script／TradingView",
+    "TradingView"
+   ],
+   "zh": "各種技術指標的 Pine Script 寫法合集",
+   "description_en": null,
+   "status": null,
+   "note": null,
+   "new": true,
+   "star_gain": null
   },
   {
    "name": "Heerozh/spectre",
    "url": "https://github.com/Heerozh/spectre",
-   "stars": 971,
+   "stars": 986,
    "license": "GPL-3.0",
    "created": "2019-10-08",
    "topics": [
@@ -982,125 +1109,94 @@
    "description_en": "GPU-accelerated Factors analysis library and Backtester",
    "status": null,
    "note": null,
-   "new": true,
-   "star_gain": null
+   "new": false,
+   "star_gain": 15
   },
   {
-   "name": "xingwudao/xquant-beginner",
-   "url": "https://github.com/xingwudao/xquant-beginner",
-   "stars": 906,
-   "license": "NOASSERTION",
-   "created": "2026-06-09",
+   "name": "FRBNY-DSGE/DSGE.jl",
+   "url": "https://github.com/FRBNY-DSGE/DSGE.jl",
+   "stars": 976,
+   "license": "BSD-3-Clause",
+   "created": "2015-11-25",
    "topics": [
-    "回測"
+    "總經資料"
    ],
    "zh": null,
-   "description_en": "《XQuant：人人都是量化交易员》量化交易入门与自学开源书：用 AI 和 Python 从零跑通策略回测、风险评估、交易执行和因子研究。",
+   "description_en": "Solve and estimate Dynamic Stochastic General Equilibrium models (including the New York Fed DSGE)",
    "status": null,
    "note": null,
    "new": true,
    "star_gain": null
   },
   {
-   "name": "gbeced/basana",
-   "url": "https://github.com/gbeced/basana",
-   "stars": 877,
-   "license": "NOASSERTION",
-   "created": "2023-03-04",
-   "topics": [
-    "回測"
-   ],
-   "zh": "事件驅動的加密貨幣演算法交易框架",
-   "description_en": null,
-   "status": "execution",
-   "note": null,
-   "new": false,
-   "star_gain": 1
-  },
-  {
-   "name": "wshobson/maverick-mcp",
-   "url": "https://github.com/wshobson/maverick-mcp",
-   "stars": 738,
+   "name": "guangxiangdebizi/FinanceMCP",
+   "url": "https://github.com/guangxiangdebizi/FinanceMCP",
+   "stars": 888,
    "license": "MIT",
-   "created": "2025-08-24",
+   "created": "2025-05-10",
    "topics": [
-    "回測"
+    "總經資料"
    ],
-   "zh": "讓 AI 助理查 Yahoo 行情、做技術分析與回測",
-   "description_en": null,
+   "zh": null,
+   "description_en": "面向 AI Agent 的金融数据与量化研究 MCP 服务器。集成 Binance、Tushare、Gildata（恒生聚源）、Qveris、Twingly 等，支持多数据源自动路由与来源追溯。可查询 A 股、港股、美股和加密资产行情，以及财报、宏观数据和财经新闻。部分公开数据免 Key。内置 610 个指标与因子定义",
    "status": null,
    "note": null,
-   "new": false,
-   "star_gain": 22
+   "new": true,
+   "star_gain": null
   },
   {
-   "name": "QuantJourneyOrg/quantjourney-bt",
-   "url": "https://github.com/QuantJourneyOrg/quantjourney-bt",
-   "stars": 732,
+   "name": "ZhuLinsen/alphasift",
+   "url": "https://github.com/ZhuLinsen/alphasift",
+   "stars": 866,
    "license": "Apache-2.0",
-   "created": "2026-06-25",
+   "created": "2026-04-12",
    "topics": [
     "回測"
    ],
    "zh": null,
-   "description_en": "QuantJourney Backtester",
+   "description_en": "AI 量化选股与公开验真引擎（A股/美/港/日/韩/台/印 7市场）：YAML多因子、公告排雷、14工具 STDIO MCP 与免费定时运行 | AI stock screener (7 markets): red-flag filter, MCP & live T+N ledger",
    "status": null,
    "note": null,
-   "new": true,
-   "star_gain": null
+   "new": false,
+   "star_gain": 228
   },
   {
-   "name": "alleyway/add-tradingview-alerts-tool",
-   "url": "https://github.com/alleyway/add-tradingview-alerts-tool",
-   "stars": 725,
+   "name": "jianweiweng05/qsx-strategy-score",
+   "url": "https://github.com/jianweiweng05/qsx-strategy-score",
+   "stars": 862,
    "license": "MIT",
-   "created": "2020-09-28",
+   "created": "2026-06-24",
    "topics": [
     "TradingView"
    ],
-   "zh": null,
-   "description_en": "Automated entry of TradingView alerts for bot trading tools such as 3Commas, Alertatron, CryptoHopper, etc.",
-   "status": null,
-   "note": null,
-   "new": true,
-   "star_gain": null
-  },
-  {
-   "name": "akfamily/akhub",
-   "url": "https://github.com/akfamily/akhub",
-   "stars": 722,
-   "license": "MIT",
-   "created": "2020-03-02",
-   "topics": [
-    "回測"
-   ],
-   "zh": null,
-   "description_en": "AKHub：金融与经济数据工具、数据源、量化投研框架和学习资源合集 | A curated hub of financial data tools, data sources, quant research frameworks and learning resources",
-   "status": null,
-   "note": null,
-   "new": true,
-   "star_gain": null
-  },
-  {
-   "name": "ArturSepp/QuantInvestStrats",
-   "url": "https://github.com/ArturSepp/QuantInvestStrats",
-   "stars": 669,
-   "license": "MIT",
-   "created": "2022-12-30",
-   "topics": [
-    "回測"
-   ],
-   "zh": "績效分析、組合回測與月報表產生",
+   "zh": "回測評分卡：檢查過度擬合、優勢是否只是運氣",
    "description_en": null,
    "status": null,
    "note": null,
-   "new": false,
-   "star_gain": 24
+   "new": true,
+   "star_gain": null
+  },
+  {
+   "name": "degenview/degenview",
+   "url": "https://github.com/degenview/degenview",
+   "stars": 773,
+   "license": "GPL-3.0",
+   "created": "2026-10-10",
+   "topics": [
+    "Pine Script／TradingView",
+    "TradingView"
+   ],
+   "zh": null,
+   "description_en": "Open-source TradingView alternative with Pine Script & MT5 support",
+   "status": null,
+   "note": null,
+   "new": true,
+   "star_gain": null
   },
   {
    "name": "ryanfrigo/kalshi-ai-trading-bot",
    "url": "https://github.com/ryanfrigo/kalshi-ai-trading-bot",
-   "stars": 667,
+   "stars": 692,
    "license": "MIT",
    "created": "2025-07-26",
    "topics": [
@@ -1111,35 +1207,20 @@
    "status": "execution",
    "note": null,
    "new": false,
-   "star_gain": 26
+   "star_gain": 25
   },
   {
-   "name": "ZhuLinsen/alphasift",
-   "url": "https://github.com/ZhuLinsen/alphasift",
-   "stars": 638,
-   "license": "Apache-2.0",
-   "created": "2026-04-12",
+   "name": "dylanpersonguy/OpenCharts",
+   "url": "https://github.com/dylanpersonguy/OpenCharts",
+   "stars": 559,
+   "license": "MIT",
+   "created": "2026-04-08",
    "topics": [
-    "回測"
+    "Pine Script／TradingView",
+    "TradingView"
    ],
    "zh": null,
-   "description_en": "AI 量化选股与公开验真引擎（A股/美/港/日/韩/台/印 7市场）：YAML多因子、公告排雷、14工具 STDIO MCP 与免费定时运行 | AI stock screener (7 markets): red-flag filter, MCP & live T+N ledger",
-   "status": null,
-   "note": null,
-   "new": true,
-   "star_gain": null
-  },
-  {
-   "name": "billpwchan/futu_algo",
-   "url": "https://github.com/billpwchan/futu_algo",
-   "stars": 631,
-   "license": "Apache-2.0",
-   "created": "2020-12-22",
-   "topics": [
-    "回測"
-   ],
-   "zh": null,
-   "description_en": "Futu Algorithmic Trading Solution (Python) 基於富途OpenAPI所開發量化交易程序",
+   "description_en": "The Open Source TradingView Alternative — Free, self-hosted charting using lightweight TV and custom built in library of trading indicators, tools, etc.",
    "status": null,
    "note": null,
    "new": true,
@@ -1148,7 +1229,7 @@
   {
    "name": "KonishchevDmitry/investments",
    "url": "https://github.com/KonishchevDmitry/investments",
-   "stars": 552,
+   "stars": 553,
    "license": null,
    "created": "2018-10-05",
    "topics": [
@@ -1158,13 +1239,13 @@
    "description_en": "Helps you with managing your investments",
    "status": null,
    "note": null,
-   "new": true,
-   "star_gain": null
+   "new": false,
+   "star_gain": 1
   },
   {
    "name": "NVIDIA-AI-Blueprints/portfolio-optimization",
    "url": "https://github.com/NVIDIA-AI-Blueprints/portfolio-optimization",
-   "stars": 512,
+   "stars": 523,
    "license": "Apache-2.0",
    "created": "2025-10-27",
    "topics": [
@@ -1174,8 +1255,8 @@
    "description_en": "Powered by NVIDIA cuOpt: a GPU-accelerated portfolio optimization toolkit for building, backtesting, and scaling Mean-CVaR and Mean-Variance investment workflow",
    "status": null,
    "note": null,
-   "new": true,
-   "star_gain": null
+   "new": false,
+   "star_gain": 11
   }
  ],
  "adopted": [
